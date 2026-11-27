@@ -19,10 +19,23 @@ class AvatarService
 
     public const MAX_KB = 4096;
 
+    /** @return array<int, string> Sayt va Mini App uchun bitta yuklash qoidasi. */
+    public static function uploadRules(): array
+    {
+        return ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.self::MAX_KB, 'dimensions:max_width=8000,max_height=8000'];
+    }
+
     public function store(User $user, UploadedFile $file): string
     {
         $contents = (string) file_get_contents($file->getRealPath());
-        [$bytes, $ext] = $this->reencode($contents) ?? [$contents, $this->safeExtension($file)];
+
+        return $this->storeContents($user, $contents, $this->safeExtension($file));
+    }
+
+    /** Fayl mazmunidan saqlaydi (Telegram bot yuborgan rasm uchun ham). */
+    public function storeContents(User $user, string $contents, string $fallbackExtension = 'jpg'): string
+    {
+        [$bytes, $ext] = $this->reencode($contents) ?? [$contents, $fallbackExtension];
 
         $path = 'avatars/'.$user->id.'-'.Str::lower(Str::random(16)).'.'.$ext;
         Storage::disk(self::DISK)->put($path, $bytes);
@@ -58,6 +71,8 @@ class AvatarService
             return null;
         }
 
+        $src = $this->orient($src, $contents);
+
         $w = imagesx($src);
         $h = imagesy($src);
         $side = min($w, $h);
@@ -79,6 +94,42 @@ class AvatarService
         $bytes = (string) ob_get_clean();
 
         return $bytes === '' ? null : [$bytes, $ext];
+    }
+
+    /** Telefon rasmlaridagi EXIF burilishi qo'llanadi, aks holda rasm yonboshlab qoladi. */
+    private function orient(\GdImage $image, string $contents): \GdImage
+    {
+        if (! function_exists('exif_read_data') || ! str_starts_with($contents, "\xFF\xD8")) {
+            return $image;
+        }
+
+        $stream = fopen('php://memory', 'r+');
+        fwrite($stream, $contents);
+        rewind($stream);
+        $exif = @exif_read_data($stream);
+        fclose($stream);
+
+        $orientation = (int) ($exif['Orientation'] ?? 1);
+
+        // imagerotate soat miliga TESKARI buradi.
+        $angle = match ($orientation) {
+            3 => 180,
+            5, 6 => 270,
+            7, 8 => 90,
+            default => 0,
+        };
+
+        if ($angle !== 0) {
+            $image = imagerotate($image, $angle, 0) ?: $image;
+        }
+
+        if (in_array($orientation, [2, 5, 7], true)) {
+            imageflip($image, IMG_FLIP_HORIZONTAL);
+        } elseif ($orientation === 4) {
+            imageflip($image, IMG_FLIP_VERTICAL);
+        }
+
+        return $image;
     }
 
     private function safeExtension(UploadedFile $file): string

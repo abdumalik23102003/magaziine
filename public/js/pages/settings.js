@@ -41,7 +41,7 @@
   var reset = document.getElementById('settings-reset');
   if (reset) reset.addEventListener('click', function () {
     prefs.reset();
-    try { localStorage.removeItem('fm_cursor'); } catch (e) { /* bloklangan */ }
+    if (window.FoodMartCursor) window.FoodMartCursor.reset();
     refresh();
   });
 

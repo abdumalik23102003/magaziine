@@ -19,6 +19,7 @@
     </a>
 @empty
     <div class="center">
+        <i class="bi bi-box-seam empty-icon" aria-hidden="true"></i>
         <p>No orders yet.</p>
         <a href="{{ route('tma.home') }}" class="btn">Start shopping</a>
     </div>

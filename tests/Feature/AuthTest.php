@@ -21,10 +21,10 @@ class AuthTest extends TestCase
             'email' => 'ali@example.test',
             'password' => 'secret-pass-1',
             'password_confirmation' => 'secret-pass-1',
-        ])->assertRedirect('/');
+        ])->assertRedirect(route('profile.email.verify'));
 
         $this->assertAuthenticated();
-        $this->assertDatabaseHas('users', ['email' => 'ali@example.test', 'role' => 'customer']);
+        $this->assertDatabaseHas('users', ['email' => 'ali@example.test', 'role' => 'customer', 'email_verified_at' => null]);
     }
 
     public function test_register_validation(): void

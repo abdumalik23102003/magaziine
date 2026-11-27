@@ -48,13 +48,16 @@ class ProfileTest extends TestCase
         $this->assertFalse($user->fresh()->isAdmin());
     }
 
-    public function test_email_must_stay_unique(): void
+    public function test_profile_update_does_not_change_the_email(): void
     {
+        // Email faqat kod bilan almashadi (ProfileEmailChangeTest); band emailni olish ham shu yerda tekshiriladi.
         User::factory()->create(['email' => 'taken@example.test']);
-        $user = User::factory()->create();
+        $user = User::factory()->create(['email' => 'mine@example.test']);
 
         $this->actingAs($user)->put('/profile', ['name' => 'X', 'email' => 'taken@example.test'])
-            ->assertSessionHasErrors('email');
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('mine@example.test', $user->fresh()->email);
     }
 
     public function test_password_change_requires_the_current_password(): void

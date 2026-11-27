@@ -14,7 +14,13 @@
 <div id="comment-{{ $comment->id }}" class="scroll-mt-24 {{ $wrap }}">
     <article class="dark-glass-card mb-3 rounded-2xl p-4">
         <header class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary/15 font-display font-bold text-primary" aria-hidden="true">{{ mb_strtoupper(mb_substr($author, 0, 1)) }}</span>
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/15 font-display font-bold text-primary" aria-hidden="true">
+                @if ($comment->user?->avatarUrl())
+                    <img src="{{ $comment->user->avatarUrl() }}" alt="" class="h-full w-full object-cover" loading="lazy">
+                @else
+                    {{ mb_strtoupper(mb_substr($author, 0, 1)) }}
+                @endif
+            </span>
             <span class="font-display font-bold text-text-crisp">{{ $author }}</span>
             @if ($comment->rating)
                 <x-stars :value="$comment->rating" />

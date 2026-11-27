@@ -1,9 +1,9 @@
 {{-- Savat drawer'i. Qatorlar public/js/cart-drawer.js tomonidan serverdan kelgan holatdan chiziladi. --}}
 <div class="fixed inset-0 bg-black/75 backdrop-blur-md z-50 transition-opacity duration-300 opacity-0 pointer-events-none" id="cart-backdrop"></div>
-<aside aria-label="Shopping Cart Drawer" class="fixed inset-y-0 right-0 w-full max-w-lg bg-[#0f1311] border-l border-white/10 shadow-[0_0_70px_rgba(0,0,0,0.9)] z-50 flex flex-col transition-transform duration-300 ease-out translate-x-full" id="cart-drawer">
+<aside aria-label="Shopping Cart Drawer" class="fixed inset-y-0 right-0 w-full max-w-lg bg-surface-obsidian border-l border-white/10 shadow-[0_0_70px_rgba(0,0,0,0.9)] z-50 flex flex-col transition-transform duration-300 ease-out translate-x-full" id="cart-drawer">
     <div class="absolute top-0 right-0 w-72 h-36 bg-primary/15 rounded-full blur-3xl pointer-events-none"></div>
 
-    <div class="relative z-10 px-6 py-5 border-b border-white/10 bg-[#090b0a]/85 backdrop-blur-xl flex items-center justify-between">
+    <div class="relative z-10 px-6 py-5 border-b border-white/10 bg-surface-carbon/85 backdrop-blur-xl flex items-center justify-between">
         <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-primary/20 border border-primary/40 flex items-center justify-center text-primary shadow-[0_0_18px_rgba(0,245,155,0.3)]">
                 <i class="bi bi-bag-check-fill text-lg"></i>
@@ -51,7 +51,7 @@
         </div>
     </div>
 
-    <div class="relative z-10 p-6 border-t border-white/10 bg-[#090b0a]/95 backdrop-blur-xl space-y-4" id="cart-footer">
+    <div class="relative z-10 p-6 border-t border-white/10 bg-surface-carbon/95 backdrop-blur-xl space-y-4" id="cart-footer">
         <div class="space-y-2 text-xs font-mono">
             <div class="flex items-center justify-between text-zinc-400">
                 <span>Subtotal</span>

@@ -7,7 +7,6 @@ use App\Services\WishlistService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
 class ProfileController extends Controller
@@ -39,20 +38,12 @@ class ProfileController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            // Emaili bor foydalanuvchi uni o'chira olmaydi (kirish emaili shu). Telegram orqali kirganlarda email bo'sh bo'lishi mumkin.
-            'email' => [$user->email !== null ? 'required' : 'nullable', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+            // Email bu yerda o'zgarmaydi: u kod bilan tasdiqlanib almashadi (ProfileEmailController).
             'phone' => ['nullable', 'string', 'max:32', 'regex:/^[0-9+()\-\s]+$/'],
             'address' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $user->fill($data);
-
-        // Email o'zgarsa, yangi manzil tasdiqlanmagan hisoblanadi (email kod va Google/GitHub bog'lash uchun muhim).
-        if ($user->isDirty('email')) {
-            $user->email_verified_at = null;
-        }
-
-        $user->save();
+        $user->fill($data)->save();
 
         return back()->with('status', 'Profile updated.');
     }

@@ -1,7 +1,30 @@
 @extends('tma.layout')
 
 @section('content')
-<p class="muted small">Hi, {{ auth()->user()->name }}</p>
+@php($me = auth()->user())
+<header class="hello">
+    <span class="avatar" aria-hidden="true">
+        @if ($me->avatarUrl())
+            <img src="{{ $me->avatarUrl() }}" alt="">
+        @else
+            {{ mb_strtoupper(mb_substr($me->name, 0, 1)) }}
+        @endif
+    </span>
+    <div class="grow">
+        <span class="muted small">Welcome back</span>
+        <b>Hi, {{ $me->name }}</b>
+    </div>
+</header>
+
+@if ($home)
+    <section class="hero">
+        <span class="tag">Fresh today</span>
+        <h1>Organic food, delivered fast</h1>
+        <p class="muted small">Free delivery from ${{ number_format((float) config('shop.free_delivery_from'), 0) }}.</p>
+        <a href="{{ route('tma.home', ['discounted' => 1]) }}" class="btn btn-small">See deals</a>
+        <span class="art" aria-hidden="true">🥑</span>
+    </section>
+@endif
 
 <form method="GET" action="{{ route('tma.home') }}" class="search" role="search">
     <input type="search" name="q" value="{{ $search }}" maxlength="100" placeholder="Search products" aria-label="Search products">
@@ -11,7 +34,7 @@
     @if ($discounted)
         <input type="hidden" name="discounted" value="1">
     @endif
-    <button type="submit" class="btn">Search</button>
+    <button type="submit" class="btn btn-icon" aria-label="Search" style="width: 3rem; height: auto"><i class="bi bi-search"></i></button>
 </form>
 
 <div class="chips">
@@ -22,44 +45,32 @@
     @endforeach
 </div>
 
+@if ($deals->isNotEmpty())
+    <div class="section-head">
+        <h2>Hot deals</h2>
+        <a href="{{ route('tma.home', ['discounted' => 1]) }}" class="small accent">View all</a>
+    </div>
+    <div class="rail">
+        @foreach ($deals as $product)
+            @include('tma.card', ['product' => $product])
+        @endforeach
+    </div>
+@endif
+
 @if ($products->isEmpty())
     <div class="center">
+        <i class="bi bi-search empty-icon" aria-hidden="true"></i>
         <p>Nothing found.</p>
         <a href="{{ route('tma.home') }}" class="btn">Show all products</a>
     </div>
 @else
+    <div class="section-head">
+        <h2>{{ $category?->name ?? ($discounted ? 'Deals' : ($search !== '' ? 'Results' : 'All products')) }}</h2>
+        <span class="muted small">{{ $products->total() }} items</span>
+    </div>
     <div class="grid">
         @foreach ($products as $product)
-            @php($variant = $product->cardVariant())
-            @continue(! $variant)
-
-            <article class="card">
-                <a href="{{ route('tma.products.show', $product->slug) }}" class="thumb">
-                    @if ($product->mainImage)
-                        <img src="{{ $product->mainImage->url }}" alt="{{ $product->name }}" loading="lazy">
-                    @else
-                        <span aria-hidden="true">🛒</span>
-                    @endif
-                </a>
-                <h3><a href="{{ route('tma.products.show', $product->slug) }}">{{ $product->name }}</a></h3>
-                <span class="muted small">{{ $variant->name }}</span>
-                <div>
-                    <span class="price">${{ $variant->final_price }}</span>
-                    @if ($variant->has_discount)
-                        <span class="old">${{ $variant->price }}</span>
-                    @endif
-                </div>
-                <form method="POST" action="{{ route('cart.items.store') }}" data-ajax>
-                    @csrf
-                    <input type="hidden" name="variant_id" value="{{ $variant->id }}">
-                    <input type="hidden" name="quantity" value="1">
-                    @if ((float) $variant->stock >= 1)
-                        <button type="submit" class="btn btn-small">Add</button>
-                    @else
-                        <button type="button" class="btn btn-small" disabled>Sold out</button>
-                    @endif
-                </form>
-            </article>
+            @include('tma.card', ['product' => $product])
         @endforeach
     </div>
 

@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Tma;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Services\OrderService;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -21,5 +23,16 @@ class OrderController extends Controller
         abort_unless($order->user_id === $request->user()->id, 404);
 
         return view('tma.order', ['order' => $order->load('items')]);
+    }
+
+    public function reorder(Request $request, Order $order, OrderService $orders): RedirectResponse
+    {
+        abort_unless($order->user_id === $request->user()->id, 404);
+
+        $added = $orders->reorder($order);
+
+        return redirect()->route('tma.cart')->with('status', $added > 0
+            ? "{$added} item(s) added to your cart."
+            : 'None of these items are available right now.');
     }
 }

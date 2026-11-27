@@ -115,7 +115,7 @@ class CommentService
     {
         $roots = $item->comments()
             ->whereNull('parent_id')
-            ->with('user:id,name')
+            ->with('user:id,name,avatar_path')
             ->latest()
             ->latest('id')
             ->paginate(self::PER_PAGE, ['*'], 'comments')
@@ -128,7 +128,7 @@ class CommentService
         while ($level !== []) {
             $batch = Comment::query()
                 ->whereIn('parent_id', $level)
-                ->with('user:id,name')
+                ->with('user:id,name,avatar_path')
                 ->oldest()
                 ->oldest('id')
                 ->get();

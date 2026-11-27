@@ -21,13 +21,13 @@
         <input type="tel" name="phone" value="{{ old('phone', $phone) }}" minlength="7" maxlength="32" autocomplete="tel" placeholder="+998 90 123 45 67" required>
     </label>
     <label class="field"><span>City</span>
-        <input type="text" name="city" value="{{ old('city') }}" maxlength="50" autocomplete="address-level2" required>
+        <input type="text" name="city" value="{{ old('city', $last?->delivery_city) }}" maxlength="50" autocomplete="address-level2" required>
     </label>
     <label class="field"><span>Street address</span>
-        <input type="text" name="address" value="{{ old('address', $user->address) }}" maxlength="150" autocomplete="address-line1" required>
+        <input type="text" name="address" value="{{ old('address', $last?->delivery_street ?? $user->address) }}" maxlength="150" autocomplete="address-line1" required>
     </label>
     <label class="field"><span>Apartment / entrance (optional)</span>
-        <input type="text" name="apartment" value="{{ old('apartment') }}" maxlength="50" autocomplete="address-line2">
+        <input type="text" name="apartment" value="{{ old('apartment', $last?->delivery_apartment) }}" maxlength="50" autocomplete="address-line2">
     </label>
 
     <input type="hidden" id="delivery_lat" name="delivery_lat" value="{{ old('delivery_lat') }}">

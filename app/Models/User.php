@@ -115,4 +115,10 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
 
         return in_array($brandId, $this->brandIdsCache, true);
     }
+    public function isTelegramPlaceholder(): bool
+    {
+        return $this->email !== null
+            && str_ends_with($this->email, '@telegram.invalid');
+    }
 }
+

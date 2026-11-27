@@ -54,10 +54,41 @@
                 @csrf
                 @method('PUT')
                 <x-field name="name" label="Full name" :value="$user->name" autocomplete="name" required />
-                <x-field name="email" label="Email" type="email" :value="$user->email" autocomplete="email" required />
                 <x-field name="phone" label="Phone" type="tel" :value="$user->phone" autocomplete="tel" />
                 <x-field name="address" label="Default address" :value="$user->address" autocomplete="street-address" />
                 <button type="submit" class="water-ripple-target rounded-full bg-primary hover:bg-emerald-400 px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-black transition-colors">Save changes</button>
+            </form>
+        </section>
+
+        <section class="dark-glass-card rounded-3xl p-6">
+            <h2 class="font-display font-bold text-xl text-text-crisp mb-3">Email</h2>
+
+            @if ($user->email)
+                <p class="text-sm text-text-crisp">
+                    {{ $user->email }}
+                    @if ($user->email_verified_at)
+                        <span class="ml-2 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-widest text-primary">Verified</span>
+                    @else
+                        <span class="ml-2 rounded-full border border-red-400/40 bg-red-400/10 px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-widest text-red-300">Not verified</span>
+                    @endif
+                </p>
+            @else
+                <p class="text-sm text-text-muted">No email added yet. Add one to sign in with an email code.</p>
+            @endif
+
+            @if ($user->email && ! $user->email_verified_at)
+                <form method="POST" action="{{ route('profile.email.store') }}" class="mt-3">
+                    @csrf
+                    <input type="hidden" name="email" value="{{ $user->email }}">
+                    <button type="submit" class="water-ripple-target rounded-full border border-primary/40 bg-primary/10 hover:bg-primary hover:text-black px-5 py-2 font-display text-xs font-bold uppercase tracking-wider text-primary transition-colors">Verify this email</button>
+                </form>
+            @endif
+
+            <form method="POST" action="{{ route('profile.email.store') }}" class="mt-5 space-y-4">
+                @csrf
+                <x-field name="email" :label="$user->email ? 'New email' : 'Email'" type="email" autocomplete="email" required />
+                <p class="text-xs text-text-muted">We send a 6-digit code to this address. Your email changes only after you enter the code.</p>
+                <button type="submit" class="water-ripple-target rounded-full bg-primary hover:bg-emerald-400 px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-black transition-colors">{{ $user->email ? 'Change email' : 'Add email' }}</button>
             </form>
         </section>
 

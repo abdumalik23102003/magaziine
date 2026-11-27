@@ -1,9 +1,9 @@
 {{-- Sevimlilar drawer'i. Qatorlar public/js/wishlist-drawer.js tomonidan serverdan kelgan holatdan chiziladi. --}}
 <div class="fixed inset-0 bg-black/65 backdrop-blur-md z-50 transition-opacity duration-300 opacity-0 pointer-events-none" id="wishlist-backdrop"></div>
-<aside aria-label="Liked Products Drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-[#0f1311] border-l border-white/10 shadow-[0_0_60px_rgba(0,0,0,0.85)] z-50 flex flex-col transition-transform duration-300 ease-out translate-x-full" id="wishlist-drawer">
+<aside aria-label="Liked Products Drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-surface-obsidian border-l border-white/10 shadow-[0_0_60px_rgba(0,0,0,0.85)] z-50 flex flex-col transition-transform duration-300 ease-out translate-x-full" id="wishlist-drawer">
     <div class="absolute top-0 right-0 w-64 h-32 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
 
-    <div class="relative z-10 px-6 py-5 border-b border-white/10 bg-[#090b0a]/75 backdrop-blur-xl flex items-center justify-between">
+    <div class="relative z-10 px-6 py-5 border-b border-white/10 bg-surface-carbon/75 backdrop-blur-xl flex items-center justify-between">
         <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
                 <i class="bi bi-heart-fill text-sm"></i>
@@ -37,7 +37,7 @@
         </div>
     </div>
 
-    <div class="relative z-10 p-6 border-t border-white/10 bg-[#090b0a]/90 backdrop-blur-xl space-y-3" id="wishlist-footer">
+    <div class="relative z-10 p-6 border-t border-white/10 bg-surface-carbon/90 backdrop-blur-xl space-y-3" id="wishlist-footer">
         <div class="flex items-center justify-between text-xs font-mono">
             <span class="text-text-muted">Total Saved Value:</span>
             <span class="text-text-crisp font-bold font-display text-sm" id="wishlist-total-value">${{ $wishlistData['total'] }}</span>

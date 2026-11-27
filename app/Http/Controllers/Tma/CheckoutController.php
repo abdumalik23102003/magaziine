@@ -29,13 +29,15 @@ class CheckoutController extends Controller
         }
 
         $user = $request->user();
+        $last = $user->orders()->latest('id')->first();
 
         return view('tma.checkout', [
             'cart' => $cart,
             'methods' => $methods,
             'payments' => config('shop.payment_methods'),
             'user' => $user,
-            'phone' => $user->phone ?: $user->orders()->latest('id')->value('phone'),
+            'phone' => $user->phone ?: $last?->phone,
+            'last' => $last,
         ]);
     }
 

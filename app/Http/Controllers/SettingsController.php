@@ -21,9 +21,7 @@ class SettingsController extends Controller
 
     public function updateAvatar(Request $request, AvatarService $avatars): RedirectResponse
     {
-        $request->validate([
-            'avatar' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.AvatarService::MAX_KB, 'dimensions:max_width=8000,max_height=8000'],
-        ]);
+        $request->validate(['avatar' => AvatarService::uploadRules()]);
 
         $avatars->store($request->user(), $request->file('avatar'));
 

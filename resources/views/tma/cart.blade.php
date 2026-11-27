@@ -8,6 +8,7 @@
 
 @if ($cart['items'] === [])
     <div class="center">
+        <i class="bi bi-bag empty-icon" aria-hidden="true"></i>
         <p>Your cart is empty.</p>
         <a href="{{ route('tma.home') }}" class="btn">Start shopping</a>
     </div>
@@ -49,15 +50,23 @@
         </div>
     @endforeach
 
+    <div class="panel">
+        @if ($cart['qualifies'])
+            <b class="accent">🎁 Free delivery unlocked</b>
+        @else
+            <span class="small">Add <b>${{ $cart['remaining'] }}</b> more for free delivery.</span>
+        @endif
+        <div class="progress" role="progressbar" aria-label="Free delivery progress" aria-valuenow="{{ (int) $cart['progress'] }}" aria-valuemin="0" aria-valuemax="100"><i style="width: {{ min(100, (int) $cart['progress']) }}%"></i></div>
+    </div>
+
+    <div class="panel">
     <div class="row"><span class="muted">Subtotal</span><span>${{ $cart['subtotal'] }}</span></div>
     @if ($cart['tax_rate'])
         <div class="row"><span class="muted">Tax</span><span>${{ $cart['tax'] }}</span></div>
     @endif
     <div class="row"><span class="muted">Delivery</span><span>{{ $cart['qualifies'] ? 'FREE' : 'at checkout' }}</span></div>
-    @unless ($cart['qualifies'])
-        <p class="muted small">Add ${{ $cart['remaining'] }} more for free delivery.</p>
-    @endunless
     <div class="row total"><span>Total</span><span>${{ $cart['total'] }}</span></div>
+    </div>
 
     <a href="{{ route('tma.checkout') }}" class="btn btn-block">Checkout</a>
 @endif

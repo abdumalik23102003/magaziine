@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Services\CartService;
+use App\Services\LoginCodeService;
 use App\Services\SupportChatService;
 use App\Services\WishlistService;
 use App\Support\Visitor;
@@ -47,13 +48,15 @@ class AuthController extends Controller
         return view('pages.auth.register');
     }
 
-    public function register(Request $request): RedirectResponse
+    public function register(Request $request, LoginCodeService $codes): RedirectResponse
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'confirmed', Password::min(8)],
         ]);
+
+        $data['email'] = LoginCodeService::normalize($data['email']);
 
         $token = Visitor::peek();
         $user = User::query()->create($data);
@@ -62,7 +65,19 @@ class AuthController extends Controller
         $request->session()->regenerate();
         $this->adoptGuestData($user, $token);
 
-        return redirect()->intended(route('home'))->with('status', 'Welcome to FoodMart!');
+        // Parol bilan ro'yxatdan o'tganda ham email kod bilan tasdiqlanadi: boshqa odamning emailini oldindan band qilib bo'lmasin.
+        try {
+            $codes->issue($data['email'], $request->ip());
+        } catch (ValidationException) {
+            // Hisob yaratilgan, kod esa yuborilmadi (pochta xatosi yoki limit): keyin profildan tasdiqlanadi.
+            return redirect()->intended(route('home'))
+                ->with('status', 'Welcome to FoodMart! Verify your email from your profile to finish setting up your account.');
+        }
+
+        ProfileEmailController::rememberPending($request, $user, $data['email']);
+
+        return redirect()->route('profile.email.verify')
+            ->with('status', "Welcome to FoodMart! We sent a 6-digit code to {$data['email']}.");
     }
 
     public function logout(Request $request): RedirectResponse

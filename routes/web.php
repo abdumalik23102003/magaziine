@@ -82,5 +82,6 @@ Route::middleware('auth')->group(function () {
 require __DIR__.'/support.php';
 require __DIR__.'/tma.php';
 require __DIR__.'/passwordless.php';
+require __DIR__.'/account.php';
 
 require __DIR__.'/engagement.php';

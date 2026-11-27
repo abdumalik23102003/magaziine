@@ -17,8 +17,18 @@
     @endforelse
 </div>
 
-<p class="muted small">{{ $product->brand->name }}</p>
-<h1>{{ $product->name }}</h1>
+<div class="title-row">
+    <div class="grow">
+        <p class="muted small">
+            {{ $product->brand->name }}
+            @if ($product->rating_count > 0)
+                &middot; <span class="stars">★ {{ number_format((float) $product->rating_avg, 1) }}</span> ({{ $product->rating_count }})
+            @endif
+        </p>
+        <h1>{{ $product->name }}</h1>
+    </div>
+    @include('tma.heart', ['product' => $product])
+</div>
 @if ($product->description)
     <p class="muted">{{ $product->description }}</p>
 @endif
@@ -51,4 +61,44 @@
 
     <button type="submit" class="btn btn-block" @disabled(! $picked)>{{ $picked ? 'Add to cart' : 'Sold out' }}</button>
 </form>
+
+<h2>Reviews</h2>
+@unless ($rated)
+    <form method="POST" action="{{ route('tma.reviews.store', $product->slug) }}" class="panel" data-once>
+        @csrf
+        <div class="rate" role="radiogroup" aria-label="Your rating">
+            @foreach ([5, 4, 3, 2, 1] as $star)
+                <input type="radio" name="rating" id="rate-{{ $star }}" value="{{ $star }}" @checked((int) old('rating') === $star) required>
+                <label for="rate-{{ $star }}" aria-label="{{ $star }} stars">★</label>
+            @endforeach
+        </div>
+        <label class="field"><span>Your review (optional)</span>
+            <textarea name="body" rows="2" maxlength="2000">{{ old('body') }}</textarea>
+        </label>
+        <button type="submit" class="btn btn-soft btn-small">Send review</button>
+    </form>
+@endunless
+
+@forelse ($reviews as $review)
+    <div class="panel">
+        <div class="row">
+            <b>{{ $review->user?->name ?? 'Customer' }}</b>
+            @if ($review->rating)
+                <span class="stars">{{ str_repeat('★', $review->rating) }}</span>
+            @endif
+        </div>
+        @if ($review->body !== '')
+            <p class="muted small">{{ $review->body }}</p>
+        @endif
+        @if ($review->user_id === auth()->id())
+            <form method="POST" action="{{ route('tma.reviews.destroy', $review) }}" data-confirm="Delete your review?">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-danger btn-small">Delete</button>
+            </form>
+        @endif
+    </div>
+@empty
+    <p class="muted small">No reviews yet.</p>
+@endforelse
 @endsection

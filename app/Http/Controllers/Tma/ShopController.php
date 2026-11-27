@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Tma;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\WishlistItem;
 use App\Services\CartService;
+use App\Services\CommentService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -37,9 +39,14 @@ class ShopController extends Controller
             });
         }
 
+        $onSale = fn (Builder $variants) => $variants->where('discount_percentage', '>', 0);
+
         if ($discounted) {
-            $query->whereHas('activeVariants', fn (Builder $variants) => $variants->where('discount_percentage', '>', 0));
+            $query->whereHas('activeVariants', $onSale);
         }
+
+        // Aksiya bloki faqat filtrsiz bosh sahifada.
+        $home = ! $category && $search === '' && ! $discounted && $request->integer('page', 1) <= 1;
 
         return view('tma.catalog', [
             'products' => $query->paginate(self::PER_PAGE)->withQueryString(),
@@ -47,10 +54,15 @@ class ShopController extends Controller
             'category' => $category,
             'search' => $search,
             'discounted' => $discounted,
+            'home' => $home,
+            'favorites' => $this->favoriteIds($request),
+            'deals' => $home
+                ? Product::query()->active()->forCard()->whereHas('activeVariants', $onSale)->latest('id')->limit(8)->get()
+                : collect(),
         ]);
     }
 
-    public function product(Product $product): View
+    public function product(Request $request, Product $product, CommentService $comments): View
     {
         abort_unless($product->isVisible(), 404);
 
@@ -58,7 +70,18 @@ class ShopController extends Controller
 
         abort_if($product->activeVariants->isEmpty(), 404);
 
-        return view('tma.product', ['product' => $product]);
+        return view('tma.product', [
+            'product' => $product,
+            'favorites' => $this->favoriteIds($request),
+            'reviews' => $product->comments()->whereNull('parent_id')->with('user:id,name,avatar_path')->latest('id')->limit(10)->get(),
+            'rated' => $comments->hasRated($request->user(), $product),
+        ]);
+    }
+
+    /** @return array<int, int> */
+    private function favoriteIds(Request $request): array
+    {
+        return WishlistItem::query()->where('user_id', $request->user()->id)->pluck('product_id')->map(fn ($id): int => (int) $id)->all();
     }
 
     public function cart(CartService $cartService): View

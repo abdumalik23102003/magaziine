@@ -263,6 +263,13 @@
     disable: () => setEnabled(false),
     toggle: () => setEnabled(!running),
     isEnabled: () => running,
+    /* Saqlangan tanlovni o'chirib, standart holatga qaytaradi. */
+    reset: () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* storage blocked */ }
+      if (wantOn()) start(); else stop();
+      syncButton();
+      window.dispatchEvent(new CustomEvent('fm:cursor'));
+    },
   };
 
   const toggleBtn = document.getElementById('cursor-toggle');
