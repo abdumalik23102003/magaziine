@@ -30,3 +30,7 @@ Homestead.yaml
 Thumbs.db
 
 faza*.sh
+# Bir martalik yordamchi skriptlar va zaxira nusxalar
+/.auth-upgrade-backup
+/magaziine-*.sh
+/auth-context.txt
