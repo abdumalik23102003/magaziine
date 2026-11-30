@@ -67,6 +67,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/checkout/geocode/reverse', [CheckoutGeocodeController::class, 'reverse'])->middleware('throttle:30,1')->name('checkout.geocode.reverse');
     Route::post('/checkout/geocode/search', [CheckoutGeocodeController::class, 'search'])->middleware('throttle:12,1')->name('checkout.geocode.search');
 
+    Route::put("/orders/{order}", [\App\Http\Controllers\Tma\OrderController::class, "update"])->name("orders.update");
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
     Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
     Route::post('/orders/{order}/reorder', [OrderController::class, 'reorder'])->name('orders.reorder');

@@ -42,19 +42,19 @@ class ProfileController extends Controller
     public function updateTelegram(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'telegram_notifications' => ['nullable', 'boolean'],
-            'locale' => ['required', Rule::in((array) config('telegram.locales'))],
+            'locale' => ['sometimes', 'string', 'in:uz,ru,en'],
+            'telegram_notifications' => ['sometimes', 'boolean'],
         ]);
 
-        $request->user()->forceFill([
-            'telegram_notifications' => $request->boolean('telegram_notifications'),
-            'locale' => $data['locale'],
+        $user = $request->user();
+
+        $user->forceFill([
+            'locale' => $data['locale'] ?? $user->locale ?? 'uz',
+            'telegram_notifications' => $data['telegram_notifications'] ?? false,
         ])->save();
 
-        return redirect()->route('tma.profile')->with('status', 'Telegram settings saved.');
+        return redirect()->route('tma.profile')->with('status', 'Telegram settings updated.');
     }
-
-    /** Telegramda ochilgan vaqtinchalik hisobni mavjud sayt hisobiga qo'shadi (email va parol bilan). */
     public function link(Request $request, TelegramLinkService $links, TelegramAuthService $telegram): RedirectResponse
     {
         $current = $request->user();

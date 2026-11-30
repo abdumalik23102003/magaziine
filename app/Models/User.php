@@ -16,7 +16,6 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Storage;
 
-/** role va is_active ataylab $fillable da yo'q: oddiy forma orqali o'zgarmasin. */
 #[Fillable(['name', 'email', 'password', 'phone', 'address'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser, HasAvatar
@@ -39,6 +38,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
             'password' => 'hashed',
             'role' => UserRole::class,
             'is_active' => 'boolean',
+            'has_password' => 'boolean',
         ];
     }
 
@@ -52,7 +52,6 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
         return $this->hasRole(UserRole::Admin);
     }
 
-    /** Admin panelga kira oladigan xodimlar. */
     public function isStaff(): bool
     {
         return $this->hasRole(UserRole::Admin, UserRole::Moderator, UserRole::Operator);
@@ -71,19 +70,16 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
         };
     }
 
-    /** Profil rasmi URL i (yo'q bo'lsa null: sayt bosh harf, Filament standart avatar ko'rsatadi). */
     public function avatarUrl(): ?string
     {
         return $this->avatar_path ? Storage::disk('public')->url($this->avatar_path) : null;
     }
 
-    /** Filament panellaridagi avatar (admin va partner). */
     public function getFilamentAvatarUrl(): ?string
     {
         return $this->avatarUrl();
     }
 
-    /** Google / GitHub hisoblari (Telegram bu yerda emas: u users.telegram_id da). */
     public function socialAccounts(): HasMany
     {
         return $this->hasMany(SocialAccount::class);
@@ -99,7 +95,6 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
         return $this->hasMany(Order::class);
     }
 
-    /** Hamkor boshqaradigan brendlar. */
     public function brands(): BelongsToMany
     {
         return $this->belongsToMany(Brand::class)->withTimestamps();
@@ -111,14 +106,18 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
             return false;
         }
 
-        $this->brandIdsCache ??= $this->brands()->pluck('brands.id')->map(fn ($id): int => (int) $id)->all();
+        $this->brandIdsCache ??= $this->brands()
+            ->pluck('brands.id')
+            ->map(fn ($id): int => (int) $id)
+            ->all();
 
         return in_array($brandId, $this->brandIdsCache, true);
     }
+
     public function isTelegramPlaceholder(): bool
     {
-        return $this->email !== null
-            && str_ends_with($this->email, '@telegram.invalid');
+        return $this->telegram_id !== null
+            && ! $this->has_password
+            && ($this->email === null || str_ends_with($this->email, '@telegram.invalid'));
     }
 }
-

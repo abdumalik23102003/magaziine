@@ -58,7 +58,7 @@
 @if ($order->isCancellableByCustomer())
     <details class="panel edit">
         <summary>Edit delivery details</summary>
-        <form method="POST" action="{{ route('orders.update', $order) }}" data-once>
+        <form method="POST" action="{{ route('tma.orders.update', $order) }}" data-once>
             @csrf
             @method('PUT')
             <label class="field"><span>Phone</span>
@@ -77,7 +77,7 @@
         </form>
     </details>
 
-    <form method="POST" action="{{ route('orders.cancel', $order) }}" data-confirm="Cancel this order?">
+    <form method="POST" action="{{ route('tma.orders.cancel', $order) }}" data-confirm="Cancel this order?">
         @csrf
         <button type="submit" class="btn btn-danger btn-block">Cancel order</button>
     </form>
