@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Services\TelegramBot\BotRouter;
+use App\Services\Telegram\Bot\BotKernel;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -12,7 +12,7 @@ use Throwable;
 
 final class TelegramBotWebhookController
 {
-    public function __invoke(Request $request, BotRouter $router): JsonResponse
+    public function __invoke(Request $request, BotKernel $bot): JsonResponse
     {
         $secret = (string) config('telegram_bot.webhook_secret');
         $given = (string) $request->header('X-Telegram-Bot-Api-Secret-Token', '');
@@ -34,7 +34,7 @@ final class TelegramBotWebhookController
         }
 
         try {
-            $router->dispatch($update);
+            $bot->handle($update);
         } catch (Throwable $e) {
             report($e);
         }

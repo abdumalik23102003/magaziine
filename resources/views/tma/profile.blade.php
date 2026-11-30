@@ -46,9 +46,6 @@
     <label class="field"><span>Name</span>
         <input type="text" name="name" value="{{ old('name', $user->name) }}" maxlength="120" required>
     </label>
-    <label class="field"><span>Email{{ $user->email === null ? ' (optional)' : '' }}</span>
-        <input type="email" name="email" value="{{ old('email', $user->email) }}" maxlength="255" @required($user->email !== null)>
-    </label>
     <label class="field"><span>Phone</span>
         <input type="tel" name="phone" value="{{ old('phone', $user->phone) }}" maxlength="32">
     </label>
@@ -58,13 +55,29 @@
     <button type="submit" class="btn btn-block">Save</button>
 </form>
 
+<h2>Email</h2>
+<form method="POST" action="{{ route('tma.profile.email.store') }}" class="panel" data-once>
+    @csrf
+    <p class="muted small">
+        @if ($user->email)
+            {{ $user->email }} &middot; {{ $user->email_verified_at ? 'verified' : 'not verified' }}
+        @else
+            No email added yet.
+        @endif
+    </p>
+    <label class="field"><span>{{ $user->email ? 'New or current email' : 'Email' }}</span>
+        <input type="email" name="email" value="{{ old('email', $user->email_verified_at ? '' : $user->email) }}" maxlength="255" autocomplete="email" required>
+    </label>
+    <button type="submit" class="btn btn-small">Send code</button>
+</form>
+
 @if ($placeholder)
     <h2>Already shop on the website?</h2>
     <form method="POST" action="{{ route('tma.profile.link') }}" class="panel" data-once>
         @csrf
         <p class="muted small">Sign in once to use the same account here, in the bot and on the website. Your cart, favorites and orders move with you.</p>
         <label class="field"><span>Website email</span>
-            <input type="email" name="email" value="{{ old('email') }}" maxlength="255" autocomplete="username" required>
+            <input type="email" name="email" value="{{ $errors->has('link') ? old('email') : '' }}" maxlength="255" autocomplete="username" required>
         </label>
         <label class="field"><span>Password</span>
             <input type="password" name="password" maxlength="255" autocomplete="current-password" required>

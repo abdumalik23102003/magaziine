@@ -6,6 +6,8 @@ use App\Enums\UserRole;
 use App\Models\User;
 use App\Support\TelegramLoginWidget;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -125,6 +127,29 @@ class TelegramAuthService
         return $user;
     }
 
+    /**
+     * Parolsiz kirish (Mini App yoki botdagi bir martalik havola). Mehmon savati, sevimlilari va
+     * support suhbati hisobga qo'shiladi. true qaytsa sessiyada boshqa foydalanuvchi bor edi.
+     */
+    public function login(Request $request, User $user): bool
+    {
+        if ($request->user()?->is($user)) {
+            return false;
+        }
+
+        $switched = Auth::check();
+
+        // Boshqa hisob ochiq qolgan bo'lsa, uning sessiyasi yangi foydalanuvchiga o'tmasin.
+        if ($switched) {
+            Auth::logout();
+            $request->session()->invalidate();
+        }
+
+        app(WebSignIn::class)->login($request, $user);
+
+        return $switched;
+    }
+
     /** @param  array<string, mixed>  $telegram */
     private function register(array $telegram): User
     {
@@ -136,8 +161,14 @@ class TelegramAuthService
             'password' => Str::random(48),
         ]);
 
+        $language = substr((string) ($telegram['language_code'] ?? ''), 0, 2);
+
         try {
-            $user->forceFill(['telegram_id' => $telegram['id']])->save();
+            $user->forceFill([
+                'telegram_id' => $telegram['id'],
+                'has_password' => false,
+                'locale' => in_array($language, (array) config('telegram.locales'), true) ? $language : null,
+            ])->save();
         } catch (UniqueConstraintViolationException) {
             return User::query()->where('telegram_id', $telegram['id'])->firstOrFail();
         }

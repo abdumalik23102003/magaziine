@@ -29,7 +29,7 @@
              data-center-lat="{{ $map['center_lat'] }}" data-center-lng="{{ $map['center_lng'] }}" data-zoom="{{ $map['zoom'] }}"
              data-tiles="{{ $map['tiles'] }}" data-attribution="{{ $map['attribution'] }}"
              data-pin-lat="{{ $pin['lat'] }}" data-pin-lng="{{ $pin['lng'] }}" data-pin-source="{{ $pin['source'] }}"
-             data-reverse-url="{{ route('checkout.geocode.reverse') }}" data-search-url="{{ route('checkout.geocode.search') }}"></div>
+             data-reverse-url="{{ route('checkout.geocode.reverse', [], false) }}" data-search-url="{{ route('checkout.geocode.search', [], false) }}"></div>
         <div id="map-loading" class="pointer-events-none absolute right-3 top-3 z-10 hidden items-center gap-2 rounded-full bg-black/70 px-3 py-1.5 text-[11px] font-mono text-text-crisp [&:not(.hidden)]:flex" role="status">
             <i class="bi bi-arrow-repeat animate-spin text-primary"></i> Loading…
         </div>

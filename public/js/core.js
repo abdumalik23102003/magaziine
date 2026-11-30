@@ -36,6 +36,37 @@
     return data;
   };
 
+  // Brauzer joylashuvi: avval aniq usul, u ishlamasa taxminiy (Wi-Fi/tarmoq) usul bilan qayta urinadi.
+  fm.locate = function (done, fail) {
+    if (!window.isSecureContext) {
+      fail('Location works only on https:// or http://localhost. Open the site that way.');
+      return;
+    }
+    if (!navigator.geolocation) {
+      fail('Your browser does not support geolocation.');
+      return;
+    }
+
+    const reasons = {
+      1: 'Location permission is blocked. Allow it for this site in your browser settings.',
+      2: 'Your device could not find its position. Turn on Location Services (macOS: System Settings, Privacy & Security, Location Services) and Wi-Fi.',
+      3: 'The location request timed out.',
+    };
+    const ask = (precise) => navigator.geolocation.getCurrentPosition(
+      done,
+      (err) => {
+        if (precise && err.code !== 1) {
+          ask(false);
+          return;
+        }
+        console.error('Geolocation error:', err.code, err.message);
+        fail(reasons[err.code] || 'Could not get your location.', err.code);
+      },
+      { enableHighAccuracy: precise, timeout: precise ? 8000 : 15000, maximumAge: precise ? 60000 : 600000 }
+    );
+    ask(true);
+  };
+
   fm.toast = function (message, type) {
     let box = document.getElementById('fm-toast-box');
     if (!box) {

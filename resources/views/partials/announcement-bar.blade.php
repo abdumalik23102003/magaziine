@@ -9,7 +9,7 @@
 <span class="font-mono text-primary font-bold px-2 py-0.5 rounded bg-primary/10 border border-primary/20 tracking-wider">FRESHORGANIC</span>
 </div>
 <div class="hidden md:flex items-center gap-3 text-zinc-400">
-<button type="button" id="location-btn" data-url="{{ route('location.resolve') }}" title="Update my location" aria-label="Update my location" class="water-ripple-target group flex items-center gap-1.5 rounded-full px-3 py-1 hover:bg-white/5 hover:text-text-crisp transition-colors cursor-pointer">
+<button type="button" id="location-btn" data-url="{{ route('location.resolve', [], false) }}" data-approximate-url="{{ route('location.approximate', [], false) }}" title="Update my location" aria-label="Update my location" class="water-ripple-target group flex items-center gap-1.5 rounded-full px-3 py-1 hover:bg-white/5 hover:text-text-crisp transition-colors cursor-pointer">
 <i class="bi bi-geo-alt-fill text-primary"></i>
 <span>Hub:</span>
 <strong id="location-label" class="text-text-crisp max-w-[11rem] truncate">{{ session('location', config('location.default')) }}</strong>

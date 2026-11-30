@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Services\Telegram;
+
+use App\Models\Order;
+use App\Models\SupportMessage;
+use App\Models\User;
+
+/** Foydalanuvchiga botdan xabar: buyurtma qabul qilindi, holati o'zgardi, operator javob berdi. */
+class TelegramNotifier
+{
+    public function __construct(private BotApi $api, private TelegramUrls $urls) {}
+
+    public function orderPlaced(Order $order): void
+    {
+        $user = $order->user;
+        if (! $user || ! $user->telegram_notifications) {
+            return;
+        }
+
+        $locale = $this->locale($user);
+        $lines = $order->items
+            ->map(fn ($item): string => '• '.e($item->product_name).' ('.e((string) $item->variant_name).') × '.(int) $item->quantity)
+            ->implode("\n");
+
+        $this->send($user, __('notify.order_placed', [
+            'number' => $order->number,
+            'items' => $lines,
+            'total' => $order->total_price,
+            'address' => e((string) $order->address),
+        ], $locale), $this->orderButtons($order, $locale));
+    }
+
+    public function orderStatusChanged(Order $order): void
+    {
+        $user = $order->user;
+        if (! $user || ! $user->telegram_notifications) {
+            return;
+        }
+
+        $locale = $this->locale($user);
+
+        $this->send($user, __('notify.status.'.$order->status->value, [
+            'number' => $order->number,
+            'total' => $order->total_price,
+        ], $locale), $this->orderButtons($order, $locale));
+    }
+
+    /** Operator javobi xabarnomalar o'chiq bo'lsa ham yuboriladi: bu foydalanuvchining o'z savoliga javob. */
+    public function supportReply(SupportMessage $message): void
+    {
+        $user = $message->conversation?->user;
+        if (! $user) {
+            return;
+        }
+
+        $locale = $this->locale($user);
+
+        $this->send($user, __('notify.support', ['body' => e($message->body)], $locale), [
+            'inline_keyboard' => [[['text' => __('notify.reply', [], $locale), 'callback_data' => 'support']]],
+        ]);
+    }
+
+    public function accountLinked(User $user): void
+    {
+        $this->send($user, __('notify.linked', ['name' => e($user->name)], $this->locale($user)));
+    }
+
+    /** @param  array<string, mixed>  $markup */
+    public function send(User $user, string $text, array $markup = []): void
+    {
+        if ($user->telegram_id === null || ! $this->api->configured()) {
+            return;
+        }
+
+        $this->api->sendMessage($user->telegram_id, $text, $markup);
+    }
+
+    public function locale(User $user): string
+    {
+        return in_array($user->locale, (array) config('telegram.locales'), true)
+            ? $user->locale
+            : (string) config('telegram.default_locale');
+    }
+
+    /** @return array<string, mixed> */
+    private function orderButtons(Order $order, string $locale): array
+    {
+        $row = [['text' => __('notify.view_order', [], $locale), 'callback_data' => 'o:'.$order->id]];
+
+        $url = $this->urls->app('orders/'.$order->id);
+        if ($this->urls->isPublic($url)) {
+            $row[] = ['text' => __('notify.open_app', [], $locale), 'web_app' => ['url' => $url]];
+        }
+
+        return ['inline_keyboard' => [$row]];
+    }
+}

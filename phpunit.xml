@@ -31,5 +31,12 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <!-- Testlar haqiqiy botga xabar yubormasin. -->
+        <env name="TELEGRAM_BOT_TOKEN" value="" force="true"/>
+        <env name="TELEGRAM_BOT_USERNAME" value="" force="true"/>
+        <env name="TELEGRAM_WEBAPP_URL" value="" force="true"/>
+        <env name="TELEGRAM_PUBLIC_URL" value="" force="true"/>
+        <env name="TELEGRAM_DEFAULT_LOCALE" value="uz" force="true"/>
+        <env name="GEOCODING_DRIVER" value="nominatim"/>
     </php>
 </phpunit>

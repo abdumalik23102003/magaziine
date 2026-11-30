@@ -5,6 +5,7 @@ namespace App\Services;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 /** Koordinatadan qisqa joy nomi ("Chicago, IL") beradi. Provayder: OSM Nominatim. */
@@ -28,6 +29,61 @@ class LocationService
         return $name;
     }
 
+    /**
+     * IP manzil bo'yicha taxminiy shahar (provayder: GeoJS). Aniqligi shahar darajasida, VPN yoqilgan bo'lsa
+     * VPN joylashuvi chiqadi.
+     */
+    public function fromIp(?string $ip): ?string
+    {
+        $base = rtrim((string) config('location.ip_url'), '/');
+
+        if ($base === '') {
+            return null;
+        }
+
+        $public = filter_var((string) $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false;
+
+        // Lokal ishlatishda so'rov Docker yoki localhost manzilidan keladi: provayder tashqi IP ni o'zi aniqlaydi.
+        // Serverda esa bu server joylashuvini ko'rsatib qo'yardi, shuning uchun faqat local muhitda.
+        if (! $public && ! app()->environment('local', 'testing')) {
+            return null;
+        }
+
+        $key = $public ? 'location:ip:'.md5((string) $ip) : null;
+        $cached = $key ? Cache::get($key) : null;
+
+        if (is_string($cached)) {
+            return $cached;
+        }
+
+        try {
+            $response = Http::acceptJson()->timeout(5)->get($public ? "{$base}/{$ip}.json" : "{$base}.json");
+        } catch (ConnectionException) {
+            Log::warning('IP location lookup failed: could not connect.');
+
+            return null;
+        }
+
+        if (! $response->successful()) {
+            Log::warning('IP location lookup failed.', ['status' => $response->status()]);
+
+            return null;
+        }
+
+        $name = $this->shorten(array_filter([
+            'city' => $response->json('city'),
+            'state' => $response->json('region'),
+            'country' => $response->json('country'),
+            'country_code' => $response->json('country_code'),
+        ]));
+
+        if ($key && $name !== null) {
+            Cache::put($key, $name, 3600);
+        }
+
+        return $name;
+    }
+
     private function lookup(float $lat, float $lng): ?string
     {
         try {
@@ -43,10 +99,14 @@ class LocationService
                     'accept-language' => 'en',
                 ]);
         } catch (ConnectionException) {
+            Log::warning('Location lookup failed: could not connect. Run: php artisan location:check');
+
             return null;
         }
 
         if (! $response->successful()) {
+            Log::warning('Location lookup failed.', ['status' => $response->status()]);
+
             return null;
         }
 

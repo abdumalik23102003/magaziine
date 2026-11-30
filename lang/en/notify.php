@@ -1,0 +1,17 @@
+<?php
+
+return [
+    'order_placed' => "✅ <b>Order :number received</b>\n\n:items\n\n💰 Total: <b>$:total</b>\n📍 :address\n\nWe will message you here when its status changes.",
+    'status' => [
+        'pending' => '🕒 Order <b>:number</b> is back in the queue.',
+        'processing' => '👨‍🍳 Order <b>:number</b> is being prepared.',
+        'shipped' => '🚚 Order <b>:number</b> is on the way. Keep your phone close.',
+        'completed' => '🎉 Order <b>:number</b> was delivered. Thank you!',
+        'cancelled' => '❌ Order <b>:number</b> was cancelled ($:total).',
+    ],
+    'view_order' => '📦 View order',
+    'open_app' => '🛍 Mini App',
+    'support' => "💬 <b>Support:</b>\n:body",
+    'reply' => '✍️ Reply',
+    'linked' => '🔗 Done, <b>:name</b>! The website, the bot and the Mini App are now one account.',
+];

@@ -50,12 +50,15 @@ class ProfileController extends Controller
 
     public function password(Request $request): RedirectResponse
     {
+        $user = $request->user();
+
         $data = $request->validate([
-            'current_password' => ['required', 'current_password'],
+            // Telegramda ochilgan hisobda eski parol yo'q.
+            'current_password' => $user->has_password ? ['required', 'current_password'] : ['nullable'],
             'password' => ['required', 'confirmed', Password::min(8)],
         ]);
 
-        $request->user()->update(['password' => $data['password']]);
+        $user->forceFill(['password' => $data['password'], 'has_password' => true])->save();
 
         return back()->with('status', 'Password changed.');
     }

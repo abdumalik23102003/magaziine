@@ -46,6 +46,7 @@ Route::delete('/wishlist/{productId}', [WishlistController::class, 'destroy'])->
 
 // Joylashuv (header tugmasi)
 Route::post('/location/resolve', [LocationController::class, 'resolve'])->middleware('throttle:10,1')->name('location.resolve');
+Route::post('/location/approximate', [LocationController::class, 'approximate'])->middleware('throttle:10,1,location-ip')->name('location.approximate');
 
 // Sozlamalar: hamma uchun (mehmon ham). Rasm yuklash/o'chirish faqat kirganlar uchun (pastda).
 Route::get('/settings', [SettingsController::class, 'show'])->name('settings');
@@ -67,8 +68,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/checkout/geocode/reverse', [CheckoutGeocodeController::class, 'reverse'])->middleware('throttle:30,1')->name('checkout.geocode.reverse');
     Route::post('/checkout/geocode/search', [CheckoutGeocodeController::class, 'search'])->middleware('throttle:12,1')->name('checkout.geocode.search');
 
-    Route::put("/orders/{order}", [\App\Http\Controllers\Tma\OrderController::class, "update"])->name("orders.update");
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+    Route::put('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');
     Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
     Route::post('/orders/{order}/reorder', [OrderController::class, 'reorder'])->name('orders.reorder');
 
@@ -79,6 +80,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/settings/avatar', [SettingsController::class, 'updateAvatar'])->middleware('throttle:10,1')->name('settings.avatar.update');
     Route::delete('/settings/avatar', [SettingsController::class, 'destroyAvatar'])->name('settings.avatar.destroy');
 });
+
+require __DIR__.'/telegram.php';
 
 require __DIR__.'/support.php';
 require __DIR__.'/tma.php';

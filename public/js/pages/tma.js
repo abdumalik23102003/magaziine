@@ -168,30 +168,96 @@
     render();
   }
 
-  // Checkout: ixtiyoriy joylashuv (kuryer uchun koordinata).
+  // Checkout: ixtiyoriy joylashuv. Telegram LocationManager (8.0+), bo'lmasa brauzer joylashuvi.
   const locate = document.getElementById('tma-locate');
   if (locate) {
     const info = document.getElementById('tma-locate-info');
-    locate.addEventListener('click', () => {
-      if (!navigator.geolocation) {
-        info.textContent = 'Location is not available on this device.';
+    const settings = document.getElementById('tma-locate-settings');
+    const manager = tg && tg.initData && tg.isVersionAtLeast('8.0') ? tg.LocationManager : null;
+
+    const finish = (message) => {
+      info.textContent = message;
+      locate.disabled = false;
+    };
+
+    // Bo'sh shahar va ko'cha maydonlari koordinata bo'yicha to'ldiriladi (yozilgani o'zgarmaydi).
+    async function fillAddress(lat, lng) {
+      const city = document.querySelector('input[name="city"]');
+      const street = document.querySelector('input[name="address"]');
+      if (!city || !street || (city.value.trim() && street.value.trim())) return;
+
+      try {
+        const res = await fetch(locate.dataset.reverseUrl, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-TOKEN': meta('csrf-token') },
+          body: JSON.stringify({ lat, lng }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.address) throw new Error('lookup');
+        const a = data.address;
+        if (!city.value.trim() && a.city) city.value = a.city;
+        if (!street.value.trim()) street.value = [a.street, a.house_number].filter(Boolean).join(' ');
+        info.textContent = 'Location added. Please check the address.';
+      } catch (e) {
+        info.textContent = 'Location added. Please type the address.';
+      }
+    }
+
+    function found(lat, lng) {
+      document.getElementById('delivery_lat').value = lat.toFixed(7);
+      document.getElementById('delivery_lng').value = lng.toFixed(7);
+      if (settings) settings.hidden = true;
+      finish('Location added.');
+      haptic('success');
+      fillAddress(lat, lng);
+    }
+
+    function browser() {
+      if (!window.isSecureContext || !navigator.geolocation) {
+        finish('Location is not available here. Please type your address.');
         return;
       }
+      const ask = (precise) => navigator.geolocation.getCurrentPosition(
+        (pos) => found(pos.coords.latitude, pos.coords.longitude),
+        (err) => {
+          if (precise && err.code !== 1) {
+            ask(false);
+            return;
+          }
+          finish(err.code === 1
+            ? 'Location permission is blocked. Allow it and try again, or type your address.'
+            : 'Could not get your location. Turn on location on your device, or type your address.');
+        },
+        { enableHighAccuracy: precise, timeout: precise ? 8000 : 15000, maximumAge: precise ? 60000 : 600000 }
+      );
+      ask(true);
+    }
+
+    function telegram() {
+      if (!manager.isLocationAvailable) {
+        browser();
+        return;
+      }
+      manager.getLocation((data) => {
+        if (data) {
+          found(data.latitude, data.longitude);
+        } else if (manager.isAccessRequested && !manager.isAccessGranted && settings) {
+          settings.hidden = false;
+          finish('Allow location access for this bot, then press the button again.');
+        } else {
+          browser();
+        }
+      });
+    }
+
+    locate.addEventListener('click', () => {
       locate.disabled = true;
       info.textContent = 'Locating...';
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          document.getElementById('delivery_lat').value = pos.coords.latitude.toFixed(7);
-          document.getElementById('delivery_lng').value = pos.coords.longitude.toFixed(7);
-          info.textContent = 'Location added.';
-          locate.disabled = false;
-        },
-        () => {
-          info.textContent = 'Could not get your location. Allow access and try again.';
-          locate.disabled = false;
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
+      if (!manager) browser();
+      else if (manager.isInited) telegram();
+      else manager.init(telegram);
     });
+    if (settings && manager) settings.addEventListener('click', () => manager.openSettings());
   }
 })();

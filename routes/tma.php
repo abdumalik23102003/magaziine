@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Tma\AuthController;
 use App\Http\Controllers\Tma\CheckoutController;
+use App\Http\Controllers\Tma\EmailController;
 use App\Http\Controllers\Tma\FavoriteController;
 use App\Http\Controllers\Tma\OrderController;
 use App\Http\Controllers\Tma\ProfileController;
@@ -25,15 +26,14 @@ Route::prefix('tma')->name('tma.')->group(function () {
 
         Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
         Route::get('orders/{order}', [OrderController::class, 'show'])->name('orders.show');
-        Route::put('orders/{order}', [OrderController::class, 'update'])->name('orders.update');
-        Route::post('orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
-
-        Route::put('orders/{order}', [OrderController::class, 'update'])->name('orders.update');
         Route::post('orders/{order}/reorder', [OrderController::class, 'reorder'])->name('orders.reorder');
 
         Route::view('support', 'tma.support')->name('support');
 
         Route::get('profile', [ProfileController::class, 'show'])->name('profile');
+        Route::post('profile/email', [EmailController::class, 'store'])->middleware('throttle:6,1,profile-email-send')->name('profile.email.store');
+        Route::get('profile/email/verify', [EmailController::class, 'verifyForm'])->name('profile.email.verify');
+        Route::post('profile/email/verify', [EmailController::class, 'verify'])->middleware('throttle:10,1,profile-email-verify')->name('profile.email.confirm');
         Route::post('profile/avatar', [ProfileController::class, 'updateAvatar'])->middleware('throttle:10,1,tma-avatar')->name('profile.avatar.update');
         Route::delete('profile/avatar', [ProfileController::class, 'destroyAvatar'])->name('profile.avatar.destroy');
         Route::put('profile/telegram', [ProfileController::class, 'updateTelegram'])->name('profile.telegram.update');

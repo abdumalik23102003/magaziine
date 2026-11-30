@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\CartService;
 use App\Services\OrderService;
+use App\Support\DeliveryAddress;
 use App\Support\Money;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -87,7 +88,7 @@ class CheckoutController extends Controller
         $order = $this->orders->place($request->user(), [
             'name' => $data['name'],
             'phone' => $data['phone'],
-            'address' => $this->formatAddress($data),
+            'address' => DeliveryAddress::format($data),
             'delivery_method' => $data['delivery_method'],
             'payment_method' => $data['payment_method'],
             'note' => $data['note'] ?? null,
@@ -112,27 +113,6 @@ class CheckoutController extends Controller
         return redirect()
             ->route('orders.show', $order)
             ->with('status', "Order {$order->number} placed. Thank you!");
-    }
-
-    /**
-     * Buyurtmaning to'liq manzil matni. Shahar ALOHIDA oxirida qoladi: hamkor panelidagi "City" ustuni
-     * (OrderItemResource) manzilning oxirgi ", " dan keyingi qismini shahar deb oladi.
-     *
-     * @param  array<string, mixed>  $data
-     */
-    private function formatAddress(array $data): string
-    {
-        $head = collect([
-            trim($data['address'].' '.($data['house_number'] ?? '')),
-            $data['apartment'] ?? null,
-            ! empty($data['entrance']) ? 'entrance '.$data['entrance'] : null,
-            ! empty($data['floor']) ? 'floor '.$data['floor'] : null,
-            $data['district'] ?? null,
-        ])->filter()->implode(', ');
-
-        $tail = ', '.$data['city'];
-
-        return Str::limit($head, 255 - mb_strlen($tail), '').$tail;
     }
 
     /**

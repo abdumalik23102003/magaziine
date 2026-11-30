@@ -93,11 +93,13 @@
         </section>
 
         <section class="dark-glass-card rounded-3xl p-6">
-            <h2 class="font-display font-bold text-xl text-text-crisp mb-5">Change password</h2>
+            <h2 class="font-display font-bold text-xl text-text-crisp mb-5">{{ $user->has_password ? 'Change password' : 'Set a password' }}</h2>
             <form method="POST" action="{{ route('profile.password') }}" class="space-y-4">
                 @csrf
                 @method('PUT')
-                <x-field name="current_password" label="Current password" type="password" autocomplete="current-password" required />
+                @if ($user->has_password)
+                    <x-field name="current_password" label="Current password" type="password" autocomplete="current-password" required />
+                @endif
                 <x-field name="password" label="New password" type="password" autocomplete="new-password" required />
                 <x-field name="password_confirmation" label="Repeat new password" type="password" autocomplete="new-password" required />
                 <button type="submit" class="water-ripple-target rounded-full border border-primary/40 bg-primary/10 hover:bg-primary hover:text-black px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-primary transition-colors">Update password</button>

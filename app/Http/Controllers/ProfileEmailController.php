@@ -22,6 +22,22 @@ class ProfileEmailController extends Controller
 {
     private const SESSION_KEY = 'profile.email_change';
 
+    /** Mini App bu uchta metodni qayta yozadi (Tma\EmailController): qoida bitta, sahifalar boshqa. */
+    protected function profileRoute(): string
+    {
+        return 'profile';
+    }
+
+    protected function verifyRoute(): string
+    {
+        return 'profile.email.verify';
+    }
+
+    protected function verifyView(): string
+    {
+        return 'pages.profile-email-verify';
+    }
+
     /** Kutilayotgan emailni shu foydalanuvchi sessiyasiga bog'lab eslab qoladi. */
     public static function rememberPending(Request $request, User $user, string $email): void
     {
@@ -43,7 +59,7 @@ class ProfileEmailController extends Controller
 
         self::rememberPending($request, $user, $email);
 
-        return redirect()->route('profile.email.verify')->with('status', "We sent a 6-digit code to {$email}.");
+        return redirect()->route($this->verifyRoute())->with('status', "We sent a 6-digit code to {$email}.");
     }
 
     public function verifyForm(Request $request): View|RedirectResponse
@@ -51,10 +67,10 @@ class ProfileEmailController extends Controller
         $email = $this->pendingEmail($request);
 
         if ($email === null) {
-            return redirect()->route('profile');
+            return redirect()->route($this->profileRoute());
         }
 
-        return view('pages.profile-email-verify', ['email' => $email]);
+        return view($this->verifyView(), ['email' => $email]);
     }
 
     public function verify(Request $request, LoginCodeService $codes): RedirectResponse
@@ -63,7 +79,7 @@ class ProfileEmailController extends Controller
         $email = $this->pendingEmail($request);
 
         if ($email === null) {
-            return redirect()->route('profile');
+            return redirect()->route($this->profileRoute());
         }
 
         $digits = preg_replace('/\D+/', '', (string) $request->input('code')) ?? '';
@@ -94,7 +110,7 @@ class ProfileEmailController extends Controller
 
         $this->notifyOldAddress($old, $email);
 
-        return redirect()->intended(route('profile'))->with('status', 'Your email is verified.');
+        return redirect()->route($this->profileRoute())->with('status', 'Your email is verified.');
     }
 
     private function pendingEmail(Request $request): ?string
@@ -113,7 +129,7 @@ class ProfileEmailController extends Controller
 
     private function taken(): RedirectResponse
     {
-        return redirect()->route('profile')->withErrors([
+        return redirect()->route($this->profileRoute())->withErrors([
             'email' => 'This email already belongs to another account, so it cannot be added here.',
         ]);
     }

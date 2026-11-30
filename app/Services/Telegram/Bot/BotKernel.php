@@ -1,0 +1,312 @@
+<?php
+
+namespace App\Services\Telegram\Bot;
+
+use App\Models\User;
+use App\Services\Telegram\BotApi;
+use App\Services\Telegram\TelegramNotifier;
+use App\Services\Telegram\TelegramUrls;
+use App\Services\TelegramAuthService;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Validation\ValidationException;
+use Throwable;
+
+/** Telegramdan kelgan har bir update shu yerdan tegishli ekranga yo'naltiriladi (webhook ham, polling ham). */
+class BotKernel
+{
+    private const MENU = ['catalog', 'search', 'cart', 'favorites', 'orders', 'support', 'profile', 'settings'];
+
+    public function __construct(
+        private BotApi $api,
+        private TelegramUrls $urls,
+        private TelegramAuthService $telegram,
+        private TelegramNotifier $notifier,
+        private MenuScreen $menu,
+        private CatalogScreen $catalog,
+        private CartScreen $cart,
+        private CheckoutFlow $checkout,
+        private OrderScreen $orders,
+        private AccountScreen $account,
+        private SupportScreen $support,
+    ) {}
+
+    /** @param  array<string, mixed>  $update */
+    public function handle(array $update): void
+    {
+        $callback = $update['callback_query'] ?? null;
+        $message = $callback['message'] ?? $update['message'] ?? null;
+        $from = $callback['from'] ?? $message['from'] ?? null;
+
+        // Faqat shaxsiy chat: guruhda savat va buyurtmalar ko'rinib qolmasin.
+        if (! is_array($message) || ! is_array($from) || ($message['chat']['type'] ?? '') !== 'private'
+            || ! is_int($from['id'] ?? null) || ($from['is_bot'] ?? false)) {
+            return;
+        }
+
+        // Telegram webhookni qayta yuborsa, ikkinchi marta bajarilmaydi.
+        if (isset($update['update_id']) && ! Cache::add('tg:update:'.$update['update_id'], true, now()->addDay())) {
+            return;
+        }
+
+        $chatId = (int) $message['chat']['id'];
+
+        $language = substr((string) ($from['language_code'] ?? ''), 0, 2);
+
+        try {
+            $user = $this->telegram->userFor($from);
+        } catch (ValidationException) {
+            $this->refuse($chatId, (int) $from['id'], $language);
+
+            return;
+        }
+
+        if ($user->locale === null && in_array($language, (array) config('telegram.locales'), true)) {
+            $user->forceFill(['locale' => $language])->save();
+        }
+
+        $previous = app()->getLocale();
+        app()->setLocale($this->notifier->locale($user));
+        // Savat va sevimlilar servislari joriy foydalanuvchi bilan ishlaydi.
+        Auth::setUser($user);
+
+        $context = new BotContext(
+            $this->api,
+            $this->urls,
+            $user,
+            $chatId,
+            $message['message_id'] ?? null,
+            $callback['id'] ?? null,
+            $callback !== null && isset($message['text']),
+        );
+
+        try {
+            $callback !== null
+                ? $this->callback($context, (string) ($callback['data'] ?? ''))
+                : $this->message($context, $message);
+        } catch (ValidationException $e) {
+            $context->toast($this->errorText($context, $e), true);
+        } catch (Throwable $e) {
+            report($e);
+            $context->send($context->t('error'));
+        } finally {
+            $context->finish();
+            app()->setLocale($previous);
+            Auth::forgetUser();
+        }
+    }
+
+    /** O'chirilgan yoki xodim hisobi: bot orqali kirilmaydi. */
+    private function refuse(int $chatId, int $telegramId, string $language): void
+    {
+        $locale = in_array($language, (array) config('telegram.locales'), true)
+            ? $language
+            : (string) config('telegram.default_locale');
+        $active = User::query()->where('telegram_id', $telegramId)->where('is_active', true)->exists();
+
+        $this->api->sendMessage($chatId, (string) __($active ? 'bot.staff' : 'bot.disabled', [], $locale));
+    }
+
+    /** @param  array<string, mixed>  $message */
+    private function message(BotContext $c, array $message): void
+    {
+        $state = $c->state();
+        $flow = $state['flow'] ?? null;
+
+        if (isset($message['contact'])) {
+            // Birovning kontaktini emas, faqat o'z raqamini qabul qilamiz.
+            if ((int) ($message['contact']['user_id'] ?? 0) !== (int) $c->user->telegram_id) {
+                $c->send($c->t('own_contact'));
+
+                return;
+            }
+            $phone = '+'.ltrim((string) ($message['contact']['phone_number'] ?? ''), '+');
+            match ($flow) {
+                'checkout' => $this->checkout->input($c, $state, $phone),
+                'profile' => $this->account->input($c, $state, $phone),
+                'order' => $this->orders->input($c, $state, $phone),
+                default => $this->menu->help($c),
+            };
+
+            return;
+        }
+
+        if (isset($message['location'])) {
+            $flow === 'checkout'
+                ? $this->checkout->location($c, $state, (float) $message['location']['latitude'], (float) $message['location']['longitude'])
+                : $this->menu->help($c);
+
+            return;
+        }
+
+        if (isset($message['photo'])) {
+            $flow === 'photo'
+                ? $this->account->photo($c, $message['photo'])
+                : $c->send($c->t($flow === 'support' ? 'support.text_only' : 'help'));
+
+            return;
+        }
+
+        $text = trim((string) ($message['text'] ?? ''));
+        if ($text === '') {
+            $this->menu->help($c);
+
+            return;
+        }
+
+        if (str_starts_with($text, '/')) {
+            $this->command($c, $text);
+
+            return;
+        }
+
+        if ($this->isTranslation($text, 'cancel')) {
+            $this->menu->cancel($c);
+
+            return;
+        }
+
+        if ($flow === 'support' && $this->isTranslation($text, 'support.end')) {
+            $this->support->close($c);
+
+            return;
+        }
+
+        foreach (self::MENU as $key) {
+            if ($this->isTranslation($text, 'menu.'.$key)) {
+                $c->clearState();
+                $this->open($c, $key);
+
+                return;
+            }
+        }
+
+        match ($flow) {
+            'checkout' => $this->checkout->input($c, $state, $text),
+            'profile' => $this->account->input($c, $state, $text),
+            'order' => $this->orders->input($c, $state, $text),
+            'review' => $this->catalog->reviewText($c, $state, $text),
+            'support' => $this->support->message($c, $text),
+            default => $this->menu->freeText($c, $text),
+        };
+    }
+
+    private function command(BotContext $c, string $text): void
+    {
+        [$command, $argument] = array_pad(explode(' ', $text, 2), 2, '');
+        $command = strtolower(explode('@', ltrim($command, '/'))[0]);
+        $argument = trim($argument);
+
+        if ($command === 'cancel') {
+            $this->menu->cancel($c);
+
+            return;
+        }
+
+        $c->clearState();
+
+        match (true) {
+            $command === 'start' && str_starts_with($argument, 'link_') => $this->account->askLink($c, substr($argument, 5)),
+            $command === 'start' => $this->menu->start($c),
+            $command === 'menu' => $this->menu->start($c),
+            $command === 'search' && $argument !== '' => $this->catalog->search($c, $argument),
+            in_array($command, self::MENU, true) => $this->open($c, $command),
+            $command === 'website' => $this->account->website($c),
+            default => $this->menu->help($c),
+        };
+    }
+
+    private function open(BotContext $c, string $key): void
+    {
+        match ($key) {
+            'catalog' => $this->catalog->categories($c),
+            'search' => $this->catalog->askSearch($c),
+            'cart' => $this->cart->cart($c),
+            'favorites' => $this->cart->favorites($c),
+            'orders' => $this->orders->index($c, 1),
+            'support' => $this->support->open($c),
+            'profile' => $this->account->profile($c),
+            'settings' => $this->account->settings($c),
+        };
+    }
+
+    /** callback_data: "amal:arg1:arg2" (64 baytgacha). */
+    private function callback(BotContext $c, string $data): void
+    {
+        $parts = explode(':', $data);
+        $action = array_shift($parts);
+        $id = (int) ($parts[0] ?? 0);
+        $arg = (string) ($parts[0] ?? '');
+        $second = (string) ($parts[1] ?? '');
+
+        match ($action) {
+            'menu' => $this->menu->start($c),
+            'cat' => $this->catalog->categories($c),
+            'c' => $this->catalog->products($c, $arg, max(1, (int) $second)),
+            'p' => $this->catalog->product($c, $id),
+            'add' => $this->catalog->add($c, $id),
+            'fav' => $this->catalog->toggleFavorite($c, $id),
+            'soldout' => $c->toast($c->t('product.sold_out')),
+            'rv' => $this->catalog->review($c, $id),
+            'rvs' => $this->catalog->reviewStars($c, $id, (int) $second),
+            'rvskip' => $this->catalog->reviewSkip($c),
+            'rvl' => $this->catalog->myReviews($c),
+            'rvd' => $this->catalog->deleteReview($c, $id),
+            'cart' => $this->cart->cart($c),
+            'ci' => $this->cart->quantity($c, $id, (int) $second),
+            'cclr' => $this->cart->clear($c, $arg === 'y'),
+            'favs' => $this->cart->favorites($c),
+            'fa' => $this->cart->favoriteToCart($c, $id),
+            'fd' => $this->cart->removeFavorite($c, $id),
+            'fall' => $this->cart->moveAll($c),
+            'co' => $this->checkout->button($c, $arg, $second),
+            'orders' => $this->orders->index($c, max(1, $id)),
+            'o' => $this->orders->show($c, $id),
+            'oc' => $this->orders->askCancel($c, $id),
+            'ocy' => $this->orders->cancel($c, $id),
+            'or' => $this->orders->reorder($c, $id),
+            'oe' => $this->orders->edit($c, $id, $second),
+            'prof' => $this->account->profile($c),
+            'pe' => $this->account->edit($c, $arg),
+            'pd' => $this->account->erase($c, $arg),
+            'pp' => $this->account->askPhoto($c),
+            'ppd' => $this->account->removePhoto($c),
+            'set' => $this->account->settings($c),
+            'lang' => $this->account->language($c, $arg),
+            'notif' => $this->account->toggleNotifications($c),
+            'web' => $this->account->website($c),
+            'link' => $this->account->confirmLink($c, $arg === 'y'),
+            'dc' => $this->account->disconnect($c, $arg === 'y'),
+            'support' => $this->support->open($c),
+            'sx' => $this->support->close($c),
+            default => null,
+        };
+    }
+
+    /** Servislarning inglizcha xatolari botda foydalanuvchi tilida chiqadi. */
+    private function errorText(BotContext $c, ValidationException $e): string
+    {
+        return $c->t(match ((string) array_key_first($e->errors())) {
+            'variant_id', 'quantity' => 'product.no_stock',
+            'cart' => 'cart.problem',
+            'phone' => 'checkout.bad_phone',
+            'city', 'address' => config('geocoding.require_pin') ? 'orders.address_pinned' : 'checkout.bad_address',
+            'note' => 'checkout.long_note',
+            'order' => 'orders.locked',
+            'telegram' => 'link.refused',
+            default => 'error',
+        });
+    }
+
+    /** Matn shu kalitning istalgan tildagi tarjimasimi (eski klaviatura boshqa tilda qolishi mumkin). */
+    private function isTranslation(string $text, string $key): bool
+    {
+        foreach ((array) config('telegram.locales') as $locale) {
+            if ($text === __('bot.'.$key, [], $locale)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}

@@ -85,6 +85,24 @@
                 <p class="text-text-muted">{{ $order->note }}</p>
             </div>
         @endif
+
+        @if ($order->isCancellableByCustomer())
+            <details class="border-t border-border-glass pt-4" @if ($errors->hasAny(['order', 'phone', 'city', 'address', 'note'])) open @endif>
+                <summary class="cursor-pointer text-xs font-mono font-bold uppercase tracking-wider text-primary">Edit delivery details</summary>
+                <form method="POST" action="{{ route('orders.update', $order) }}" class="mt-4 space-y-3">
+                    @csrf
+                    @method('PUT')
+                    @error('order')
+                        <p class="text-xs text-red-400" role="alert">{{ $message }}</p>
+                    @enderror
+                    <x-field name="phone" label="Phone" type="tel" :value="$order->phone" required />
+                    <x-field name="city" label="City" :value="$order->delivery_city" />
+                    <x-field name="address" label="Street address" :value="$order->delivery_street" />
+                    <x-field name="note" label="Note for the courier" :value="$order->note" />
+                    <button type="submit" class="water-ripple-target rounded-full bg-primary px-5 py-2 font-display text-xs font-bold uppercase tracking-wider text-black">Save</button>
+                </form>
+            </details>
+        @endif
     </aside>
 </div>
 @endsection

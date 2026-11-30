@@ -3,11 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
-use App\Services\CartService;
+use App\Services\OrderService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\ValidationException;
 
 class OrderController extends Controller
 {
@@ -16,6 +15,15 @@ class OrderController extends Controller
         $this->authorizeOwner($request, $order);
 
         return view('pages.order', ['order' => $order->load('items')]);
+    }
+
+    public function update(Request $request, Order $order, OrderService $orders): RedirectResponse
+    {
+        $this->authorizeOwner($request, $order);
+
+        $orders->updateDelivery($order, $request->only(['phone', 'city', 'address', 'note']));
+
+        return back()->with('status', "Order {$order->number} updated.");
     }
 
     public function cancel(Request $request, Order $order): RedirectResponse
@@ -31,24 +39,11 @@ class OrderController extends Controller
         return back()->with('status', "Order {$order->number} cancelled.");
     }
 
-    public function reorder(Request $request, Order $order, CartService $cart): RedirectResponse
+    public function reorder(Request $request, Order $order, OrderService $orders): RedirectResponse
     {
         $this->authorizeOwner($request, $order);
 
-        $added = 0;
-
-        foreach ($order->items()->get() as $item) {
-            if (! $item->product_variant_id) {
-                continue;
-            }
-
-            try {
-                $cart->add($item->product_variant_id, max(1, (int) $item->quantity));
-                $added++;
-            } catch (ValidationException) {
-                // mahsulot tugagan yoki o'chirilgan: o'tkazib yuboramiz
-            }
-        }
+        $added = $orders->reorder($order);
 
         $message = $added > 0 ? "{$added} item(s) added to your cart." : 'None of these items are available right now.';
 

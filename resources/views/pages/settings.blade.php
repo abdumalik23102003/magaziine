@@ -70,6 +70,10 @@
         </div>
     </section>
 
+    @auth
+        @include('partials.settings-telegram', ['user' => $user])
+    @endauth
+
     {{-- MAVZU --}}
     <section class="dark-glass-card rounded-3xl p-6">
         <h2 class="font-display font-bold text-xl text-text-crisp">Theme</h2>

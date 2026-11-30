@@ -6,6 +6,7 @@ use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 
 /**
@@ -97,6 +98,9 @@ class NominatimGeocoder implements Geocoder
         try {
             $response = $this->client()->get($url, $params)->throw();
         } catch (ConnectionException|RequestException $e) {
+            // Xato matni logga yozilmaydi: ichida so'rov manzili va API kaliti bo'lishi mumkin.
+            Log::warning('Geocoding request failed.', ['status' => $e instanceof RequestException ? $e->response->status() : null]);
+
             throw GeocodingException::unavailable($e);
         }
 

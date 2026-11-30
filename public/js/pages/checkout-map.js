@@ -339,14 +339,20 @@
   });
 
   // ---- mening joylashuvim (faqat tugma bosilganda so'raladi) ----------------------
-  if (locateBtn && 'geolocation' in navigator) {
+  if (locateBtn && window.FoodMart && window.FoodMart.locate) {
     locateBtn.classList.remove('hidden');
     locateBtn.addEventListener('click', function () {
       setStatus('Finding your location…');
-      navigator.geolocation.getCurrentPosition(
-        function (pos) { setPoint(pos.coords.latitude, pos.coords.longitude, { view: true, zoom: 17, reverse: true }); },
-        function () { setStatus('We could not get your location. Tap the map or search for your address instead.', 'error'); },
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      locateBtn.disabled = true;
+      window.FoodMart.locate(
+        function (pos) {
+          locateBtn.disabled = false;
+          setPoint(pos.coords.latitude, pos.coords.longitude, { view: true, zoom: 17, reverse: true });
+        },
+        function (reason) {
+          locateBtn.disabled = false;
+          setStatus(reason + ' You can also tap the map or search for your address.', 'error');
+        }
       );
     });
   }

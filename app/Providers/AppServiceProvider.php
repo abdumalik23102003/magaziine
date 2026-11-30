@@ -3,10 +3,14 @@
 namespace App\Providers;
 
 use App\Models\Category;
+use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
+use App\Models\SupportMessage;
 use App\Observers\PartnerChangeObserver;
+use App\Observers\TelegramOrderObserver;
+use App\Observers\TelegramSupportObserver;
 use App\Services\BrandStoryService;
 use App\Services\CartService;
 use App\Services\Geocoding\CachingGeocoder;
@@ -51,6 +55,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::defaultView('vendor.pagination.neon');
+
+        // Telegram xabarnomalari (buyurtma holati, support javobi).
+        Order::observe(TelegramOrderObserver::class);
+        SupportMessage::observe(TelegramSupportObserver::class);
 
         // Tunnel yoki reverse proxy orqasida havolalar https bo'lib chiqsin (config/telegram.php).
         if ($proxies = config('telegram.trusted_proxies')) {

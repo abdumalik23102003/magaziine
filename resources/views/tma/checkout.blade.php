@@ -32,7 +32,8 @@
 
     <input type="hidden" id="delivery_lat" name="delivery_lat" value="{{ old('delivery_lat') }}">
     <input type="hidden" id="delivery_lng" name="delivery_lng" value="{{ old('delivery_lng') }}">
-    <button type="button" id="tma-locate" class="btn btn-ghost btn-small">📍 Add my location</button>
+    <button type="button" id="tma-locate" class="btn btn-ghost btn-small" data-reverse-url="{{ route('checkout.geocode.reverse', [], false) }}">📍 Add my location</button>
+    <button type="button" id="tma-locate-settings" class="btn btn-soft btn-small" hidden>Open location settings</button>
     <span id="tma-locate-info" class="muted small" role="status">{{ old('delivery_lat') ? 'Location added.' : '' }}</span>
 
     <h2>Delivery</h2>

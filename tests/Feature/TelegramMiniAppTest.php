@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\OrderStatus;
+use App\Mail\LoginCodeMail;
 use App\Models\Comment;
 use App\Models\Order;
 use App\Models\Product;
@@ -10,6 +11,7 @@ use App\Models\ProductVariant;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -150,5 +152,26 @@ class TelegramMiniAppTest extends TestCase
         $this->assertGuest();
         $this->assertNull($this->user->refresh()->telegram_id);
         $this->get('/tma/disconnected')->assertOk()->assertSee('Telegram disconnected');
+    }
+
+    public function test_email_is_added_with_a_code_inside_the_mini_app(): void
+    {
+        Mail::fake();
+        $this->user->forceFill(['email' => null, 'email_verified_at' => null])->save();
+        $this->actingAs($this->user);
+
+        $this->post('/tma/profile/email', ['email' => 'mini@example.test'])->assertRedirect(route('tma.profile.email.verify'));
+        $this->assertNull($this->user->refresh()->email);
+
+        $code = null;
+        Mail::assertSent(LoginCodeMail::class, function (LoginCodeMail $mail) use (&$code): bool {
+            $code = $mail->code;
+
+            return true;
+        });
+
+        $this->get('/tma/profile/email/verify')->assertOk()->assertSee('mini@example.test');
+        $this->post('/tma/profile/email/verify', ['code' => $code])->assertRedirect(route('tma.profile'));
+        $this->assertSame('mini@example.test', $this->user->refresh()->email);
     }
 }

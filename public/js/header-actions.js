@@ -27,46 +27,44 @@
       if (spinner) spinner.classList.toggle('animate-spin', on);
     }
 
-    btn.addEventListener('click', () => {
-      if (!navigator.geolocation) {
-        toast('Your browser does not support geolocation.', 'error');
-        return;
-      }
+    async function save(url, body) {
+      const data = await window.FoodMart.api('POST', url, body);
+      if (label) label.textContent = data.name;
+      write(data.name);
+      toast((body ? 'Location updated: ' : 'Approximate location: ') + data.name);
+    }
 
+    // Qurilma joylashuvni topa olmasa, shahar internet manzili (IP) bo'yicha aniqlanadi. Hech narsa so'ralmaydi.
+    async function approximate(reason) {
+      try {
+        await save(btn.dataset.approximateUrl);
+      } catch (e) {
+        toast(reason, 'error');
+      } finally {
+        busy(false);
+      }
+    }
+
+    btn.addEventListener('click', () => {
       busy(true);
-      navigator.geolocation.getCurrentPosition(
+      window.FoodMart.locate(
         async (pos) => {
           try {
-            const data = await window.FoodMart.api('POST', btn.dataset.url, {
-              lat: pos.coords.latitude,
-              lng: pos.coords.longitude,
-            });
-            if (label) label.textContent = data.name;
-            write(data.name);
-            toast('Location updated: ' + data.name);
-          } catch (e) {
-            toast(e.message, 'error');
-          } finally {
+            await save(btn.dataset.url, { lat: pos.coords.latitude, lng: pos.coords.longitude });
             busy(false);
+          } catch (e) {
+            await approximate(e.message);
           }
         },
-          (err) => {
-              busy(false);
-
-              console.error('Geolocation error:', {
-                  code: err.code,
-                  message: err.message,
-              });
-
-              const messages = {
-                  1: 'Location permission denied. Allow it in your browser settings.',
-                  2: 'Position unavailable: ' + err.message,
-                  3: 'Location request timed out. Try again.',
-              };
-
-              toast(messages[err.code] || `Location error ${err.code}: ${err.message}`, 'error');
-          },
-        { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+        (reason, code) => {
+          // Foydalanuvchi ruxsatni rad etgan bo'lsa, boshqa yo'l bilan ham aniqlanmaydi.
+          if (code === 1) {
+            busy(false);
+            toast(reason, 'error');
+            return;
+          }
+          approximate(reason);
+        }
       );
     });
   }

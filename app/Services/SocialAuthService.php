@@ -115,7 +115,7 @@ class SocialAuthService
                 ]);
 
                 // Provayder emailni tasdiqlagan bo'lsa (verifiedEmail), u bizda ham tasdiqlangan hisoblanadi.
-                $user->forceFill(['email_verified_at' => $email !== null ? now() : null])->save();
+                $user->forceFill(['email_verified_at' => $email !== null ? now() : null, 'has_password' => false])->save();
 
                 $this->createAccount($user, $provider, $providerUserId, $social, $email);
 

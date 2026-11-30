@@ -46,7 +46,7 @@ class EmailSignInService
 
         try {
             // Kod emailga yetib kelganini isbotlaydi, shuning uchun email darhol tasdiqlangan hisoblanadi.
-            $user->forceFill(['email_verified_at' => now()])->save();
+            $user->forceFill(['email_verified_at' => now(), 'has_password' => false])->save();
         } catch (UniqueConstraintViolationException) {
             return User::query()->where('email', $email)->firstOrFail();
         }

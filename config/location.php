@@ -9,6 +9,9 @@ return [
     'nominatim_url' => env('LOCATION_NOMINATIM_URL', 'https://nominatim.openstreetmap.org/reverse'),
     'user_agent' => env('LOCATION_USER_AGENT', 'FoodMart/1.0 (admin@example.com)'),
 
+    /* Qurilma joylashuvni topa olmaganda IP bo'yicha shahar. Bo'sh qoldirilsa o'chadi. */
+    'ip_url' => env('LOCATION_IP_URL', 'https://get.geojs.io/v1/ip/geo'),
+
     /* Bir xil hudud (koordinata ~1 km ga yaxlitlanadi) uchun javob keshi, soniyada. */
     'cache_ttl' => 60 * 60 * 24,
 
