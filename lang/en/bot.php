@@ -189,6 +189,7 @@ return [
         'expired' => 'This link has expired. Get a new one on the website: Settings → Telegram.',
         'already' => '✅ This Telegram is already connected to that account.',
         'refused' => 'Not done: this Telegram belongs to another account, the account has no email yet, or it is a staff account.',
+        'merge_confirm' => "⚠ This Telegram is already connected to another account: <b>:current</b> (:orders orders, :favorites favorites).\n\nIf you agree, both accounts will be MERGED: all data moves to <b>:name</b> (:email) and one account remains.\n\nIf you did not create this link on the website yourself, press “No”.",
     ],
     'support' => [
         'intro' => "💬 <b>Support</b>\nType your question, an operator will answer here.",

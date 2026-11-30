@@ -189,6 +189,7 @@ return [
         'expired' => "Havola eskirgan. Saytda Settings → Telegram bo'limidan yangisini oling.",
         'already' => '✅ Bu Telegram allaqachon shu hisobga ulangan.',
         'refused' => "Amal bajarilmadi: bu Telegram boshqa hisobga ulangan, hisobga email qo'shilmagan yoki bu xodim hisobi.",
+        'merge_confirm' => "⚠ Bu Telegram hozir boshqa hisobga ulangan: <b>:current</b> (:orders ta buyurtma, :favorites ta sevimli).\n\nHa desangiz, ikkala hisob BIRLASHTIRILADI: barcha ma'lumotlar <b>:name</b> (:email) hisobiga ko'chadi va bitta hisob qoladi.\n\nHavolani o'zingiz saytda yaratmagan bo'lsangiz «Yo'q» ni bosing.",
     ],
     'support' => [
         'intro' => "💬 <b>Yordam xizmati</b>\nSavolingizni yozing, operator shu yerga javob beradi.",

@@ -66,7 +66,7 @@ class TelegramLinkService
      * Telegram foydalanuvchisini sayt hisobiga ulaydi. Shu Telegramda avtomatik hisob ochilgan bo'lsa,
      * uning ma'lumotlari sayt hisobiga ko'chiriladi.
      */
-    public function link(User $account, int $telegramId, ?string $username = null): User
+    public function link(User $account, int $telegramId, ?string $username = null, bool $mergeReal = false): User
     {
         if (! $account->is_active) {
             $this->fail('This account is disabled.');
@@ -77,17 +77,24 @@ class TelegramLinkService
             $this->fail('Staff and partner accounts cannot be connected to Telegram.');
         }
 
-        return DB::transaction(function () use ($account, $telegramId, $username): User {
+        return DB::transaction(function () use ($account, $telegramId, $username, $mergeReal): User {
             $holder = User::query()->where('telegram_id', $telegramId)->lockForUpdate()->first();
 
             if ($holder && ! $holder->is($account)) {
-                if (! $holder->isTelegramPlaceholder()) {
+                $real = ! $holder->isTelegramPlaceholder();
+
+                // Haqiqiy hisob faqat aniq tasdiqdan keyin ($mergeReal) birlashtiriladi, aks holda rad etiladi.
+                if ($real && ! $mergeReal) {
                     $this->fail('This Telegram is already connected to another account. Disconnect it there first.');
                 }
                 if (! $holder->is_active) {
                     $this->fail('This account is disabled.');
                 }
-                $this->merger->merge($holder, $account);
+                if ($real && ($reason = $this->merger->refusal($holder, $account)) !== null) {
+                    $this->fail($reason);
+                }
+
+                $this->merger->merge($holder, $account, $real);
                 $account->refresh();
             }
 

@@ -117,17 +117,17 @@ class ProfileEmailChangeTest extends TestCase
         Mail::assertNothingSent();
     }
 
-    public function test_an_email_of_another_account_cannot_be_taken(): void
+    public function test_an_email_of_another_account_is_not_taken_until_the_merge_is_confirmed(): void
     {
         $other = User::factory()->create(['email' => 'taken@example.test']);
         $user = User::factory()->create(['email' => 'mine@example.test']);
 
-        // Kod yuboriladi (hisob bor-yo'qligi oshkor bo'lmaydi), lekin kod to'g'ri bo'lsa ham email berilmaydi.
+        // Kod yuboriladi (hisob bor-yo'qligi oshkor bo'lmaydi). Kod to'g'ri bo'lsa ham email o'z-o'zidan berilmaydi:
+        // hisoblarni birlashtirish taklif qilinadi va faqat tasdiqdan keyin bajariladi (AccountMergeTest).
         $code = $this->requestCode($user, 'taken@example.test');
 
         $this->actingAs($user)->post('/profile/email/verify', ['code' => $code])
-            ->assertRedirect(route('profile'))
-            ->assertSessionHasErrors('email');
+            ->assertRedirect(route('profile.email.merge'));
 
         $this->assertSame('mine@example.test', $user->fresh()->email);
         $this->assertSame('taken@example.test', $other->fresh()->email);

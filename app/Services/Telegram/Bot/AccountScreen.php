@@ -2,6 +2,7 @@
 
 namespace App\Services\Telegram\Bot;
 
+use App\Services\AccountMerger;
 use App\Services\AvatarService;
 use App\Services\Telegram\TelegramNotifier;
 use App\Services\TelegramLinkService;
@@ -220,13 +221,23 @@ class AccountScreen
             return;
         }
 
-        $c->setState(['flow' => 'link', 'token' => $token]);
+        // Bu Telegram allaqachon boshqa HAQIQIY hisobga ulangan bo'lsa, ikkala hisob birlashtiriladi: alohida, aniq tasdiq.
+        $merge = ! $c->user->isTelegramPlaceholder();
 
-        // Tasdiq so'raladi: birov yuborgan havola Telegramni begona hisobga ulab qo'ymasin.
-        $c->send($c->t('link.confirm', [
+        $c->setState(['flow' => 'link', 'token' => $token, 'merge' => $merge]);
+
+        $params = [
             'name' => e($account->name),
             'email' => e($this->mask($account->email) ?? '—'),
-        ]), ['inline_keyboard' => [[$c->button($c->t('yes'), 'link:y'), $c->button($c->t('no'), 'link:n')]]]);
+        ];
+
+        if ($merge) {
+            $stats = app(AccountMerger::class)->summary($c->user);
+            $params += ['current' => e($c->user->name), 'orders' => $stats['orders'], 'favorites' => $stats['favorites']];
+        }
+
+        // Tasdiq so'raladi: birov yuborgan havola Telegramni begona hisobga ulab qo'ymasin.
+        $c->send($c->t($merge ? 'link.merge_confirm' : 'link.confirm', $params), ['inline_keyboard' => [[$c->button($c->t('yes'), 'link:y'), $c->button($c->t('no'), 'link:n')]]]);
     }
 
     public function confirmLink(BotContext $c, bool $yes): void
@@ -254,7 +265,7 @@ class AccountScreen
         }
 
         try {
-            $account = $this->links->link($account, (int) $c->user->telegram_id, $c->user->telegram_username);
+            $account = $this->links->link($account, (int) $c->user->telegram_id, $c->user->telegram_username, (bool) ($state['merge'] ?? false));
         } catch (ValidationException) {
             $c->show($c->t('link.refused'));
 

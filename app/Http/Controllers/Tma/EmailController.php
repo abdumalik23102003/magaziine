@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Tma;
 
 use App\Http\Controllers\ProfileEmailController;
 
-/** Mini App ichida email qo'shish va kod bilan tasdiqlash (qoidalar saytdagidek). */
+/** Mini App ichida email qo'shish, kod bilan tasdiqlash va hisoblarni birlashtirish (qoidalar saytdagidek). */
 class EmailController extends ProfileEmailController
 {
     protected function profileRoute(): string
@@ -20,5 +20,20 @@ class EmailController extends ProfileEmailController
     protected function verifyView(): string
     {
         return 'tma.email-verify';
+    }
+
+    protected function mergeRoute(): string
+    {
+        return 'tma.profile.email.merge';
+    }
+
+    protected function mergeConfirmRoute(): string
+    {
+        return 'tma.profile.email.merge.confirm';
+    }
+
+    protected function mergeView(): string
+    {
+        return 'tma.account-merge';
     }
 }

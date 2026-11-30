@@ -34,6 +34,8 @@ Route::prefix('tma')->name('tma.')->group(function () {
         Route::post('profile/email', [EmailController::class, 'store'])->middleware('throttle:6,1,profile-email-send')->name('profile.email.store');
         Route::get('profile/email/verify', [EmailController::class, 'verifyForm'])->name('profile.email.verify');
         Route::post('profile/email/verify', [EmailController::class, 'verify'])->middleware('throttle:10,1,profile-email-verify')->name('profile.email.confirm');
+        Route::get('profile/email/merge', [EmailController::class, 'mergeForm'])->name('profile.email.merge');
+        Route::post('profile/email/merge', [EmailController::class, 'merge'])->middleware('throttle:5,1,tma-account-merge')->name('profile.email.merge.confirm');
         Route::post('profile/avatar', [ProfileController::class, 'updateAvatar'])->middleware('throttle:10,1,tma-avatar')->name('profile.avatar.update');
         Route::delete('profile/avatar', [ProfileController::class, 'destroyAvatar'])->name('profile.avatar.destroy');
         Route::put('profile/telegram', [ProfileController::class, 'updateTelegram'])->name('profile.telegram.update');
