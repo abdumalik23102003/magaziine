@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Storage;
@@ -109,6 +110,20 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
+    }
+
+    /** Kuryer profili (bo'lsa). Rol `customer` bo'lib qoladi: kuryer ham mijoz sifatida buyurtma bera oladi. */
+    public function courier(): HasOne
+    {
+        return $this->hasOne(Courier::class);
+    }
+
+    /** Faol (bloklanmagan) kuryermi. */
+    public function isCourier(): bool
+    {
+        $courier = $this->courier;
+
+        return $courier !== null && $courier->isActive();
     }
 
     /** Hamkor boshqaradigan brendlar. */

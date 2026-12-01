@@ -3,6 +3,8 @@
 namespace App\Services\Telegram\Bot;
 
 use App\Models\User;
+use App\Services\CourierInviteService;
+use App\Services\StaffTelegramService;
 use App\Services\Telegram\BotApi;
 use App\Services\Telegram\TelegramNotifier;
 use App\Services\Telegram\TelegramUrls;
@@ -29,6 +31,8 @@ class BotKernel
         private OrderScreen $orders,
         private AccountScreen $account,
         private SupportScreen $support,
+        private CourierJoinScreen $courierJoin,
+        private StaffScreen $staffScreen,
     ) {}
 
     /** @param  array<string, mixed>  $update */
@@ -125,6 +129,7 @@ class BotKernel
                 'checkout' => $this->checkout->input($c, $state, $phone),
                 'profile' => $this->account->input($c, $state, $phone),
                 'order' => $this->orders->input($c, $state, $phone),
+                'courier_join' => $this->courierJoin->input($c, $state, $phone),
                 default => $this->menu->help($c),
             };
 
@@ -185,6 +190,7 @@ class BotKernel
             'checkout' => $this->checkout->input($c, $state, $text),
             'profile' => $this->account->input($c, $state, $text),
             'order' => $this->orders->input($c, $state, $text),
+            'courier_join' => $this->courierJoin->input($c, $state, $text),
             'review' => $this->catalog->reviewText($c, $state, $text),
             'support' => $this->support->message($c, $text),
             default => $this->menu->freeText($c, $text),
@@ -206,6 +212,9 @@ class BotKernel
         $c->clearState();
 
         match (true) {
+            $command === 'start' && str_starts_with($argument, CourierInviteService::PREFIX) => $this->courierJoin->ask($c, substr($argument, strlen(CourierInviteService::PREFIX))),
+            $command === 'start' && str_starts_with($argument, StaffTelegramService::PREFIX) => $this->staffScreen->link($c, substr($argument, strlen(StaffTelegramService::PREFIX))),
+            $command === 'staff' && $argument !== '' => $this->staffScreen->link($c, $argument),
             $command === 'start' && str_starts_with($argument, 'link_') => $this->account->askLink($c, substr($argument, 5)),
             $command === 'start' => $this->menu->start($c),
             $command === 'menu' => $this->menu->start($c),

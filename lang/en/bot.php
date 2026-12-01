@@ -206,4 +206,16 @@ return [
         'too_long' => 'Keep the message under :max characters.',
         'text_only' => 'Only text messages are supported for now.',
     ],
+    'courier' => [
+        'ask_phone' => "🚴 You were invited to become a courier.\n\nSend your phone number (button below or type it):",
+        'joined' => '✅ Welcome to the team, <b>:name</b>! You are now a courier. The administrator will tell you how to start.',
+        'already' => '✅ You are already a courier.',
+        'blocked' => '⛔ Your courier profile is blocked. Contact the administrator.',
+        'invite_expired' => 'This invite has expired or was already used. Ask the administrator for a new one.',
+        'refused' => 'Could not add you as a courier. Contact the administrator.',
+    ],
+    'staff_link' => [
+        'linked' => '✅ Linked, <b>:name</b>! This Telegram is now your staff Telegram. Staff menu: /staff',
+        'failed' => 'Not linked: the code expired, was already used, or this Telegram belongs to another staff account. Get a new code in the admin panel.',
+    ],
 ];

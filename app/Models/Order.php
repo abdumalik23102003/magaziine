@@ -72,6 +72,12 @@ class Order extends Model
         return $this->belongsTo(User::class);
     }
 
+    /** Buyurtmani yetkazadigan kuryer (biriktirilmaguncha null). */
+    public function courier(): BelongsTo
+    {
+        return $this->belongsTo(Courier::class);
+    }
+
     /** Kassada summani tasdiqlagan xodim. */
     public function confirmedBy(): BelongsTo
     {

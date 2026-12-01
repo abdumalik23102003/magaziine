@@ -6,6 +6,7 @@ use App\Enums\SenderType;
 use App\Enums\UserRole;
 use App\Models\Cart;
 use App\Models\Comment;
+use App\Models\Courier;
 use App\Models\Order;
 use App\Models\SocialAccount;
 use App\Models\SupportConversation;
@@ -48,6 +49,12 @@ class AccountMerger
         // Xodim va hamkor hisoblari rollarini yo'qotmasligi uchun hech qachon birlashtirilmaydi.
         if (! $from->hasRole(UserRole::Customer) || ! $into->hasRole(UserRole::Customer)) {
             return 'Staff and partner accounts cannot be merged.';
+        }
+
+        // Ikkita kuryer profili bitta hisobga sig'maydi (kassa kitobi aralashib ketmasin).
+        if (Courier::withTrashed()->where('user_id', $from->id)->exists()
+            && Courier::withTrashed()->where('user_id', $into->id)->exists()) {
+            return 'Both accounts are couriers and cannot be merged.';
         }
 
         return null;
@@ -99,6 +106,7 @@ class AccountMerger
             $this->supportChats($from, $into);
             $this->socialAccounts($from, $into);
             $this->notifications($from, $into);
+            $this->courier($from, $into);
             $this->credentials($from, $into);
             $this->profile($from, $into);
             $this->takeTelegram($into, $telegramId, $telegramUsername);
@@ -145,6 +153,16 @@ class AccountMerger
         foreach (WishlistItem::query()->where('user_id', $from->id)->orderBy('id')->get() as $item) {
             WishlistItem::query()->firstOrCreate(['user_id' => $into->id, 'product_id' => $item->product_id]);
             $item->delete();
+        }
+    }
+
+    /** Kuryer profili qoladigan hisobga ko'chadi (unda kuryer profili bo'lmasa), aks holda o'chiriladigan hisob kuryer emas. */
+    private function courier(User $from, User $into): void
+    {
+        $mine = Courier::withTrashed()->where('user_id', $from->id)->first();
+
+        if ($mine && ! Courier::withTrashed()->where('user_id', $into->id)->exists()) {
+            $mine->forceFill(['user_id' => $into->id])->save();
         }
     }
 

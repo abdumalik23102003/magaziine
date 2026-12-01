@@ -206,4 +206,16 @@ return [
         'too_long' => 'Xabar :max belgidan oshmasin.',
         'text_only' => 'Hozircha faqat matnli xabar yuborish mumkin.',
     ],
+    'courier' => [
+        'ask_phone' => "🚴 Sizni kuryer bo'lishga taklif qilishdi.\n\nTelefon raqamingizni yuboring (pastdagi tugma orqali yoki yozib):",
+        'joined' => '✅ Jamoaga xush kelibsiz, <b>:name</b>! Endi siz kuryersiz. Qanday boshlashni administrator aytadi.',
+        'already' => '✅ Siz allaqachon kuryersiz.',
+        'blocked' => "⛔ Kuryerlik profilingiz bloklangan. Administrator bilan bog'laning.",
+        'invite_expired' => "Taklif muddati tugagan yoki allaqachon ishlatilgan. Administratordan yangisini so'rang.",
+        'refused' => "Sizni kuryer qilib bo'lmadi. Administrator bilan bog'laning.",
+    ],
+    'staff_link' => [
+        'linked' => '✅ Ulandi, <b>:name</b>! Bu Telegram endi xodim Telegramingiz. Xodim menyusi: /staff',
+        'failed' => 'Ulanmadi: kod eskirgan, ishlatilgan yoki bu Telegram boshqa xodimga ulangan. Admin paneldan yangi kod oling.',
+    ],
 ];

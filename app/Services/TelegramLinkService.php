@@ -16,8 +16,11 @@ class TelegramLinkService
 
     public const LOGIN = 'login';
 
+    /** Xodim Telegramini ulash kodi (admin paneldan botga). */
+    public const STAFF = 'staff';
+
     /** Daqiqada. */
-    private const TTL = [self::LINK => 10, self::LOGIN => 5];
+    private const TTL = [self::LINK => 10, self::LOGIN => 5, self::STAFF => 10];
 
     public function __construct(private AccountMerger $merger) {}
 
