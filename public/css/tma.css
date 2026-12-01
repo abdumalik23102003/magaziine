@@ -115,9 +115,11 @@ label { display: block; }
 .total { border-top: 1px solid var(--line); margin-top: .35rem; padding-top: .625rem; font-size: 1.2rem; font-weight: 800; }
 .status { display: inline-block; padding: .15rem .65rem; border-radius: 999px; border: 1px solid currentColor; font-size: .75rem; font-weight: 700; }
 .status-pending { color: #d99a00; }
-.status-processing, .status-shipped { color: #3b9eff; }
-.status-completed { color: #2fb36b; }
-.status-cancelled { color: var(--danger); }
+.status-confirmed, .status-preparing, .status-ready { color: #3b9eff; }
+.status-assigned, .status-on_the_way { color: #6c7bff; }
+.status-arrived { color: #e07b00; }
+.status-delivered, .status-completed { color: #2fb36b; }
+.status-failed, .status-cancelled { color: var(--danger); }
 .order { display: block; padding: .875rem; margin-bottom: .5rem; border-radius: var(--radius); }
 .timeline { display: flex; margin: .25rem 0 0; padding: 0; list-style: none; }
 .timeline li { position: relative; flex: 1; text-align: center; color: var(--muted); font-size: .6875rem; }

@@ -9,6 +9,7 @@ use App\Services\LoginCodeService;
 use App\Support\OneTimeCode;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
 class EmailCodeAuthTest extends TestCase
@@ -210,7 +211,7 @@ class EmailCodeAuthTest extends TestCase
             $this->travel(LoginCodeService::RESEND_SECONDS + 1)->seconds();
         }
 
-        $this->expectException(\Illuminate\Validation\ValidationException::class);
+        $this->expectException(ValidationException::class);
         $service->issue('busy@example.test');
     }
 }

@@ -104,9 +104,15 @@ return [
     ],
     'status' => [
         'pending' => '🕒 Ожидает',
-        'processing' => '👨‍🍳 Готовится',
-        'shipped' => '🚚 В пути',
+        'confirmed' => '✅ Подтверждён',
+        'preparing' => '👨‍🍳 Готовится',
+        'ready' => '📦 Готов',
+        'assigned' => '🛵 Курьер назначен',
+        'on_the_way' => '🚚 В пути',
+        'arrived' => '📍 Курьер прибыл',
+        'delivered' => '✅ Доставлен',
         'completed' => '✅ Доставлен',
+        'failed' => '⚠️ Не доставлен',
         'cancelled' => '❌ Отменён',
     ],
     'orders' => [

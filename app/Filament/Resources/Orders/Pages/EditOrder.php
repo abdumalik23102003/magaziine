@@ -4,26 +4,35 @@ namespace App\Filament\Resources\Orders\Pages;
 
 use App\Enums\OrderStatus;
 use App\Filament\Resources\Orders\OrderResource;
+use App\Services\OrderStateMachine;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Validation\ValidationException;
 
 class EditOrder extends EditRecord
 {
     protected static string $resource = OrderResource::class;
 
-    /** "Cancelled" tanlansa, oddiy update emas: ombor qoldig'i ham qaytariladi. */
+    /** Holat faqat OrderStateMachine orqali o'zgaradi: tarix, ombor qoldig'i (bekor qilinsa) va xabarlar bir joyda. */
     protected function handleRecordUpdate(Model $record, array $data): Model
     {
-        $becomesCancelled = ($data['status'] ?? null) === OrderStatus::Cancelled->value
-            && $record->status !== OrderStatus::Cancelled;
-
-        if ($becomesCancelled) {
-            $record->cancel();
-            unset($data['status']);
-        }
+        $target = ($data['status'] ?? null) instanceof OrderStatus
+            ? $data['status']
+            : OrderStatus::tryFrom((string) ($data['status'] ?? ''));
+        unset($data['status']);
 
         if ($data !== []) {
             $record->update($data);
+        }
+
+        if ($target !== null && $record->status !== $target) {
+            try {
+                app(OrderStateMachine::class)->transition($record, $target, auth()->user(), 'staff', null, force: true);
+            } catch (ValidationException $e) {
+                Notification::make()->danger()->title((string) collect($e->errors())->flatten()->first())->send();
+                $this->halt();
+            }
         }
 
         return $record;

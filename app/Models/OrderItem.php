@@ -14,6 +14,8 @@ class OrderItem extends Model
         'variant_name',
         'price',
         'quantity',
+        'is_unavailable',
+        'unavailable_reason',
     ];
 
     protected function casts(): array
@@ -21,6 +23,7 @@ class OrderItem extends Model
         return [
             'price' => 'decimal:2',
             'quantity' => 'decimal:3',
+            'is_unavailable' => 'boolean',
         ];
     }
 

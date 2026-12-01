@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
 use App\Models\Order;
 use App\Models\ProductVariant;
 use App\Models\User;
@@ -48,6 +49,9 @@ class OrderService
                 'tax' => Money::format($tax),
                 'delivery_fee' => Money::format($fee),
                 'total_price' => Money::format($subtotal + $tax + $fee),
+                // Hozircha ikkala to'lov usulida pulni kuryer yig'adi; online to'lov qo'shilganda bu 0 bo'ladi.
+                'cash_due' => Money::format($subtotal + $tax + $fee),
+                'payment_status' => PaymentStatus::Unpaid,
                 'delivery_method' => $data['delivery_method'],
                 'payment_method' => $data['payment_method'],
                 'phone' => $data['phone'],
@@ -127,7 +131,7 @@ class OrderService
         return DB::transaction(function () use ($order, $data): Order {
             $locked = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
 
-            if ($locked->status !== OrderStatus::Pending) {
+            if (! $locked->status->isCustomerEditable()) {
                 throw ValidationException::withMessages(['order' => 'This order can no longer be changed.']);
             }
 

@@ -5,6 +5,7 @@ namespace App\Services\Telegram;
 use App\Models\Order;
 use App\Models\SupportMessage;
 use App\Models\User;
+use Illuminate\Support\Facades\Lang;
 
 /** Foydalanuvchiga botdan xabar: buyurtma qabul qilindi, holati o'zgardi, operator javob berdi. */
 class TelegramNotifier
@@ -39,6 +40,11 @@ class TelegramNotifier
         }
 
         $locale = $this->locale($user);
+
+        // Matni yo'q holatlar (ready, completed) mijozga xabar yubormaydi.
+        if (! Lang::has('notify.status.'.$order->status->value, $locale)) {
+            return;
+        }
 
         $this->send($user, __('notify.status.'.$order->status->value, [
             'number' => $order->number,

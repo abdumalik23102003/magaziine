@@ -10,10 +10,10 @@
     <span class="muted small">{{ $order->created_at->format('d M Y, H:i') }}</span>
 </p>
 
-@if ($order->status->value !== 'cancelled')
+@if ($order->status->step() !== null)
     @php
-        $steps = ['pending' => ['Received', 'bi-receipt'], 'processing' => ['Preparing', 'bi-basket'], 'shipped' => ['On the way', 'bi-truck'], 'completed' => ['Delivered', 'bi-check-lg']];
-        $reached = array_search($order->status->value, array_keys($steps), true);
+        $steps = [['Received', 'bi-receipt'], ['Preparing', 'bi-basket'], ['On the way', 'bi-truck'], ['Delivered', 'bi-check-lg']];
+        $reached = $order->status->step();
     @endphp
     <div class="panel">
         <ol class="timeline">

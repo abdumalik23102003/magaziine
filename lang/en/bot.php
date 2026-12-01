@@ -104,9 +104,15 @@ return [
     ],
     'status' => [
         'pending' => '🕒 Pending',
-        'processing' => '👨‍🍳 Processing',
-        'shipped' => '🚚 On the way',
+        'confirmed' => '✅ Confirmed',
+        'preparing' => '👨‍🍳 Processing',
+        'ready' => '📦 Ready',
+        'assigned' => '🛵 Courier assigned',
+        'on_the_way' => '🚚 On the way',
+        'arrived' => '📍 Courier arrived',
+        'delivered' => '✅ Delivered',
         'completed' => '✅ Delivered',
+        'failed' => '⚠️ Not delivered',
         'cancelled' => '❌ Cancelled',
     ],
     'orders' => [

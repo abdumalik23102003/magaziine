@@ -18,8 +18,8 @@ class OrderForm
                 Select::make('status')
                     ->options(OrderStatus::class)
                     ->required()
-                    ->disabled(fn (?Order $record): bool => $record?->status === OrderStatus::Cancelled)
-                    ->helperText('Bekor qilinsa, mahsulotlar ombor qoldig\'iga qaytadi. Bekor qilingan buyurtmani qayta ochib bo\'lmaydi.'),
+                    ->disabled(fn (?Order $record): bool => $record?->status?->isFinal() === true)
+                    ->helperText('Bekor qilinsa, mahsulotlar ombor qoldig\'iga qaytadi. Bekor qilingan yoki yakunlangan buyurtmani qayta ochib bo\'lmaydi.'),
                 TextInput::make('customer_name')->disabled(),
                 TextInput::make('phone')->disabled(),
                 TextInput::make('delivery_method')->disabled(),

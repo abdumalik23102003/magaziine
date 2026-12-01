@@ -104,9 +104,15 @@ return [
     ],
     'status' => [
         'pending' => '🕒 Kutilmoqda',
-        'processing' => '👨‍🍳 Tayyorlanmoqda',
-        'shipped' => "🚚 Yo'lda",
+        'confirmed' => '✅ Tasdiqlandi',
+        'preparing' => '👨‍🍳 Tayyorlanmoqda',
+        'ready' => '📦 Tayyor',
+        'assigned' => '🛵 Kuryer tayinlandi',
+        'on_the_way' => "🚚 Yo'lda",
+        'arrived' => '📍 Kuryer yetib keldi',
+        'delivered' => '✅ Yetkazildi',
         'completed' => '✅ Yetkazildi',
+        'failed' => '⚠️ Yetkazilmadi',
         'cancelled' => '❌ Bekor qilingan',
     ],
     'orders' => [

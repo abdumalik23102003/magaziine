@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
 use App\Models\SupportMessage;
+use App\Observers\OrderStatusLogObserver;
 use App\Observers\PartnerChangeObserver;
 use App\Observers\TelegramOrderObserver;
 use App\Observers\TelegramSupportObserver;
@@ -57,6 +58,8 @@ class AppServiceProvider extends ServiceProvider
         Paginator::defaultView('vendor.pagination.neon');
 
         // Telegram xabarnomalari (buyurtma holati, support javobi).
+        // Holatlar tarixi (xabardan oldin yoziladi).
+        Order::observe(OrderStatusLogObserver::class);
         Order::observe(TelegramOrderObserver::class);
         SupportMessage::observe(TelegramSupportObserver::class);
 

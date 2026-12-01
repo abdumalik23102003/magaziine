@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -31,6 +32,18 @@ class Order extends Model
         'phone',
         'address',
         'note',
+        'courier_id',
+        'assigned_at',
+        'eta_at',
+        'cash_due',
+        'payment_status',
+        'collected_amount',
+        'collected_at',
+        'confirmed_by',
+        'confirmed_at',
+        'delivery_code',
+        'failed_reason',
+        'courier_note',
         ...self::DELIVERY_FIELDS,
     ];
 
@@ -44,6 +57,13 @@ class Order extends Model
             'total_price' => 'decimal:2',
             'delivery_lat' => 'decimal:7',
             'delivery_lng' => 'decimal:7',
+            'cash_due' => 'decimal:2',
+            'collected_amount' => 'decimal:2',
+            'payment_status' => PaymentStatus::class,
+            'assigned_at' => 'datetime',
+            'eta_at' => 'datetime',
+            'collected_at' => 'datetime',
+            'confirmed_at' => 'datetime',
         ];
     }
 
@@ -52,9 +72,21 @@ class Order extends Model
         return $this->belongsTo(User::class);
     }
 
+    /** Kassada summani tasdiqlagan xodim. */
+    public function confirmedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'confirmed_by');
+    }
+
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    /** Holatlar tarixi, eskisidan yangisiga. */
+    public function statusLogs(): HasMany
+    {
+        return $this->hasMany(OrderStatusLog::class)->orderBy('created_at')->orderBy('id');
     }
 
     /** "FM-00042" */
@@ -78,7 +110,7 @@ class Order extends Model
 
     public function isCancellableByCustomer(): bool
     {
-        return $this->status === OrderStatus::Pending;
+        return $this->status->isCustomerEditable();
     }
 
     /** Buyurtmani bekor qiladi va ombordagi qoldiqni qaytaradi (ikki marta ishlamaydi). */
@@ -87,7 +119,7 @@ class Order extends Model
         DB::transaction(function (): void {
             $order = static::query()->whereKey($this->getKey())->lockForUpdate()->first();
 
-            if (! $order || in_array($order->status, [OrderStatus::Cancelled, OrderStatus::Completed], true)) {
+            if (! $order || in_array($order->status, [OrderStatus::Cancelled, OrderStatus::Completed, OrderStatus::Delivered], true)) {
                 return;
             }
 
