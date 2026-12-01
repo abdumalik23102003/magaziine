@@ -85,7 +85,7 @@ class BrandService
             '@type' => 'Organization',
             'name' => $brand->name,
             'url' => route('brands.show', $brand),
-            'logo' => $brand->logo_url,
+            'logo' => $brand->logo_url ? url($brand->logo_url) : null,
             'description' => $brand->tagline ?: null,
             'sameAs' => $brand->website_url ? [$brand->website_url] : null,
         ]);

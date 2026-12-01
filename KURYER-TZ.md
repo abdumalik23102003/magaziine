@@ -12,6 +12,8 @@ Bu fayl boshqa sessiyalarga ham beriladi: har faza o'zini o'zi tushuntiradi, "UM
 5. Mavjud 405 ta test yashil qolishi shart (statuslar o'zgarsa, testlar moslanadi).
 
 ## 1. UMUMIY QOIDALAR (har faza boshiga qo'shib yuboring)
+- Valyuta: so'm.
+- Yakuniy qabul mezoni (har faza shunga mos bo'lsin): mijoz yordamsiz bir necha daqiqada buyurtma beradi; kuryer har qadamda bitta katta tugma bosadi; kassir bir ekrandan chiqmaydi.
 - Stek: Laravel 13, Filament 5, PHP 8.4, Sail (`./vendor/bin/sail ...`), MySQL, mavjud servis/observer/policy uslubi.
 - Kod faqat `cat <<'EOF' > fayl` yoki bitta `.sh` skript ko'rinishida; skript idempotent bo'lsin, o'zgartirilgan fayllarning zaxirasini `storage/app/script-backups/<vaqt>` ga olsin, oxirida qaysi test buyruqlarini ishga tushirishni yozsin.
 - Qisqa vazifalar (T1, T2...) alohida-alohida yuboriladi, har biri mustaqil ishga tushadi.
@@ -158,5 +160,5 @@ Minimal ishlaydigan versiya (MVP): F1 + F2 + F4 + F5 (qo'lda biriktirish) + F6.
 1. "Tovar yo'q" izohi: kuryer buyurtmadagi mahsulot yo'qligini belgilaydi (mijoz/kassir tasdiqlaydi). Agar siz kuryerning o'z tovar zaxirasini nazarda tutgan bo'lsangiz, ayting. Boshlang'ich: yuqoridagidek.
 2. Kuryer haqi: har yetkazishga qat'iy stavka (kuryer bo'yicha o'zgartiriladi). Foiz kerakmi?
 3. Bir vaqtda kuryerga nechta faol buyurtma (boshlang'ich: 3).
-4. Valyuta: hozir config USD; so'mga o'tish kerakmi (kassa hisobi uchun muhim).
+4. Valyuta: HAL QILINDI, so'm. Kassa (6-faza) dan oldin o'tkaziladi.
 5. Telefon: bir kuryer telefoni mijozga to'liq ko'rinadi (boshlang'ich: ha, faqat `assigned` dan boshlab).
