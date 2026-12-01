@@ -72,6 +72,9 @@ Route::middleware('auth')->group(function () {
     Route::put('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');
     Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
     Route::post('/orders/{order}/reorder', [OrderController::class, 'reorder'])->name('orders.reorder');
+    Route::post('/orders/{order}/items', [OrderController::class, 'addItem'])->name('orders.items.add');
+    Route::put('/orders/{order}/items/{item}', [OrderController::class, 'updateItem'])->name('orders.items.update');
+    Route::delete('/orders/{order}/items/{item}', [OrderController::class, 'removeItem'])->name('orders.items.remove');
 
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -86,6 +89,7 @@ require __DIR__.'/telegram.php';
 
 require __DIR__.'/support.php';
 require __DIR__.'/tma.php';
+require __DIR__.'/courier.php';
 require __DIR__.'/passwordless.php';
 require __DIR__.'/account.php';
 

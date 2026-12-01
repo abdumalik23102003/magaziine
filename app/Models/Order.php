@@ -95,6 +95,12 @@ class Order extends Model
         return $this->hasMany(OrderStatusLog::class)->orderBy('created_at')->orderBy('id');
     }
 
+    /** Tarkib va ma'lumot o'zgarishlari tarixi, eskisidan yangisiga. */
+    public function editLogs(): HasMany
+    {
+        return $this->hasMany(OrderEditLog::class)->orderBy('created_at')->orderBy('id');
+    }
+
     /** "FM-00042" */
     protected function number(): Attribute
     {

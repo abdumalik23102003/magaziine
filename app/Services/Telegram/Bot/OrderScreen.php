@@ -3,7 +3,10 @@
 namespace App\Services\Telegram\Bot;
 
 use App\Models\Order;
+use App\Models\OrderItem;
+use App\Services\OrderItemChanges;
 use App\Services\OrderService;
+use Illuminate\Validation\ValidationException;
 
 /** Buyurtmalar: ro'yxat, tafsilot, bekor qilish, qayta buyurtma, ma'lumotni o'zgartirish. */
 class OrderScreen
@@ -12,7 +15,7 @@ class OrderScreen
 
     private const EDITABLE = ['phone', 'address', 'note'];
 
-    public function __construct(private OrderService $orders) {}
+    public function __construct(private OrderService $orders, private OrderItemChanges $changes) {}
 
     public function index(BotContext $c, int $page): void
     {
@@ -86,6 +89,7 @@ class OrderScreen
         $rows = [];
         if ($order->isCancellableByCustomer()) {
             $rows[] = array_map(fn (string $field) => $c->button($c->t('orders.edit.'.$field), "oe:{$order->id}:{$field}"), self::EDITABLE);
+            $rows[] = [$c->button($c->t('order_items.button'), 'oi:'.$order->id)];
             $rows[] = [$c->button($c->t('orders.cancel'), 'oc:'.$order->id)];
         }
         $rows[] = [$c->button($c->t('orders.reorder'), 'or:'.$order->id), $c->button($c->t('back'), 'orders:1')];
@@ -197,6 +201,95 @@ class OrderScreen
         $c->clearState();
         $c->send($c->t('saved'), $c->mainKeyboard());
         $this->show($c, $order->id);
+    }
+
+    /** "oi:<buyurtma>": mahsulotlarni tahrirlash ekrani (faqat pending..assigned). */
+    public function items(BotContext $c, int $id): void
+    {
+        $order = $this->own($c, $id);
+        if (! $order) {
+            return;
+        }
+
+        if (! $order->isCancellableByCustomer()) {
+            $c->toast($c->t('orders.locked'), true);
+            $this->show($c, $id);
+
+            return;
+        }
+
+        $lines = [$c->t('order_items.title', ['number' => $order->number])];
+        $rows = [];
+
+        foreach ($order->items()->get() as $index => $item) {
+            $number = $index + 1;
+            $quantity = (int) $item->quantity;
+            $lines[] = "\n{$number}. <b>".e($item->product_name).'</b> ('.e((string) $item->variant_name).")\n{$quantity} × $".$item->price;
+            $rows[] = [
+                $c->button('➖', "oq:{$item->id}:".max(1, $quantity - 1)),
+                $c->button("#{$number}: {$quantity}", 'oi:'.$order->id),
+                $c->button('➕', "oq:{$item->id}:".($quantity + 1)),
+                $c->button('🗑', 'od:'.$item->id),
+            ];
+        }
+
+        $lines[] = "\n".$c->t('cart.total', ['amount' => $order->total_price]);
+        $rows[] = [$c->button($c->t('back'), 'o:'.$order->id)];
+
+        $c->show(implode("\n", $lines), $rows);
+    }
+
+    /** "oq:<qator>:<son>" */
+    public function setQuantity(BotContext $c, int $itemId, int $quantity): void
+    {
+        $item = $this->ownItem($c, $itemId);
+        if (! $item) {
+            return;
+        }
+
+        $this->change($c, $item->order, fn () => $this->changes->setQuantity($item->order, $item, $quantity, $c->user));
+    }
+
+    /** "od:<qator>" */
+    public function removeItem(BotContext $c, int $itemId): void
+    {
+        $item = $this->ownItem($c, $itemId);
+        if (! $item) {
+            return;
+        }
+
+        $this->change($c, $item->order, fn () => $this->changes->remove($item->order, $item, $c->user));
+    }
+
+    private function change(BotContext $c, Order $order, callable $action): void
+    {
+        try {
+            $action();
+        } catch (ValidationException $e) {
+            $c->toast($c->t(array_key_first($e->errors()) === 'order' ? 'orders.locked' : 'order_items.failed'), true);
+            $this->items($c, $order->id);
+
+            return;
+        }
+
+        $c->toast($c->t('saved'));
+        $this->items($c, $order->id);
+    }
+
+    /** Boshqa odamning buyurtma qatori hech qachon topilmaydi. */
+    private function ownItem(BotContext $c, int $itemId): ?OrderItem
+    {
+        $item = OrderItem::query()
+            ->whereKey($itemId)
+            ->whereHas('order', fn ($query) => $query->where('user_id', $c->user->id))
+            ->with('order')
+            ->first();
+
+        if (! $item) {
+            $c->toast($c->t('orders.not_found'), true);
+        }
+
+        return $item;
     }
 
     /** Boshqa odamning buyurtmasi hech qachon ko'rinmaydi. */

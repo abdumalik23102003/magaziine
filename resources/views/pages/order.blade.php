@@ -41,8 +41,15 @@
                     </div>
                     <span class="font-mono font-bold text-text-crisp">${{ number_format((float) $item->price * (float) $item->quantity, 2, '.', '') }}</span>
                 </div>
+                @if ($order->isCancellableByCustomer())
+                    @include('partials.order-item-edit', ['order' => $order, 'item' => $item])
+                @endif
             @endforeach
         </div>
+
+        @if ($order->isCancellableByCustomer())
+            @include('partials.order-item-add', ['order' => $order, 'addable' => $addable ?? collect()])
+        @endif
 
         <div class="mt-4 space-y-2 border-t border-border-glass pt-4 text-sm font-mono">
             <div class="flex justify-between text-text-muted"><span>Subtotal</span><span class="text-text-crisp">${{ $order->subtotal }}</span></div>
@@ -85,6 +92,8 @@
                 <p class="text-text-muted">{{ $order->note }}</p>
             </div>
         @endif
+
+        @include('partials.order-history', ['order' => $order])
 
         @if ($order->isCancellableByCustomer())
             <details class="border-t border-border-glass pt-4" @if ($errors->hasAny(['order', 'phone', 'city', 'address', 'note'])) open @endif>

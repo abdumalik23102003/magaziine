@@ -7,12 +7,10 @@ use App\Enums\PaymentStatus;
 use App\Models\Order;
 use App\Models\ProductVariant;
 use App\Models\User;
-use App\Support\DeliveryAddress;
 use App\Support\Money;
+use App\Support\OrderTotals;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class OrderService
@@ -35,11 +33,7 @@ class OrderService
             }
 
             $subtotal = $summary['subtotal_cents'];
-            $tax = (int) round($subtotal * (float) config('shop.tax_rate'));
-            $freeFrom = Money::cents(config('shop.free_delivery_from'));
-            $fee = $subtotal >= $freeFrom
-                ? 0
-                : Money::cents(config('shop.delivery_methods')[$data['delivery_method']]['fee']);
+            ['tax' => $tax, 'fee' => $fee] = OrderTotals::for($subtotal, $data['delivery_method']);
 
             $order = Order::query()->create([
                 'user_id' => $user->id,
@@ -108,54 +102,14 @@ class OrderService
     }
 
     /**
-     * Mijoz hali tayyorlanmagan buyurtmaning telefoni, manzili yoki izohini o'zgartiradi
-     * (sayt, Mini App va bot uchun bitta joy).
+     * Mijoz hali kuryer olmagan buyurtmaning telefoni, manzili yoki izohini o'zgartiradi
+     * (sayt, Mini App va bot uchun bitta joy). Hamma qoidalar OrderEditor::updateDetails() da.
      *
      * @param  array<string, mixed>  $input  phone, city, address, note (faqat berilganlari o'zgaradi)
      */
     public function updateDelivery(Order $order, array $input): Order
     {
-        foreach (['city', 'address', 'phone'] as $key) {
-            if (is_string($input[$key] ?? null)) {
-                $input[$key] = Str::squish($input[$key]);
-            }
-        }
-
-        $data = Validator::make($input, [
-            'phone' => ['sometimes', 'required', 'string', 'min:7', 'max:32', 'regex:/^[0-9+()\-\s]+$/'],
-            'city' => ['nullable', 'string', 'max:50', 'required_with:address'],
-            'address' => ['nullable', 'string', 'max:150', 'required_with:city'],
-            'note' => ['sometimes', 'nullable', 'string', 'max:1000'],
-        ])->validate();
-
-        return DB::transaction(function () use ($order, $data): Order {
-            $locked = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
-
-            if (! $locked->status->isCustomerEditable()) {
-                throw ValidationException::withMessages(['order' => 'This order can no longer be changed.']);
-            }
-
-            $changes = Arr::only($data, ['phone', 'note']);
-            $city = $data['city'] ?? null;
-            $street = $data['address'] ?? null;
-
-            // Manzil o'zgarmagan bo'lsa xaritadagi pin va tafsilotlar saqlanib qoladi.
-            if (filled($city) && filled($street) && ($city !== $locked->delivery_city || $street !== $locked->delivery_street)) {
-                if (config('geocoding.require_pin')) {
-                    throw ValidationException::withMessages(['address' => 'To change the address, cancel this order and place it again.']);
-                }
-
-                $changes = array_fill_keys(Order::DELIVERY_FIELDS, null) + $changes;
-                $changes['delivery_city'] = $city;
-                $changes['delivery_street'] = $street;
-                $changes['address'] = DeliveryAddress::format(['address' => $street, 'city' => $city]);
-            }
-
-            if ($changes !== []) {
-                $locked->update($changes);
-            }
-
-            return $locked;
-        });
+        // Egasini chaqiruvchi (controller yoki bot) allaqachon tekshirgan: tahrirlovchi buyurtma egasi.
+        return app(OrderEditor::class)->updateDetails($order, Arr::only($input, ['phone', 'city', 'address', 'note']), $order->user);
     }
 }

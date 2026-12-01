@@ -18,4 +18,5 @@ return [
     'support' => "💬 <b>Support:</b>\n:body",
     'reply' => '✍️ Reply',
     'linked' => '🔗 Done, <b>:name</b>! The website, the bot and the Mini App are now one account.',
+    'courier_order_changed' => "✏️ Order <b>:number</b> was changed. Amount to collect from the customer: :total. Please re-check the items.",
 ];

@@ -1,0 +1,5 @@
+<nav class="tabbar" aria-label="{{ __('courier.app.title') }}">
+    <a href="{{ url('/courier/open') }}" class="{{ request()->is('courier/open') ? 'on' : '' }}"><i class="bi bi-inbox" aria-hidden="true"></i>{{ __('courier.nav.open') }}</a>
+    <a href="{{ url('/courier/mine') }}" class="{{ request()->is('courier', 'courier/mine', 'courier/orders/*') ? 'on' : '' }}"><i class="bi bi-bicycle" aria-hidden="true"></i>{{ __('courier.nav.mine') }}</a>
+    <a href="{{ url('/courier/done') }}" class="{{ request()->is('courier/done') ? 'on' : '' }}"><i class="bi bi-check2-circle" aria-hidden="true"></i>{{ __('courier.nav.done') }}</a>
+</nav>

@@ -252,4 +252,9 @@ return [
         'unlinked' => 'Telegram disconnected.',
         'courier_joined' => '🚴 <b>:name</b> (:phone) became a courier with your invite.',
     ],
+    'order_items' => [
+        'button' => '🧺 Items',
+        'title' => "🧺 <b>:number: items</b>\nChange the quantity or remove a line.",
+        'failed' => 'Not done: not enough stock or the order has changed.',
+    ],
 ];

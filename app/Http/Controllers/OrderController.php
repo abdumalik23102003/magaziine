@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Models\OrderItem;
+use App\Services\CartService;
+use App\Services\OrderItemChanges;
 use App\Services\OrderService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -14,7 +17,10 @@ class OrderController extends Controller
     {
         $this->authorizeOwner($request, $order);
 
-        return view('pages.order', ['order' => $order->load('items')]);
+        return view('pages.order', [
+            'order' => $order->load('items'),
+            'addable' => app(OrderItemChanges::class)->addable($order),
+        ]);
     }
 
     public function update(Request $request, Order $order, OrderService $orders): RedirectResponse
@@ -48,6 +54,40 @@ class OrderController extends Controller
         $message = $added > 0 ? "{$added} item(s) added to your cart." : 'None of these items are available right now.';
 
         return redirect()->route('cart.show')->with('status', $message);
+    }
+
+    public function addItem(Request $request, Order $order, OrderItemChanges $changes): RedirectResponse
+    {
+        $this->authorizeOwner($request, $order);
+
+        $data = $request->validate([
+            'variant_id' => ['required', 'integer', 'exists:product_variants,id'],
+            'quantity' => ['required', 'integer', 'min:1', 'max:'.CartService::MAX_QTY],
+        ]);
+
+        $changes->add($order, (int) $data['variant_id'], (int) $data['quantity'], $request->user());
+
+        return back()->with('status', "Order {$order->number} updated.");
+    }
+
+    public function updateItem(Request $request, Order $order, OrderItem $item, OrderItemChanges $changes): RedirectResponse
+    {
+        $this->authorizeOwner($request, $order);
+
+        $data = $request->validate(['quantity' => ['required', 'integer', 'min:1', 'max:'.CartService::MAX_QTY]]);
+
+        $changes->setQuantity($order, $item, (int) $data['quantity'], $request->user());
+
+        return back()->with('status', "Order {$order->number} updated.");
+    }
+
+    public function removeItem(Request $request, Order $order, OrderItem $item, OrderItemChanges $changes): RedirectResponse
+    {
+        $this->authorizeOwner($request, $order);
+
+        $changes->remove($order, $item, $request->user());
+
+        return back()->with('status', "Order {$order->number} updated.");
     }
 
     private function authorizeOwner(Request $request, Order $order): void

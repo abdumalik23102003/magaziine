@@ -252,4 +252,9 @@ return [
         'unlinked' => 'Telegram uzildi.',
         'courier_joined' => "🚴 <b>:name</b> (:phone) sizning taklifingiz bilan kuryer bo'ldi.",
     ],
+    'order_items' => [
+        'button' => '🧺 Mahsulotlar',
+        'title' => "🧺 <b>:number: mahsulotlar</b>\nSonini o'zgartiring yoki o'chiring.",
+        'failed' => "Bajarib bo'lmadi: mahsulot omborda yetarli emas yoki buyurtma o'zgargan.",
+    ],
 ];

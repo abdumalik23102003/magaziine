@@ -30,6 +30,9 @@
             <span>{{ $item->product_name }}<br><span class="muted small">{{ $item->variant_name }} &middot; ${{ $item->price }} x {{ (int) $item->quantity }}</span></span>
             <b>${{ number_format((float) $item->price * (float) $item->quantity, 2) }}</b>
         </div>
+        @if ($order->isCancellableByCustomer())
+            @include('tma.order-item-edit', ['order' => $order, 'item' => $item])
+        @endif
     @endforeach
 
     <div class="row sep"><span class="muted">Subtotal</span><span>${{ $order->subtotal }}</span></div>
@@ -40,6 +43,10 @@
     <div class="row total"><span>Total</span><span>${{ $order->total_price }}</span></div>
 </div>
 
+@if ($order->isCancellableByCustomer())
+    @include('tma.order-item-add', ['order' => $order, 'addable' => $addable ?? collect()])
+@endif
+
 <div class="panel">
     <h2 style="margin-top: 0">Delivery to</h2>
     <p>{{ $order->customer_name }}, {{ $order->phone }}<br><span class="muted">{{ $order->address }}</span></p>
@@ -48,6 +55,8 @@
         {{ config('shop.payment_methods')[$order->payment_method]['name'] ?? $order->payment_method }}
     </p>
 </div>
+
+@include('tma.order-history', ['order' => $order])
 
 <form method="POST" action="{{ route('tma.orders.reorder', $order) }}" data-once>
     @csrf

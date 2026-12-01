@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
 use App\Models\SupportMessage;
+use App\Observers\OrderEditedObserver;
 use App\Observers\OrderStatusLogObserver;
 use App\Observers\PartnerChangeObserver;
 use App\Observers\TelegramOrderObserver;
@@ -61,6 +62,14 @@ class AppServiceProvider extends ServiceProvider
         // Holatlar tarixi (xabardan oldin yoziladi).
         Order::observe(OrderStatusLogObserver::class);
         Order::observe(TelegramOrderObserver::class);
+
+        // Tahrir jurnali (T3.2) bo'lsa, biriktirilgan kuryerga "buyurtma o'zgardi" xabari ketadi.
+        foreach (['App\\Models\\OrderEditLog', 'App\\Models\\OrderEdit'] as $editLog) {
+            if (class_exists($editLog)) {
+                $editLog::observe(OrderEditedObserver::class);
+            }
+        }
+
         SupportMessage::observe(TelegramSupportObserver::class);
 
         // Tunnel yoki reverse proxy orqasida havolalar https bo'lib chiqsin (config/telegram.php).
