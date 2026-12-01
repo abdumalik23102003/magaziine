@@ -2,6 +2,7 @@
 
 namespace App\Services\Telegram\Bot;
 
+use App\Models\Courier;
 use App\Services\CourierInviteService;
 use App\Services\CourierService;
 use Illuminate\Validation\ValidationException;
@@ -46,7 +47,7 @@ class CourierJoinScreen
         }
 
         try {
-            $this->invites->accept((string) ($state['token'] ?? ''), $c->user, $phone);
+            $courier = $this->invites->accept((string) ($state['token'] ?? ''), $c->user, $phone);
         } catch (ValidationException $e) {
             $c->clearState();
             $c->send($c->t(array_key_first($e->errors()) === 'invite' ? 'courier.invite_expired' : 'courier.refused'), $c->mainKeyboard());
@@ -56,5 +57,26 @@ class CourierJoinScreen
 
         $c->clearState();
         $c->send($c->t('courier.joined', ['name' => e($c->user->name)]), $c->mainKeyboard());
+
+        $this->tellInviter($c, $courier);
+    }
+
+    /** Taklifni yaratgan xodim Telegramini ulagan bo'lsa, kuryer qo'shilgani haqida xabar oladi. */
+    private function tellInviter(BotContext $c, Courier $courier): void
+    {
+        $inviter = $courier->addedBy;
+
+        if ($inviter === null || $inviter->staff_telegram_id === null) {
+            return;
+        }
+
+        $locale = in_array((string) $inviter->locale, (array) config('telegram.locales'), true)
+            ? (string) $inviter->locale
+            : (string) config('telegram.default_locale');
+
+        $c->api->sendMessage((int) $inviter->staff_telegram_id, (string) __('bot.staff_menu.courier_joined', [
+            'name' => e($c->user->name),
+            'phone' => e($courier->phone),
+        ], $locale));
     }
 }

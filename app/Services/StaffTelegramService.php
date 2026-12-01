@@ -85,6 +85,8 @@ class StaffTelegramService
     public function unlink(User $staff): void
     {
         DB::transaction(function () use ($staff): void {
+            $staff->refresh();
+
             TelegramToken::query()->where('user_id', $staff->id)->where('purpose', TelegramLinkService::STAFF)->delete();
 
             if ($staff->staff_telegram_id === null) {

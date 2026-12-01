@@ -33,6 +33,7 @@ class BotKernel
         private SupportScreen $support,
         private CourierJoinScreen $courierJoin,
         private StaffScreen $staffScreen,
+        private StaffTelegramService $staffLinks,
     ) {}
 
     /** @param  array<string, mixed>  $update */
@@ -82,6 +83,7 @@ class BotKernel
             $message['message_id'] ?? null,
             $callback['id'] ?? null,
             $callback !== null && isset($message['text']),
+            staff: $this->staffLinks->staffFor((int) $from['id']),
         );
 
         try {
@@ -215,6 +217,7 @@ class BotKernel
             $command === 'start' && str_starts_with($argument, CourierInviteService::PREFIX) => $this->courierJoin->ask($c, substr($argument, strlen(CourierInviteService::PREFIX))),
             $command === 'start' && str_starts_with($argument, StaffTelegramService::PREFIX) => $this->staffScreen->link($c, substr($argument, strlen(StaffTelegramService::PREFIX))),
             $command === 'staff' && $argument !== '' => $this->staffScreen->link($c, $argument),
+            $command === 'staff' => $this->staffScreen->open($c),
             $command === 'start' && str_starts_with($argument, 'link_') => $this->account->askLink($c, substr($argument, 5)),
             $command === 'start' => $this->menu->start($c),
             $command === 'menu' => $this->menu->start($c),
@@ -288,6 +291,16 @@ class BotKernel
             'dc' => $this->account->disconnect($c, $arg === 'y'),
             'support' => $this->support->open($c),
             'sx' => $this->support->close($c),
+            'st' => $this->staffScreen->open($c),
+            'stn' => $this->staffScreen->invite($c),
+            'stl' => $this->staffScreen->listCouriers($c, max(1, $id)),
+            'stv' => $this->staffScreen->view($c, $id),
+            'stb' => $this->staffScreen->askToggle($c, $id),
+            'stby' => $this->staffScreen->toggle($c, $id),
+            'str' => $this->staffScreen->askRemove($c, $id),
+            'stry' => $this->staffScreen->remove($c, $id),
+            'stu' => $this->staffScreen->askUnlink($c),
+            'stuy' => $this->staffScreen->unlink($c),
             default => null,
         };
     }

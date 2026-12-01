@@ -20,6 +20,8 @@ class BotContext
         public ?int $messageId = null,
         public ?string $callbackId = null,
         private bool $editable = false,
+        /** Shu Telegram ulangan faol xodim (bo'lmasa null): xodim menyusi faqat shu uchun. */
+        public ?User $staff = null,
     ) {}
 
     /** @param  array<string, mixed>  $replace */

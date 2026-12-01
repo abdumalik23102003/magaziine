@@ -17,6 +17,7 @@ class MenuScreen
             $c->appRow(),
             [$c->button($c->t('menu.catalog'), 'cat'), $c->button($c->t('deals'), 'c:d:1')],
             [$c->button($c->t('website'), 'web')],
+            $c->staff ? [$c->button($c->t('staff_menu.open'), 'st')] : [],
         ]));
 
         if ($c->user->isTelegramPlaceholder()) {
