@@ -52,6 +52,10 @@ class OrdersTable
             ])
             ->recordActions([
                 EditAction::make(),
+                \Filament\Actions\Action::make('order360')
+                    ->label('Order 360')
+                    ->icon('heroicon-o-eye')
+                    ->url(fn (\App\Models\Order $record): string => \App\Filament\Resources\Orders\OrderResource::getUrl('360', ['record' => $record])),
                 CourierAssignActions::assign(),
                 CourierAssignActions::unassign(),
             ]);

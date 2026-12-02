@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Orders;
 
 use App\Filament\Resources\Orders\Pages\EditOrder;
 use App\Filament\Resources\Orders\Pages\ListOrders;
+use App\Filament\Resources\Orders\Pages\Order360;
 use App\Filament\Resources\Orders\RelationManagers\ItemsRelationManager;
 use App\Filament\Resources\Orders\Schemas\OrderForm;
 use App\Filament\Resources\Orders\Tables\OrdersTable;
@@ -42,6 +43,7 @@ class OrderResource extends Resource
         return [
             'index' => ListOrders::route('/'),
             'edit' => EditOrder::route('/{record}/edit'),
+            '360' => Order360::route('/{record}/360'),
         ];
     }
 

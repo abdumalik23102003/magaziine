@@ -61,6 +61,20 @@ final class AdminNavigation
         ];
     }
 
+    /** Maxsus menyu Filament ning odatiy tekshiruvini chetlab o'tadi: ruxsati yo'q sahifa va resurs bu yerda yashiriladi. */
+    private static function visibleTo(string $class): bool
+    {
+        if (method_exists($class, 'shouldRegisterNavigation') && ! $class::shouldRegisterNavigation()) {
+            return false;
+        }
+
+        if (method_exists($class, 'canAccess') && ! $class::canAccess()) {
+            return false;
+        }
+
+        return true;
+    }
+
     public static function build(NavigationBuilder $builder): NavigationBuilder
     {
         $groups = [];
@@ -69,7 +83,7 @@ final class AdminNavigation
             $items = [];
 
             foreach ($classes as $class) {
-                if (class_exists($class)) {
+                if (class_exists($class) && self::visibleTo($class)) {
                     array_push($items, ...$class::getNavigationItems());
                 }
             }

@@ -49,6 +49,8 @@
     .pos-courier-debt { text-align: right; }
     .pos-courier-debt small { display: block; font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
 
+    .pos-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .9rem; }
+    .pos-filters .pos-search { min-width: 9rem; }
     .pos-orders { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: .75rem; }
     .pos-order { display: flex; flex-direction: column; gap: .45rem; padding: .9rem; border-radius: 1rem; border: 1px solid var(--pos-line); background: var(--pos-card); }
     .pos-order.is-fresh { border-color: var(--pos-red); box-shadow: 0 0 0 1px var(--pos-red); }

@@ -136,6 +136,27 @@
                         <button type="button" wire:click="setTab('new')" class="pos-tab {{ $tab === 'new' ? 'on' : '' }}"><i></i> Yangi <em>{{ $this->counts['pending'] }}</em></button>
                     </div>
 
+                    <div class="pos-filters">
+                        <select class="pos-search" wire:model.live="statusFilter">
+                            <option value="">Barcha holatlar</option>
+                            @foreach ($this->statusOptions() as $value => $label)
+                                <option value="{{ $value }}">{{ $label }}</option>
+                            @endforeach
+                        </select>
+                        <select class="pos-search" wire:model.live="courierFilter">
+                            <option value="">Barcha kuryerlar</option>
+                            <option value="none">Kuryer yo'q</option>
+                            @foreach ($this->filterCouriers() as $id => $name)
+                                <option value="{{ $id }}">{{ $name }}</option>
+                            @endforeach
+                        </select>
+                        <input type="date" class="pos-search" wire:model.live="dateFrom" title="Sanadan">
+                        <input type="date" class="pos-search" wire:model.live="dateTo" title="Sanagacha">
+                        @if ($this->hasFilters())
+                            <button type="button" class="pos-btn pos-btn-ghost" wire:click="clearFilters">Tozalash</button>
+                        @endif
+                    </div>
+
                     <div class="pos-orders">
                         @forelse ($this->orders as $order)
                             @include('filament.cashier.card', ['order' => $order, 'fresh' => in_array($order->id, $freshIds, true)])

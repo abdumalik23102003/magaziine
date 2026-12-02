@@ -24,6 +24,11 @@ class EditOrder extends EditRecord
             CourierAssignActions::assign()->after($refresh),
             CourierAssignActions::unassign()->after($refresh),
             EtaActions::change(),
+            \Filament\Actions\Action::make('open360')
+                ->label('Order 360')
+                ->icon('heroicon-o-eye')
+                ->color('gray')
+                ->url(fn (): string => OrderResource::getUrl('360', ['record' => $this->getRecord()])),
         ];
     }
 
