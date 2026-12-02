@@ -1,5 +1,5 @@
 <x-filament-panels::page>
-    <div wire:poll.5s style="display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:1rem;align-items:start">
+    <div x-data x-init="window.__inboxLive && window.__inboxLive(); window.__inboxLive = window.MagLive ? MagLive.private('support.staff', { 'message.sent': () => { clearTimeout(window.__inboxT); window.__inboxT = setTimeout(() => $wire.$refresh(), 300); } }) : null" wire:poll.{{ \App\Support\Live::enabled() ? '60s' : '5s' }} style="display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:1rem;align-items:start">
         <div style="display:flex;flex-direction:column;gap:.5rem">
             <div style="display:flex;flex-wrap:wrap;gap:.25rem">
                 @foreach (['mine' => 'Mine', 'unassigned' => 'Unassigned', 'open' => 'Open', 'closed' => 'Closed'] as $key => $label)

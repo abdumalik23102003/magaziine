@@ -77,6 +77,7 @@ class SupportChatController extends Controller
     {
         return [
             'conversation' => $conversation ? [
+                'id' => (int) $conversation->id,
                 'status' => $conversation->status->value,
                 'guest_name' => $conversation->guest_name,
             ] : null,

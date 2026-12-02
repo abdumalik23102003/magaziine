@@ -9,6 +9,8 @@ use App\Models\ProductImage;
 use App\Models\ProductVariant;
 use App\Models\SupportMessage;
 use App\Observers\OrderEditedObserver;
+use App\Observers\OrderEditLiveObserver;
+use App\Observers\OrderLiveObserver;
 use App\Observers\OrderEtaObserver;
 use App\Observers\OrderStatusLogObserver;
 use App\Observers\CourierOrderObserver;
@@ -66,11 +68,13 @@ class AppServiceProvider extends ServiceProvider
         Order::observe(OrderStatusLogObserver::class);
         Order::observe(TelegramOrderObserver::class);
         Order::observe(CourierOrderObserver::class);
+        Order::observe(OrderLiveObserver::class);
 
         // Tahrir jurnali (T3.2) bo'lsa, biriktirilgan kuryerga "buyurtma o'zgardi" xabari ketadi.
         foreach (['App\\Models\\OrderEditLog', 'App\\Models\\OrderEdit'] as $editLog) {
             if (class_exists($editLog)) {
                 $editLog::observe(OrderEditedObserver::class);
+                $editLog::observe(OrderEditLiveObserver::class);
             }
         }
 

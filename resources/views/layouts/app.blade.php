@@ -77,6 +77,7 @@
     <script src="{{ asset('js/cursor.js') }}"></script>
     <script src="{{ asset('js/header-actions.js') }}"></script>
 
+    @include('partials.live')
     @stack('scripts')
     @include('partials.support-chat')
 </body>

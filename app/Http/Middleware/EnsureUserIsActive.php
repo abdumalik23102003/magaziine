@@ -19,6 +19,10 @@ class EnsureUserIsActive
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
+            if ($request->is('broadcasting/auth')) {
+                abort(403, 'This account is disabled.');
+            }
+
             return redirect()->route('login')->withErrors(['email' => 'This account is disabled.']);
         }
 

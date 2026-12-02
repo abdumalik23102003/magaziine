@@ -2,6 +2,7 @@
 @section('title', \App\Support\CourierText::orderNumber($order))
 @section('back', url('/courier/mine'))
 @section('content')
+<div data-live-region="main" style="display:contents" data-live-channel="courier.{{ request()->attributes->get('courier')?->id }}" data-live-match="{{ $order->id }}">
 <div class="panel">
     <div class="row"><span class="muted">{{ __('courier.card.order') }}</span><b>{{ \App\Support\CourierText::orderNumber($order) }}</b></div>
     <div class="row"><span class="muted">{{ __('courier.card.status') }}</span><b>{{ __('courier.status.'.$order->status->value) }}</b></div>
@@ -82,4 +83,5 @@
 @endif
 
 <p class="muted small"><a href="{{ url('/courier/mine') }}">{{ __('courier.card.back') }}</a></p>
+</div>
 @endsection

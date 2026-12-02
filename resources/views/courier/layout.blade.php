@@ -43,6 +43,7 @@
     @endunless
 
     <script src="{{ asset('js/pages/tma.js') }}"></script>
+    @include('partials.live')
     @stack('scripts')
 </body>
 </html>

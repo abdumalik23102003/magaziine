@@ -3,6 +3,7 @@
 @section('title', 'Order '.$order->number.' - FoodMart')
 
 @section('content')
+<div data-live-region="main" style="display:contents" data-live-channel="customer.{{ auth()->id() }}" data-live-match="{{ $order->id }}">
 @php
     $methods = config('shop.delivery_methods');
     $payments = config('shop.payment_methods');
@@ -115,5 +116,6 @@
             </details>
         @endif
     </aside>
+</div>
 </div>
 @endsection

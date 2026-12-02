@@ -21,6 +21,23 @@
   var state = { open: false, lastId: 0, unread: 0, timer: null, sending: false, hasConversation: false };
   var seen = {};
 
+  var live = { id: null, stop: null };
+
+  // Jonli rejim: kirgan mijoz o'z suhbat kanalini tinglaydi, poll esa zaxira bo'lib qoladi (mehmonlar poll qiladi).
+  function track(conv) {
+    var id = conv && conv.id ? conv.id : null;
+    if (cfg.guest || !window.MagLive || id === live.id) return;
+    if (live.stop) { live.stop(); live.stop = null; }
+    live.id = id;
+    if (id) {
+      live.stop = window.MagLive.private('support.conversation.' + id, { 'message.sent': function () { poll(); } });
+    }
+  }
+
+  function liveOnline() {
+    return !!live.stop && !!window.MagLive && window.MagLive.status() === 'online';
+  }
+
   function api(method, url, body) {
     var headers = {
       'Accept': 'application/json',
@@ -82,6 +99,7 @@
     if (replace) resetThread();
 
     state.hasConversation = !!data.conversation;
+    track(data.conversation);
     nameWrap.classList.toggle('hidden', !(cfg.guest && !state.hasConversation));
     offline.classList.toggle('hidden', data.working !== false);
 
@@ -103,6 +121,7 @@
       var data = await api('GET', cfg.urls.messages + '?after=' + state.lastId + '&open=' + (state.open ? 1 : 0));
       if (!data.conversation && state.hasConversation) {
         resetThread();
+        track(null);
         setNote('Suhbat yopildi.');
         setUnread(0);
         nameWrap.classList.toggle('hidden', !cfg.guest);
@@ -118,6 +137,7 @@
   function schedule() {
     clearTimeout(state.timer);
     var seconds = state.open ? cfg.pollOpen : cfg.pollClosed;
+    if (liveOnline()) seconds = Math.max(seconds, 60);
     if (!seconds || document.hidden) return;
     state.timer = setTimeout(async function () {
       await poll();
@@ -200,7 +220,8 @@
       resetThread();
       setUnread(0);
       nameWrap.classList.toggle('hidden', !cfg.guest);
-      setNote('Suhbat yopildi.');
+      track(null);
+        setNote('Suhbat yopildi.');
     } catch (e) {
       setNote('Suhbatni yopib bo‘lmadi.');
     }
@@ -220,5 +241,7 @@
     }
   });
 
-  load(false).then(schedule).catch(schedule);
+  if (window.MagLive) {
+    window.MagLive.onStatus(function () { if (state.hasConversation) schedule(); });
+  }  load(false).then(schedule).catch(schedule);
 })();

@@ -15,5 +15,5 @@ return [
         'open' => 3,
         'closed' => 20,
     ],
-    'broadcast' => env('SUPPORT_BROADCAST', false),
+    'broadcast' => env('SUPPORT_BROADCAST'), // null: jonli rejimga ergashadi; false: majburan o'chirish
 ];

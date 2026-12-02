@@ -49,6 +49,7 @@
     <script>window.FM_CURRENCY = {suffix: @json(\App\Support\Money::suffix()), free: @json(__('money.free'))};</script>
     <script src="{{ asset('js/money.js') }}"></script>
     <script src="{{ asset('js/pages/tma.js') }}"></script>
+    @include('partials.live')
     @stack('scripts')
 </body>
 </html>

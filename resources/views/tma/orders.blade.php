@@ -4,6 +4,7 @@
 @section('back', route('tma.home'))
 
 @section('content')
+<div data-live-region="main" style="display:contents" data-live-channel="customer.{{ auth()->id() }}">
 <h1>My orders</h1>
 
 @forelse ($orders as $order)
@@ -37,4 +38,5 @@
         @endif
     </div>
 @endif
+</div>
 @endsection

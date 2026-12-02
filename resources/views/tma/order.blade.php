@@ -4,6 +4,7 @@
 @section('back', route('tma.orders.index'))
 
 @section('content')
+<div data-live-region="main" style="display:contents" data-live-channel="customer.{{ auth()->id() }}" data-live-match="{{ $order->id }}">
 <h1>Order {{ $order->number }}</h1>
 <p>
     <span class="status status-{{ $order->status->value }}">{{ $order->status->label() }}</span>
@@ -79,4 +80,5 @@
         <button type="submit" class="btn btn-danger btn-block">Cancel order</button>
     </form>
 @endif
+</div>
 @endsection

@@ -30,7 +30,8 @@
             },
         }"
         x-on:cashier-new-orders.window="beep()"
-        wire:poll.10s="refreshOrders"
+        x-init="window.__posLive && window.__posLive(); window.__posLive = window.MagLive ? MagLive.private('orders.staff', { '*': () => { clearTimeout(window.__posT); window.__posT = setTimeout(() => $wire.refreshOrders(), 300); } }) : null"
+        wire:poll.{{ \App\Support\Live::enabled() ? '60s' : '10s' }}="refreshOrders"
     >
         <div class="pos-stats">
             <div class="pos-stat" style="--tone: #34d399">

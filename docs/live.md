@@ -28,3 +28,26 @@ Hodisalar `ShouldBroadcast` (navbat orqali): `queue` konteyneri ishlab turishi s
 Hodisalar `window` da `maglive:event` va `maglive:status` sifatida ham keladi (Livewire/Alpine uchun).
 
 Kanal avtorizatsiyasi: `POST /broadcasting/auth` (web sessiya), kanallar `routes/channels.php` da.
+
+## Hodisalar va kanallar
+
+| Hodisa (brauzerda nomi) | Kanallar |
+| --- | --- |
+| `order.placed` | `orders.staff` |
+| `order.status` (`from`: oldingi holat) | `orders.staff`, `customer.{userId}`, `courier.{courierId}`; kuryersiz `Ready` bo'lsa `couriers.open` ham |
+| `order.courier` | `orders.staff`, `customer.{userId}`, yangi va eski `courier.{id}`; ochiq ro'yxatga kirsa/chiqsa `couriers.open` |
+| `order.edited` (`by`, `ops`) | `orders.staff`, `customer.{userId}`, `courier.{courierId}` |
+
+Payload: `id, number, status, status_label, step, has_courier, eta_at, at` (telefon va manzil yo'q).
+Kim ulanadi: `orders.staff` xodimlar, `couriers.open` faol kuryerlar, `courier.{id}` shu kuryer, `customer.{id}` shu mijoz.
+
+Tekshirish (admin panel konsolida): `MagLive.private('orders.staff', { '*': console.log })`, so'ng buyurtma holatini o'zgartiring.
+
+## Support chat
+
+| Hodisa | Kanallar |
+| --- | --- |
+| `message.sent` (`conversation_id`, `sender_type`, `body`) | `support.conversation.{id}` (xodimlar va suhbat egasi), `support.staff` (xodimlar) |
+
+`SUPPORT_BROADCAST` bo'sh bo'lsa jonli rejimga ergashadi, `false` bo'lsa majburan o'chiriladi.
+Mehmonlar (kirmaganlar) private kanalga kira olmaydi: ular avvalgidek poll qiladi.
