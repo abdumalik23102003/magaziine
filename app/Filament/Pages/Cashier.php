@@ -7,19 +7,26 @@ use App\Enums\PaymentStatus;
 use App\Filament\Pages\Concerns\ConfirmsCashierPayment;
 use App\Filament\Pages\Concerns\FiltersCashierOrders;
 use App\Filament\Pages\Concerns\HandlesCashierActions;
+use App\Filament\Pages\Concerns\ManagesCourierMoney;
 use App\Filament\Resources\Orders\OrderResource;
+use App\Models\Courier;
 use App\Models\Order;
+use App\Services\CourierBalances;
+use App\Services\CourierLedger;
+use App\Services\ShiftSettlement;
 use App\Support\Staff;
 use Filament\Pages\Page;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Collection as SupportCollection;
 use Livewire\Attributes\Computed;
 
-/** Kassa oynasi: faol buyurtmalar (10 soniyada yangilanadi) va oxirgi buyurtmalar. Admin va moderator. */
+/** Kassa terminali: ko'rsatkichlar, kuryerlar stoykasi, buyurtmalar va jonli lenta. Admin va moderator. */
 class Cashier extends Page
 {
     use ConfirmsCashierPayment;
     use FiltersCashierOrders;
     use HandlesCashierActions;
+    use ManagesCourierMoney;
 
     private const LIMIT = 60;
 
@@ -27,9 +34,9 @@ class Cashier extends Page
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-banknotes';
 
-    protected static ?string $navigationLabel = 'Kassa';
+    protected static ?string $navigationLabel = 'Kassa terminali';
 
-    protected static ?string $title = 'Kassa';
+    protected static ?string $title = 'Kassa terminali';
 
     protected static ?int $navigationSort = 1;
 
@@ -42,6 +49,9 @@ class Cashier extends Page
 
     /** @var list<int> */
     public array $freshIds = [];
+
+    /** Kuryerlar stoykasi tabi: shift (smenada) | debt (qarzdorlar) | settle (smena qabuli). */
+    public string $stand = 'shift';
 
     public static function canAccess(): bool
     {
@@ -80,10 +90,15 @@ class Cashier extends Page
         $this->freshIds = array_values(array_filter($this->freshIds, fn ($fresh): bool => (int) $fresh !== $id));
     }
 
+    public function setStand(string $stand): void
+    {
+        $this->stand = in_array($stand, ['shift', 'debt', 'settle'], true) ? $stand : 'shift';
+    }
+
     #[Computed]
     public function orders(): Collection
     {
-        $query = Order::query()->with(['courier.user:id,name', 'items']);
+        $query = Order::query()->with(['courier.user:id,name', 'items.variant:id,product_id']);
         $this->applyFilters($query);
 
         return $query->limit(self::LIMIT)->get();
@@ -111,6 +126,42 @@ class Cashier extends Page
         ];
     }
 
+    /** @return array<string, mixed> */
+    #[Computed]
+    public function stats(): array
+    {
+        return app(CourierBalances::class)->cashierStats();
+    }
+
+    /** Stoyka qatorlari: har qatorda courier, debt va (settle tabida) shift. @return SupportCollection<int, array<string, mixed>> */
+    #[Computed]
+    public function standRows(): SupportCollection
+    {
+        if ($this->stand === 'debt') {
+            return app(CourierLedger::class)->debtors()->map(fn (array $row): array => $row + ['shift' => null]);
+        }
+
+        if ($this->stand === 'settle') {
+            $shifts = app(ShiftSettlement::class)->pending();
+            $balances = app(CourierBalances::class)->forCouriers($shifts->pluck('courier_id'));
+
+            return $shifts->filter(fn ($shift): bool => $shift->courier !== null)->values()->map(fn ($shift): array => [
+                'courier' => $shift->courier,
+                'debt' => $balances[$shift->courier_id]['debt'] ?? '0.00',
+                'shift' => $shift,
+            ]);
+        }
+
+        $couriers = Courier::query()->active()->where('on_shift', true)->with('user:id,name')->get();
+        $balances = app(CourierBalances::class)->forCouriers($couriers);
+
+        return $couriers->map(fn (Courier $courier): array => [
+            'courier' => $courier,
+            'debt' => $balances[$courier->id]['debt'] ?? '0.00',
+            'shift' => null,
+        ]);
+    }
+
     /** Order 360 sahifasi bo'lsa o'sha, bo'lmasa oddiy tahrirlash sahifasi. */
     public function orderUrl(Order $order): string
     {
@@ -119,8 +170,13 @@ class Cashier extends Page
         return OrderResource::getUrl($page, ['record' => $order]);
     }
 
+    protected function afterMoney(): void
+    {
+        $this->forgetOrders();
+    }
+
     protected function forgetOrders(): void
     {
-        unset($this->orders, $this->recent, $this->counts);
+        unset($this->orders, $this->recent, $this->counts, $this->stats, $this->standRows);
     }
 }

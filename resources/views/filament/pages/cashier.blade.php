@@ -1,15 +1,14 @@
 <x-filament-panels::page>
-    <style>
-        .cs-bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .75rem; }
-        .cs-grid { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 1rem; align-items: start; }
-        .cs-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: .75rem; align-content: start; }
-        .cs-side { display: flex; flex-direction: column; gap: .25rem; padding: .75rem; }
-        .cs-side a { display: flex; justify-content: space-between; gap: .5rem; padding: .35rem 0; border-bottom: 1px solid rgba(128, 128, 128, .2); font-size: .85rem; }
-        .cs-empty { padding: 2rem; text-align: center; opacity: .6; }
-        @media (max-width: 1024px) { .cs-grid { grid-template-columns: minmax(0, 1fr); } }
-    </style>
+    @include('filament.partials.pos-styles')
+
+    @php
+        $stats = $this->stats;
+        $money = fn ($value) => \App\Support\CourierText::money($value);
+        $suffix = (string) config('courier.currency_suffix');
+    @endphp
 
     <div
+        class="pos"
         x-data="{
             sound: false,
             audio: null,
@@ -33,35 +32,136 @@
         x-on:cashier-new-orders.window="beep()"
         wire:poll.10s="refreshOrders"
     >
-        <div class="cs-bar">
-            <x-filament::badge color="warning">Yangi: {{ $this->counts['pending'] }}</x-filament::badge>
-            <x-filament::badge color="danger">Tasdiq kutmoqda: {{ $this->counts['waiting'] }}</x-filament::badge>
-            <x-filament::badge color="gray">Faol: {{ $this->counts['active'] }}</x-filament::badge>
-            <x-filament::button size="sm" color="gray" icon="heroicon-o-bell" x-show="! sound" x-on:click="enable()">
-                Tovushni yoqish
-            </x-filament::button>
-            <span x-show="sound" style="display: none">🔔 Tovush yoqilgan</span>
+        <div class="pos-stats">
+            <div class="pos-stat" style="--tone: #34d399">
+                <span class="ico"><x-filament::icon icon="heroicon-o-banknotes" class="h-6 w-6" /></span>
+                <div><small>Kassadagi naqd (bugun)</small><b>{{ $money($stats['cash_today']) }}</b></div>
+            </div>
+            <div class="pos-stat" style="--tone: #6366f1">
+                <span class="ico"><x-filament::icon icon="heroicon-o-check-badge" class="h-6 w-6" /></span>
+                <div><small>Tasdiq kutmoqda ({{ $stats['awaiting_count'] }})</small><b>{{ $money($stats['awaiting_sum']) }}</b></div>
+            </div>
+            <div class="pos-stat" style="--tone: #2dd4bf">
+                <span class="ico"><x-filament::icon icon="heroicon-o-truck" class="h-6 w-6" /></span>
+                <div><small>Kuryer haqi (bugun)</small><b>{{ $money($stats['earned_today']) }}</b></div>
+            </div>
+            <div class="pos-stat" style="--tone: #fb7185">
+                <span class="ico"><x-filament::icon icon="heroicon-o-clock" class="h-6 w-6" /></span>
+                <div><small style="color: #fb7185">Kuryerlar qarzi</small><b style="color: #fb7185">{{ $money($stats['debt']) }}</b></div>
+            </div>
+            <div class="pos-stat pos-stat-status">
+                <div class="pos-status-row">
+                    <span class="pos-muted">Smenadagi kuryerlar</span>
+                    <span class="pos-chip {{ $stats['on_shift'] > 0 ? 'pos-chip-green' : 'pos-chip-amber' }}">
+                        {{ $stats['on_shift'] }} / {{ $stats['couriers'] }}
+                    </span>
+                </div>
+                <button type="button" class="pos-btn pos-btn-green pos-btn-wide" wire:click="setStand('settle')">
+                    Smena qabuli{{ $stats['to_settle'] > 0 ? ' ('.$stats['to_settle'].')' : '' }}
+                </button>
+            </div>
         </div>
 
-        @includeIf('filament.cashier.filters')
+        <div class="pos-layout">
+            <div class="pos-main">
+                <section class="pos-panel">
+                    <div class="pos-panel-head">
+                        <div>
+                            <h2 class="pos-h2">Kuryerlar stoykasi</h2>
+                            <p class="pos-muted">
+                                <b class="pos-red">«Kassaga topshirdi»</b> kuryer naqd pulni olib kelganda,
+                                <b class="pos-green">«Smena qabuli»</b> kuryer smenani yopganda bosiladi.
+                            </p>
+                        </div>
+                        <div class="pos-tools">
+                            <button type="button" class="pos-btn pos-btn-ghost" x-show="! sound" x-on:click="enable()">🔔 Tovushni yoqish</button>
+                            <span x-show="sound" style="display: none" class="pos-chip pos-chip-green">🔔 Tovush yoqilgan</span>
+                        </div>
+                    </div>
 
-        <div class="cs-grid">
-            <div class="cs-list">
-                @forelse ($this->orders as $order)
-                    @include('filament.cashier.card', ['order' => $order, 'fresh' => in_array($order->id, $freshIds, true)])
-                @empty
-                    <div class="fi-section cs-empty">Buyurtma yo'q.</div>
-                @endforelse
+                    <div class="pos-tabs">
+                        <button type="button" wire:click="setStand('shift')" class="pos-tab {{ $stand === 'shift' ? 'on' : '' }}">
+                            <i></i> Smenada <em>{{ $stats['on_shift'] }}</em>
+                        </button>
+                        <button type="button" wire:click="setStand('debt')" class="pos-tab {{ $stand === 'debt' ? 'on' : '' }}">
+                            <i></i> Qarzdorlar
+                        </button>
+                        <button type="button" wire:click="setStand('settle')" class="pos-tab {{ $stand === 'settle' ? 'on' : '' }}">
+                            <i></i> Smena qabuli <em>{{ $stats['to_settle'] }}</em>
+                        </button>
+                    </div>
+
+                    @forelse ($this->standRows as $row)
+                        @php($courier = $row['courier'])
+                        <div class="pos-courier" wire:key="stand-{{ $stand }}-{{ $courier->id }}-{{ $row['shift']?->id }}">
+                            <span class="pos-avatar">{{ mb_strtoupper(mb_substr($courier->user?->name ?? '?', 0, 1)) }}</span>
+                            <div class="pos-courier-info">
+                                <b>{{ $courier->user?->name ?? '#'.$courier->id }}</b>
+                                <span class="pos-muted">
+                                    {{ $courier->phone }}
+                                    @if ($row['shift']) · yig'ilgan {{ $money($row['shift']->cash_collected) }} @endif
+                                </span>
+                            </div>
+                            <div class="pos-courier-debt {{ (float) $row['debt'] > 0 ? 'pos-red' : 'pos-muted' }}">
+                                <small>Qarz</small>
+                                <b>{{ $money($row['debt']) }}</b>
+                            </div>
+                            <div class="pos-courier-actions">
+                                @if ($row['shift'])
+                                    <button type="button" class="pos-btn pos-btn-green" wire:click="mountAction('settle', { shift: {{ $row['shift']->id }}, courier: {{ $courier->id }} })">✓ Qabul qilish</button>
+                                @else
+                                    <button type="button" class="pos-btn pos-btn-green" wire:click="mountAction('handover', { courier: {{ $courier->id }} })">+ Kassaga</button>
+                                @endif
+                            </div>
+                        </div>
+                    @empty
+                        <div class="pos-empty">
+                            @if ($stand === 'debt') Qarzdor kuryer yo'q.
+                            @elseif ($stand === 'settle') Qabul kutayotgan smena yo'q.
+                            @else Hozir smenada kuryer yo'q.
+                            @endif
+                        </div>
+                    @endforelse
+                </section>
+
+                <section class="pos-panel">
+                    <div class="pos-panel-head">
+                        <h2 class="pos-h2">Buyurtmalar</h2>
+                        <input type="search" class="pos-search" placeholder="Raqam, ism yoki telefon" wire:model.live.debounce.400ms="search">
+                    </div>
+
+                    <div class="pos-tabs">
+                        <button type="button" wire:click="setTab('active')" class="pos-tab {{ $tab === 'active' ? 'on' : '' }}"><i></i> Faol <em>{{ $this->counts['active'] }}</em></button>
+                        <button type="button" wire:click="setTab('awaiting')" class="pos-tab {{ $tab === 'awaiting' ? 'on' : '' }}"><i></i> Tasdiq kutmoqda <em>{{ $this->counts['waiting'] }}</em></button>
+                        <button type="button" wire:click="setTab('new')" class="pos-tab {{ $tab === 'new' ? 'on' : '' }}"><i></i> Yangi <em>{{ $this->counts['pending'] }}</em></button>
+                    </div>
+
+                    <div class="pos-orders">
+                        @forelse ($this->orders as $order)
+                            @include('filament.cashier.card', ['order' => $order, 'fresh' => in_array($order->id, $freshIds, true)])
+                        @empty
+                            <div class="pos-empty">Buyurtma yo'q.</div>
+                        @endforelse
+                    </div>
+                </section>
             </div>
 
-            <aside class="fi-section cs-side">
-                <strong>Oxirgi buyurtmalar</strong>
-                @foreach ($this->recent as $order)
-                    <a href="{{ $this->orderUrl($order) }}" wire:key="recent-{{ $order->id }}">
-                        <span>{{ $order->number }} · {{ $order->status->getLabel() }}</span>
-                        <span>{{ \App\Support\CourierText::money($order->total_price) }}</span>
+            <aside class="pos-panel pos-feed">
+                <div class="pos-panel-head">
+                    <h2 class="pos-h2">Buyurtmalar lentasi <span class="pos-live"></span></h2>
+                    <span class="pos-muted">Oxirgi: {{ $this->recent->count() }}</span>
+                </div>
+                @forelse ($this->recent as $order)
+                    <a href="{{ $this->orderUrl($order) }}" class="pos-feed-row" wire:key="recent-{{ $order->id }}">
+                        <span>
+                            <b>{{ $order->number }}</b>
+                            <x-filament::badge :color="$order->status->getColor()" size="sm">{{ $order->status->getLabel() }}</x-filament::badge>
+                        </span>
+                        <span>{{ $money($order->total_price) }}</span>
                     </a>
-                @endforeach
+                @empty
+                    <div class="pos-empty">Bugun buyurtma hali yo'q</div>
+                @endforelse
             </aside>
         </div>
     </div>

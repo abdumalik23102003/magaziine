@@ -30,6 +30,11 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->databaseNotifications()
+            ->defaultThemeMode(\Filament\Enums\ThemeMode::Dark)
+            ->sidebarCollapsibleOnDesktop()
+            ->maxContentWidth('full')
+            ->navigation(fn (\Filament\Navigation\NavigationBuilder $builder): \Filament\Navigation\NavigationBuilder => \App\Filament\AdminNavigation::build($builder))
+            ->renderHook(\Filament\View\PanelsRenderHook::HEAD_END, fn () => view('filament.partials.panel-theme'))
             ->userMenuItems([
                 Action::make('site-settings')
                     ->label('Settings & profile photo')

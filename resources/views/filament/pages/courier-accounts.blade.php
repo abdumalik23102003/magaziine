@@ -1,0 +1,67 @@
+<x-filament-panels::page>
+    @include('filament.partials.pos-styles')
+
+    @php($money = fn ($value) => \App\Support\CourierText::money($value))
+    @php($tz = \App\Support\LocalDay::timezone())
+
+    <div class="pos">
+        <section class="pos-panel">
+            <div class="pos-panel-head">
+                <h2 class="pos-h2">Kuryerlar hisobi</h2>
+                <input type="search" class="pos-search" placeholder="Ism yoki telefon" wire:model.live.debounce.400ms="search">
+            </div>
+
+            @forelse ($this->rows as $row)
+                @php($courier = $row['courier'])
+                <div class="pos-courier" wire:key="acc-{{ $courier->id }}">
+                    <span class="pos-avatar">{{ mb_strtoupper(mb_substr($courier->user?->name ?? '?', 0, 1)) }}</span>
+                    <div class="pos-courier-info">
+                        <b>{{ $courier->user?->name ?? '#'.$courier->id }}</b>
+                        <span class="pos-muted">
+                            {{ $courier->phone }}
+                            @if ($courier->on_shift) · <span class="pos-green">smenada</span> @endif
+                            @if ($courier->status->value === 'blocked') · <span class="pos-red">bloklangan</span> @endif
+                        </span>
+                    </div>
+                    <div class="pos-courier-debt {{ (float) $row['debt'] > 0 ? 'pos-red' : 'pos-muted' }}">
+                        <small>Kassaga qarz</small><b>{{ $money($row['debt']) }}</b>
+                    </div>
+                    <div class="pos-courier-debt">
+                        <small>Ish haqi qoldig'i</small><b>{{ $money($row['balance']) }}</b>
+                    </div>
+                    <div class="pos-courier-debt">
+                        <small>Bugun</small><b>{{ $money($row['today']) }}</b>
+                    </div>
+                    <div class="pos-courier-actions" style="display: flex; flex-wrap: wrap; gap: .35rem; justify-content: flex-end">
+                        <button type="button" class="pos-btn pos-btn-green" wire:click="mountAction('handover', { courier: {{ $courier->id }} })">+ Kassaga</button>
+                        @if ($this->isAdmin())
+                            <button type="button" class="pos-btn pos-btn-blue" wire:click="mountAction('bonus', { courier: {{ $courier->id }} })">Bonus</button>
+                            <button type="button" class="pos-btn pos-btn-ghost" wire:click="mountAction('penalty', { courier: {{ $courier->id }} })">Jarima</button>
+                            <button type="button" class="pos-btn pos-btn-ghost" wire:click="mountAction('payout', { courier: {{ $courier->id }} })">To'lov</button>
+                            <button type="button" class="pos-btn pos-btn-ghost" wire:click="mountAction('adjustment', { courier: {{ $courier->id }} })">Tuzatish</button>
+                        @endif
+                        <button type="button" class="pos-btn pos-btn-ghost" wire:click="toggleHistory({{ $courier->id }})">{{ $openId === $courier->id ? 'Yopish' : 'Tarix' }}</button>
+                    </div>
+                </div>
+
+                @if ($openId === $courier->id)
+                    <div class="pos-panel" style="margin: .25rem 0 .75rem" wire:key="hist-{{ $courier->id }}">
+                        @forelse ($this->history as $tx)
+                            <div class="pos-feed-row">
+                                <span>
+                                    <b>{{ $tx->type->label() }}</b>
+                                    <span class="pos-muted">{{ $tx->created_at->copy()->timezone($tz)->format('d.m H:i') }}{{ $tx->note ? ' · '.$tx->note : '' }}</span>
+                                </span>
+                                <b class="{{ (float) $tx->amount >= 0 ? 'pos-green' : 'pos-red' }}">{{ (float) $tx->amount >= 0 ? '+' : '−' }}{{ $money(abs((float) $tx->amount)) }}</b>
+                            </div>
+                        @empty
+                            <div class="pos-empty">Yozuv yo'q.</div>
+                        @endforelse
+                    </div>
+                @endif
+            @empty
+                <div class="pos-empty">Kuryer topilmadi.</div>
+            @endforelse
+        </section>
+    </div>
+</x-filament-panels::page>

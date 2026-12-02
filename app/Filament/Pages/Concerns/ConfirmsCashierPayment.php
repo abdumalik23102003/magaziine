@@ -2,5 +2,27 @@
 
 namespace App\Filament\Pages\Concerns;
 
-/** Summani tasdiqlash amali (T6.3 da to'ldiriladi). */
-trait ConfirmsCashierPayment {}
+use App\Models\Order;
+use App\Services\CashierService;
+use Filament\Actions\Action;
+
+/** "Summani tasdiqlash": kuryer "pul olindi" bosgandan keyin kassir tasdiqlaydi. */
+trait ConfirmsCashierPayment
+{
+    public function confirmAction(): Action
+    {
+        return Action::make('confirm')
+            ->label('Tasdiqlash')
+            ->icon('heroicon-o-check-circle')
+            ->color('success')
+            ->requiresConfirmation()
+            ->modalHeading('Pul olinganini tasdiqlaysizmi?')
+            ->modalDescription("Buyurtma yakunlanadi, summa kuryer qarziga, yetkazish haqi kuryer hisobiga yoziladi.")
+            ->action(function (array $arguments): void {
+                abort_unless($this->canHandle(), 403);
+
+                $order = Order::query()->findOrFail((int) ($arguments['order'] ?? 0));
+                $this->runMoney(fn () => app(CashierService::class)->confirm($order, auth()->user()), 'Tasdiqlandi');
+            });
+    }
+}

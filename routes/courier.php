@@ -28,5 +28,7 @@ Route::prefix('courier')->name('courier.')->middleware(EnsureCourier::class)->gr
     Route::post('orders/{order}/items/{item}/available', [OrderController::class, 'clearUnavailable'])
         ->whereNumber('order')->whereNumber('item')->name('orders.items.available');
 
+    Route::get('account', [\App\Http\Controllers\Courier\AccountController::class, 'show'])->name('account');
+
     // [courier-routes] keyingi skriptlar marshrutni shu belgidan oldin qo'shadi.
 });
