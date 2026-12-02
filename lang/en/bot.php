@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'courier_location' => '📍 Location received. To let the customer see you on the map: 📎 → Location → "Share My Live Location".',
     'description' => 'Hello! 👋 This is the shop bot: browse products, place orders and follow their status right here. Press Start to begin.',
     'disabled' => 'This account is disabled.',
     'staff' => 'Staff and partner accounts do not use the bot. Sign in on the website with email and password.',

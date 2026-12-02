@@ -14,3 +14,10 @@
 .cr-line-off { text-decoration: line-through; opacity: .55; }
 .cr-call { font-weight: 700; }
 .cr-summary { border-left: 3px solid #4ade80; }
+/* [f4t3t5] */
+.cr-list { display: flex; flex-direction: column; gap: .6rem; }
+.cr-order { display: block; color: inherit; text-decoration: none; }
+.cr-order .row { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.cr-order .btn.cr-step { width: 100%; margin-top: .5rem; }
+.cr-items { list-style: none; padding: 0; margin: 0 0 .5rem 0; }
+.cr-item { display: flex; justify-content: space-between; padding: .3rem 0; border-bottom: 1px dashed rgba(255,255,255,.08); }

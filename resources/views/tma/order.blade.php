@@ -10,19 +10,7 @@
     <span class="muted small">{{ $order->created_at->format('d M Y, H:i') }}</span>
 </p>
 
-@if ($order->status->step() !== null)
-    @php
-        $steps = [['Received', 'bi-receipt'], ['Preparing', 'bi-basket'], ['On the way', 'bi-truck'], ['Delivered', 'bi-check-lg']];
-        $reached = $order->status->step();
-    @endphp
-    <div class="panel">
-        <ol class="timeline">
-            @foreach (array_values($steps) as $index => [$label, $icon])
-                <li @class(['done' => $index <= $reached])><i class="bi {{ $icon }}" aria-hidden="true"></i>{{ $label }}</li>
-            @endforeach
-        </ol>
-    </div>
-@endif
+@include('tma.order-timeline', ['order' => $order])
 
 <div class="panel">
     @foreach ($order->items as $item)

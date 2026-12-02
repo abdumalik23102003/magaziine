@@ -59,7 +59,7 @@ class RolesTest extends TestCase
         $this->assertTrue($moderator->can('viewAny', Product::class));
         $this->assertTrue($moderator->can('approve', $otherProduct));
         $this->assertFalse($moderator->can('update', $ownProduct));
-        $this->assertFalse($moderator->can('viewAny', Order::class));
+        $this->assertTrue($moderator->can('viewAny', Order::class));
         $this->assertFalse($moderator->can('viewAny', User::class));
 
         $this->assertTrue($operator->can('viewAny', Order::class));

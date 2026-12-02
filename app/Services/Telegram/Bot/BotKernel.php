@@ -4,6 +4,7 @@ namespace App\Services\Telegram\Bot;
 
 use App\Models\User;
 use App\Services\CourierInviteService;
+use App\Services\CourierLocationService;
 use App\Services\StaffTelegramService;
 use App\Services\Telegram\BotApi;
 use App\Services\Telegram\TelegramNotifier;
@@ -34,11 +35,18 @@ class BotKernel
         private CourierJoinScreen $courierJoin,
         private StaffScreen $staffScreen,
         private StaffTelegramService $staffLinks,
+        private CourierLocationService $locations,
     ) {}
 
     /** @param  array<string, mixed>  $update */
     public function handle(array $update): void
     {
+        if (isset($update['edited_message'])) {
+            $this->liveLocation($update['edited_message']);
+
+            return;
+        }
+
         $callback = $update['callback_query'] ?? null;
         $message = $callback['message'] ?? $update['message'] ?? null;
         $from = $callback['from'] ?? $message['from'] ?? null;
@@ -102,6 +110,21 @@ class BotKernel
         }
     }
 
+    /** Jonli lokatsiya yangilanishi (edited_message): faqat kuryer uchun, javobsiz. */
+    private function liveLocation(mixed $message): void
+    {
+        if (! is_array($message) || ($message['chat']['type'] ?? '') !== 'private'
+            || ! is_array($message['location'] ?? null) || ! is_int($message['from']['id'] ?? null)) {
+            return;
+        }
+
+        try {
+            $this->locations->receive($message['from']['id'], $message['location'], true);
+        } catch (Throwable $e) {
+            report($e);
+        }
+    }
+
     /** O'chirilgan yoki xodim hisobi: bot orqali kirilmaydi. */
     private function refuse(int $chatId, int $telegramId, string $language): void
     {
@@ -139,6 +162,14 @@ class BotKernel
         }
 
         if (isset($message['location'])) {
+            // Smenadagi kuryer: jonli lokatsiya har doim, oddiy lokatsiya esa buyurtma rasmiylashtirmayotganda.
+            if (($flow !== 'checkout' || isset($message['location']['live_period']))
+                && $this->locations->receive((int) $c->user->telegram_id, $message['location'])) {
+                $c->send($c->t('courier_location'));
+
+                return;
+            }
+
             $flow === 'checkout'
                 ? $this->checkout->location($c, $state, (float) $message['location']['latitude'], (float) $message['location']['longitude'])
                 : $this->menu->help($c);

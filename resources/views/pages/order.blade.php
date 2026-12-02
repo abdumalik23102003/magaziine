@@ -29,6 +29,8 @@
     </div>
 </header>
 
+@include('partials.order-timeline', ['order' => $order])
+
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
     <section class="lg:col-span-8 dark-glass-card rounded-3xl p-6">
         <h2 class="font-display font-bold text-xl text-text-crisp mb-4">Items</h2>

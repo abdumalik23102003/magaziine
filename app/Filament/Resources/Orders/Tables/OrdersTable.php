@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Orders\Tables;
 
 use App\Enums\OrderStatus;
+use App\Filament\Resources\Orders\Actions\CourierAssignActions;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -30,6 +31,10 @@ class OrdersTable
                 TextColumn::make('status')
                     ->badge()
                     ->sortable(),
+                TextColumn::make('courier.user.name')
+                    ->label('Courier')
+                    ->placeholder('—')
+                    ->toggleable(),
                 TextColumn::make('items_count')
                     ->counts('items')
                     ->label('Items'),
@@ -47,6 +52,8 @@ class OrdersTable
             ])
             ->recordActions([
                 EditAction::make(),
+                CourierAssignActions::assign(),
+                CourierAssignActions::unassign(),
             ]);
     }
 }

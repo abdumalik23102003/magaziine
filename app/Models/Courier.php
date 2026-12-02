@@ -47,6 +47,9 @@ class Courier extends Model
             'on_pause' => 'boolean',
             'shift_started_at' => 'datetime',
             'delivery_rate' => 'decimal:2',
+            'last_lat' => 'decimal:7',
+            'last_lng' => 'decimal:7',
+            'location_at' => 'datetime',
         ];
     }
 

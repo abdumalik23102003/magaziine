@@ -70,7 +70,7 @@ final class TelegramBotCommand extends Command
         $result = $this->show($api->call('setWebhook', [
             'url' => $url,
             'secret_token' => $secret,
-            'allowed_updates' => ['message', 'callback_query'],
+            'allowed_updates' => ['message', 'edited_message', 'callback_query'],
             'drop_pending_updates' => (bool) $this->option('drop-pending'),
         ]));
 
@@ -128,7 +128,7 @@ final class TelegramBotCommand extends Command
             $response = $api->call('getUpdates', [
                 'offset' => $offset,
                 'timeout' => $once ? 0 : 25,
-                'allowed_updates' => ['message', 'callback_query'],
+                'allowed_updates' => ['message', 'edited_message', 'callback_query'],
             ], 35);
 
             if (($response['ok'] ?? false) !== true) {

@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'courier_location' => "📍 Lokatsiya qabul qilindi. Mijoz sizni xaritada ko'rishi uchun: 📎 → Joylashuv → «Jonli joylashuvni ulashish».",
     'description' => "Assalomu alaykum! 👋 Bu do'kon boti: mahsulot tanlang, buyurtma bering va holatini shu yerda kuzating. Boshlash uchun Start ni bosing.",
     'disabled' => "Bu hisob o'chirilgan.",
     'staff' => 'Xodim va hamkor hisoblari botdan foydalanmaydi. Saytga email va parol bilan kiring.',

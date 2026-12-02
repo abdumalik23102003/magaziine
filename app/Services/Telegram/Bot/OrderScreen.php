@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Services\OrderItemChanges;
 use App\Services\OrderService;
+use App\Support\OrderTimeline;
 use Illuminate\Validation\ValidationException;
 
 /** Buyurtmalar: ro'yxat, tafsilot, bekor qilish, qayta buyurtma, ma'lumotni o'zgartirish. */
@@ -64,6 +65,7 @@ class OrderScreen
             $order->created_at->setTimezone((string) config('support.hours.timezone', 'Asia/Tashkent'))->format('d.m.Y H:i'),
             '',
         ];
+        array_push($lines, ...OrderTimeline::botLines($order));
         foreach ($order->items()->get() as $item) {
             $lines[] = '• '.e($item->product_name).' ('.e((string) $item->variant_name).') × '.(int) $item->quantity
                 .' = $'.number_format((float) $item->price * (float) $item->quantity, 2, '.', '');

@@ -9,7 +9,9 @@ use App\Models\ProductImage;
 use App\Models\ProductVariant;
 use App\Models\SupportMessage;
 use App\Observers\OrderEditedObserver;
+use App\Observers\OrderEtaObserver;
 use App\Observers\OrderStatusLogObserver;
+use App\Observers\CourierOrderObserver;
 use App\Observers\PartnerChangeObserver;
 use App\Observers\TelegramOrderObserver;
 use App\Observers\TelegramSupportObserver;
@@ -60,8 +62,10 @@ class AppServiceProvider extends ServiceProvider
 
         // Telegram xabarnomalari (buyurtma holati, support javobi).
         // Holatlar tarixi (xabardan oldin yoziladi).
+        Order::observe(OrderEtaObserver::class);
         Order::observe(OrderStatusLogObserver::class);
         Order::observe(TelegramOrderObserver::class);
+        Order::observe(CourierOrderObserver::class);
 
         // Tahrir jurnali (T3.2) bo'lsa, biriktirilgan kuryerga "buyurtma o'zgardi" xabari ketadi.
         foreach (['App\\Models\\OrderEditLog', 'App\\Models\\OrderEdit'] as $editLog) {

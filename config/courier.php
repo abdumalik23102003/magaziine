@@ -15,6 +15,17 @@ return [
     /* "Tovar yo'q" sabablari: tarjima faylidagi unavailable bo'limi. */
     'unavailable_reasons' => ['out_of_stock', 'damaged', 'other'],
 
+    /*
+     * Taxminiy yetib borish (ETA). minutes: kuryer biriktirilgandan keyingi me'yor, on_the_way: yo'lga chiqqandan keyin.
+     * slot: shu vaqtdan oldin va'da qilinmaydi; day: buyurtma berilgan kundan necha kun keyin.
+     */
+    'eta' => [
+        'default' => ['minutes' => 60, 'on_the_way' => 40],
+        'express' => ['minutes' => 45, 'on_the_way' => 25],
+        'evening' => ['minutes' => 60, 'on_the_way' => 40, 'slot' => '20:00', 'day' => 0],
+        'morning' => ['minutes' => 60, 'on_the_way' => 40, 'slot' => '09:00', 'day' => 1],
+    ],
+
     /* Pul ko'rinishi: so'mga o'tilganda faqat shu ikki qiymat o'zgaradi (masalan prefiks '' va suffiks ' so\'m'). */
     'currency_prefix' => env('COURIER_CURRENCY_PREFIX', '$'),
     'currency_suffix' => env('COURIER_CURRENCY_SUFFIX', ''),

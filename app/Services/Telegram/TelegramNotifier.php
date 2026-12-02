@@ -5,6 +5,7 @@ namespace App\Services\Telegram;
 use App\Models\Order;
 use App\Models\SupportMessage;
 use App\Models\User;
+use App\Support\OrderTimeline;
 use Illuminate\Support\Facades\Lang;
 
 /** Foydalanuvchiga botdan xabar: buyurtma qabul qilindi, holati o'zgardi, operator javob berdi. */
@@ -46,9 +47,73 @@ class TelegramNotifier
             return;
         }
 
+        $timeline = OrderTimeline::for($order, $locale);
+        $markup = $this->orderButtons($order, $locale);
+
+        if ($timeline['location_url']) {
+            $markup['inline_keyboard'][] = [['text' => __('timeline.where', [], $locale), 'url' => $timeline['location_url']]];
+        }
+
         $this->send($user, __('notify.status.'.$order->status->value, [
             'number' => $order->number,
             'total' => $order->total_price,
+        ], $locale).$this->statusDetails($timeline, $locale), $markup);
+    }
+
+    /**
+     * Holat xabari ostidagi tafsilot: o'zgarish vaqti, kuryer va taxminiy yetib borish vaqti.
+     *
+     * @param  array{eta: ?string, courier: ?array{name: string, phone: string, tel: string}}  $timeline
+     */
+    private function statusDetails(array $timeline, string $locale): string
+    {
+        $lines = ['🕒 '.OrderTimeline::time(now())];
+
+        if ($timeline['courier']) {
+            $lines[] = '🛵 '.e((string) __('timeline.courier', [], $locale)).': '
+                .e($timeline['courier']['name']).', '.e($timeline['courier']['phone']);
+        }
+
+        if ($timeline['eta']) {
+            $lines[] = '⏱ '.e((string) __('timeline.eta', ['time' => $timeline['eta']], $locale));
+        }
+
+        return "\n\n".implode("\n", $lines);
+    }
+
+    /** Kuryer almashtirildi (holat o'zgarmaganda observer xabar bermaydi). */
+    public function courierChanged(Order $order): void
+    {
+        $user = $order->user;
+        $courier = $order->courier()->with('user')->first();
+
+        if (! $user || ! $user->telegram_notifications || ! $courier) {
+            return;
+        }
+
+        $locale = $this->locale($user);
+
+        $this->send($user, __('notify.courier_changed', [
+            'number' => $order->number,
+            'name' => e((string) $courier->user?->name),
+            'phone' => e((string) $courier->phone),
+        ], $locale), $this->orderButtons($order, $locale));
+    }
+
+    /** Xodim yetib borish vaqtini o'zgartirdi. */
+    public function etaChanged(Order $order): void
+    {
+        $user = $order->user;
+
+        if (! $user || ! $user->telegram_notifications || $order->eta_at === null) {
+            return;
+        }
+
+        $locale = $this->locale($user);
+
+        $this->send($user, __('notify.eta_changed', [
+            'number' => $order->number,
+            'time' => OrderTimeline::time($order->eta_at),
         ], $locale), $this->orderButtons($order, $locale));
     }
 

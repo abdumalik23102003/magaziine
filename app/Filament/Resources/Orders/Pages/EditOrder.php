@@ -3,6 +3,8 @@
 namespace App\Filament\Resources\Orders\Pages;
 
 use App\Enums\OrderStatus;
+use App\Filament\Resources\Orders\Actions\CourierAssignActions;
+use App\Filament\Resources\Orders\Actions\EtaActions;
 use App\Filament\Resources\Orders\OrderResource;
 use App\Services\OrderStateMachine;
 use Filament\Notifications\Notification;
@@ -13,6 +15,17 @@ use Illuminate\Validation\ValidationException;
 class EditOrder extends EditRecord
 {
     protected static string $resource = OrderResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        $refresh = fn ($livewire) => $livewire->refreshFormData(['status']);
+
+        return [
+            CourierAssignActions::assign()->after($refresh),
+            CourierAssignActions::unassign()->after($refresh),
+            EtaActions::change(),
+        ];
+    }
 
     /** Holat faqat OrderStateMachine orqali o'zgaradi: tarix, ombor qoldig'i (bekor qilinsa) va xabarlar bir joyda. */
     protected function handleRecordUpdate(Model $record, array $data): Model

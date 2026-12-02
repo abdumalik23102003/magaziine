@@ -1,10 +1,10 @@
 <?php
 
+use App\Http\Controllers\Courier\OrderController;
 use App\Http\Controllers\Courier\ShiftController;
 use App\Http\Middleware\EnsureCourier;
 use Illuminate\Support\Facades\Route;
 
-// Kuryer Mini App. "web" guruhi ichida (sessiya va CSRF bor): kirish tma.login orqali.
 Route::prefix('courier')->name('courier.')->middleware(EnsureCourier::class)->group(function () {
     Route::view('/', 'courier.home')->name('home');
 
@@ -12,6 +12,21 @@ Route::prefix('courier')->name('courier.')->middleware(EnsureCourier::class)->gr
     Route::post('shift/pause', [ShiftController::class, 'pause'])->name('shift.pause');
     Route::post('shift/resume', [ShiftController::class, 'resume'])->name('shift.resume');
     Route::post('shift/end', [ShiftController::class, 'end'])->name('shift.end');
+
+    Route::get('open', [OrderController::class, 'open'])->name('open');
+    Route::get('mine', [OrderController::class, 'mine'])->name('mine');
+    Route::get('done', [OrderController::class, 'done'])->name('done');
+    Route::get('orders/{order}', [OrderController::class, 'show'])->whereNumber('order')->name('orders.show');
+
+    Route::post('orders/{order}/take', [OrderController::class, 'take'])->whereNumber('order')->name('orders.take');
+    Route::post('orders/{order}/advance', [OrderController::class, 'advance'])->whereNumber('order')->name('orders.advance');
+    Route::post('orders/{order}/collect', [OrderController::class, 'collect'])->whereNumber('order')->name('orders.collect');
+    Route::post('orders/{order}/fail', [OrderController::class, 'fail'])->whereNumber('order')->name('orders.fail');
+
+    Route::post('orders/{order}/items/{item}/unavailable', [OrderController::class, 'markUnavailable'])
+        ->whereNumber('order')->whereNumber('item')->name('orders.items.unavailable');
+    Route::post('orders/{order}/items/{item}/available', [OrderController::class, 'clearUnavailable'])
+        ->whereNumber('order')->whereNumber('item')->name('orders.items.available');
 
     // [courier-routes] keyingi skriptlar marshrutni shu belgidan oldin qo'shadi.
 });
