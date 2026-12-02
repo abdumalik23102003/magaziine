@@ -7,7 +7,7 @@
         @error('order')<p class="w-full text-xs text-red-400" role="alert">{{ $message }}</p>@enderror
         <select name="variant_id" required class="min-w-0 flex-1 rounded-lg border border-border-glass bg-transparent px-2 py-2 text-sm text-text-crisp">
             @foreach ($addable as $variant)
-                <option value="{{ $variant->id }}">{{ $variant->product?->name }} — {{ $variant->name }} (${{ $variant->final_price }})</option>
+                <option value="{{ $variant->id }}">{{ $variant->product?->name }} — {{ $variant->name }} ({{ \App\Support\Money::display($variant->final_price) }})</option>
             @endforeach
         </select>
         <input type="number" name="quantity" value="1" min="1" max="{{ \App\Services\CartService::MAX_QTY }}"

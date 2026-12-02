@@ -6,12 +6,12 @@
   const subtotal = parseFloat(form.dataset.subtotal);
   const tax = parseFloat(form.dataset.tax);
   const freeFrom = parseFloat(form.dataset.freeFrom);
-  const money = (n) => '$' + n.toFixed(2);
+  const money = (n) => window.FM_money(n);
 
   function render() {
     const picked = form.querySelector('input[name="delivery_method"]:checked');
     const fee = picked && subtotal < freeFrom ? parseFloat(picked.dataset.fee || '0') : 0;
-    document.getElementById('sum-delivery').textContent = fee === 0 ? 'FREE' : money(fee);
+    document.getElementById('sum-delivery').textContent = fee === 0 ? ((window.FM_CURRENCY || {}).free || 'FREE') : money(fee);
     document.getElementById('sum-total').textContent = money(subtotal + tax + fee);
   }
 

@@ -30,7 +30,7 @@ class CourierForm
                 ->options(CourierVehicle::class)
                 ->required(),
             TextInput::make('delivery_rate')
-                ->label('Har yetkazish uchun haq (USD)')
+                ->label('Har yetkazish uchun haq (so\'m)')
                 ->numeric()
                 ->minValue(0)
                 ->required(),

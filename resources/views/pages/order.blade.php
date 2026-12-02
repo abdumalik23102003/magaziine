@@ -39,9 +39,9 @@
                 <div class="flex items-center justify-between gap-4 py-3">
                     <div class="min-w-0">
                         <p class="truncate font-bold text-text-crisp">{{ $item->product_name }}</p>
-                        <p class="text-xs font-mono text-text-muted">{{ $item->variant_name }} &middot; ${{ $item->price }} x {{ (int) $item->quantity }}</p>
+                        <p class="text-xs font-mono text-text-muted">{{ $item->variant_name }} &middot; {{ \App\Support\Money::display($item->price) }} x {{ (int) $item->quantity }}</p>
                     </div>
-                    <span class="font-mono font-bold text-text-crisp">${{ number_format((float) $item->price * (float) $item->quantity, 2, '.', '') }}</span>
+                    <span class="font-mono font-bold text-text-crisp">{{ \App\Support\Money::display((float) $item->price * (float) $item->quantity) }}</span>
                 </div>
                 @if ($order->isCancellableByCustomer())
                     @include('partials.order-item-edit', ['order' => $order, 'item' => $item])
@@ -54,12 +54,12 @@
         @endif
 
         <div class="mt-4 space-y-2 border-t border-border-glass pt-4 text-sm font-mono">
-            <div class="flex justify-between text-text-muted"><span>Subtotal</span><span class="text-text-crisp">${{ $order->subtotal }}</span></div>
+            <div class="flex justify-between text-text-muted"><span>Subtotal</span><span class="text-text-crisp">{{ \App\Support\Money::display($order->subtotal) }}</span></div>
             @if ((float) $order->tax > 0)
-                <div class="flex justify-between text-text-muted"><span>Tax</span><span class="text-text-crisp">${{ $order->tax }}</span></div>
+                <div class="flex justify-between text-text-muted"><span>Tax</span><span class="text-text-crisp">{{ \App\Support\Money::display($order->tax) }}</span></div>
             @endif
-            <div class="flex justify-between text-text-muted"><span>Delivery</span><span class="text-text-crisp">{{ (float) $order->delivery_fee === 0.0 ? 'FREE' : '$'.$order->delivery_fee }}</span></div>
-            <div class="flex justify-between border-t border-border-glass pt-3 font-display text-lg font-black text-text-crisp"><span>Total</span><span class="text-primary">${{ $order->total_price }}</span></div>
+            <div class="flex justify-between text-text-muted"><span>Delivery</span><span class="text-text-crisp">{{ (float) $order->delivery_fee === 0.0 ? __('money.free') : \App\Support\Money::display($order->delivery_fee) }}</span></div>
+            <div class="flex justify-between border-t border-border-glass pt-3 font-display text-lg font-black text-text-crisp"><span>Total</span><span class="text-primary">{{ \App\Support\Money::display($order->total_price) }}</span></div>
         </div>
     </section>
 

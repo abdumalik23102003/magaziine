@@ -69,7 +69,7 @@
                             <div class="{{ $radioCard }}">
                                 <div class="flex items-center justify-between">
                                     <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-primary">{{ $method['tag'] }}</span>
-                                    <span class="font-mono text-xs font-bold text-text-crisp">{{ (float) $method['fee_value'] === 0.0 ? 'FREE' : '$'.$method['fee_value'] }}</span>
+                                    <span class="font-mono text-xs font-bold text-text-crisp">{{ (float) $method['fee_value'] === 0.0 ? __('money.free') : \App\Support\Money::display($method['fee_value']) }}</span>
                                 </div>
                                 <p class="mt-2 font-display font-bold text-text-crisp">{{ $method['name'] }}</p>
                                 <p class="mt-1 text-xs text-text-muted leading-relaxed">{{ $method['text'] }}</p>
@@ -127,20 +127,20 @@
                             <p class="truncate text-sm font-bold text-text-crisp">{{ $item['name'] }}</p>
                             <p class="text-[11px] font-mono text-text-muted">{{ $item['variant'] }}</p>
                         </div>
-                        <span class="font-mono text-sm font-bold text-text-crisp">${{ $item['line_total'] }}</span>
+                        <span class="font-mono text-sm font-bold text-text-crisp">{{ \App\Support\Money::display($item['line_total']) }}</span>
                     </div>
                 @endforeach
             </div>
 
             <div class="mt-5 space-y-2 border-t border-border-glass pt-4 text-sm font-mono">
-                <div class="flex justify-between text-text-muted"><span>Subtotal</span><span class="text-text-crisp">${{ $cart['subtotal'] }}</span></div>
+                <div class="flex justify-between text-text-muted"><span>Subtotal</span><span class="text-text-crisp">{{ \App\Support\Money::display($cart['subtotal']) }}</span></div>
                 @if ($cart['tax_rate'])
-                    <div class="flex justify-between text-text-muted"><span>Tax</span><span class="text-text-crisp">${{ $cart['tax'] }}</span></div>
+                    <div class="flex justify-between text-text-muted"><span>Tax</span><span class="text-text-crisp">{{ \App\Support\Money::display($cart['tax']) }}</span></div>
                 @endif
-                <div class="flex justify-between text-text-muted"><span>Delivery</span><span class="text-primary font-bold" id="sum-delivery">{{ (float) $deliveryFee === 0.0 ? 'FREE' : '$'.$deliveryFee }}</span></div>
+                <div class="flex justify-between text-text-muted"><span>Delivery</span><span class="text-primary font-bold" id="sum-delivery">{{ (float) $deliveryFee === 0.0 ? __('money.free') : \App\Support\Money::display($deliveryFee) }}</span></div>
                 <div class="flex items-baseline justify-between border-t border-border-glass pt-3 font-display text-text-crisp">
                     <span class="font-bold">Total</span>
-                    <span class="text-2xl font-black text-primary" id="sum-total">${{ $totalNow }}</span>
+                    <span class="text-2xl font-black text-primary" id="sum-total">{{ \App\Support\Money::display($totalNow) }}</span>
                 </div>
             </div>
 

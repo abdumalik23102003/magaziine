@@ -25,7 +25,7 @@ class ShopStats extends StatsOverviewWidget
 
         return [
             Stat::make('Pending orders', Order::query()->where('status', OrderStatus::Pending->value)->count()),
-            Stat::make('Revenue', '$'.number_format((float) $revenue, 2))
+            Stat::make('Revenue', \App\Support\Money::display($revenue))
                 ->description('Without cancelled orders'),
             Stat::make('Customers', User::query()->where('role', 'customer')->count()),
             Stat::make('Out of stock variants', ProductVariant::query()->where('is_active', true)->where('stock', '<', 1)->count()),

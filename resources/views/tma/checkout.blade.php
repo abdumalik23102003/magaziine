@@ -41,7 +41,7 @@
         <label class="option">
             <input type="radio" name="delivery_method" value="{{ $key }}" data-fee="{{ $method['fee_value'] }}" @checked($delivery === $key)>
             <span class="grow">{{ $method['name'] }}<br><span class="muted small">{{ $method['text'] }}</span></span>
-            <b>{{ (float) $method['fee_value'] === 0.0 ? 'FREE' : '$'.$method['fee_value'] }}</b>
+            <b>{{ (float) $method['fee_value'] === 0.0 ? __('money.free') : \App\Support\Money::display($method['fee_value']) }}</b>
         </label>
     @endforeach
 
@@ -59,7 +59,7 @@
 
     <div class="row total">
         <span>Total</span>
-        <span id="tma-total" data-base="{{ $cart['total'] }}">${{ number_format((float) $cart['total'] + (float) $methods[$delivery]['fee_value'], 2) }}</span>
+        <span id="tma-total" data-base="{{ $cart['total'] }}">{{ \App\Support\Money::display((float) $cart['total'] + (float) $methods[$delivery]['fee_value']) }}</span>
     </div>
 
     <button type="submit" class="btn btn-block">Place order</button>

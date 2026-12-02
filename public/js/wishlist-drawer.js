@@ -21,7 +21,7 @@
     const thumb = i.img
       ? `<img class="w-full h-full object-contain p-1.5" src="${e(i.img)}" alt="${e(i.name)}" loading="lazy">`
       : '<span class="text-3xl">🛒</span>';
-    const old = i.old_price ? `<span class="text-[11px] text-zinc-500 line-through">$${e(i.old_price)}</span>` : '';
+    const old = i.old_price ? `<span class="text-[11px] text-zinc-500 line-through">${window.FM_money(i.old_price)}</span>` : '';
     const action = i.variant_id
       ? `<button type="button" class="wl-add px-3 py-1 rounded-full bg-primary text-black font-display font-bold text-xs uppercase tracking-wider hover:bg-emerald-400 transition-all flex items-center gap-1"><i class="bi bi-cart-plus-fill"></i> Add</button>`
       : '<span class="text-[11px] font-mono text-zinc-500">Out of stock</span>';
@@ -34,7 +34,7 @@
             <a href="${e(i.url)}" class="block font-display font-bold text-sm text-text-crisp truncate hover:text-primary transition-colors">${e(i.name)}</a>
             <p class="text-xs text-text-muted mt-0.5">${e(i.variant || '')}</p>
             <div class="flex items-center justify-between mt-3">
-              <div class="flex items-baseline gap-1.5 font-display"><span class="text-base font-black text-text-crisp">$${e(i.price)}</span>${old}</div>
+              <div class="flex items-baseline gap-1.5 font-display"><span class="text-base font-black text-text-crisp">${window.FM_money(i.price)}</span>${old}</div>
               ${action}
             </div>
           </div>
@@ -54,7 +54,7 @@
     clearBtn.classList.toggle('opacity-40', empty);
     clearBtn.classList.toggle('pointer-events-none', empty);
     $('drawer-counter-badge').textContent = `${state.count} ${state.count === 1 ? 'item' : 'items'}`;
-    $('wishlist-total-value').textContent = '$' + (state.total || '0.00');
+    $('wishlist-total-value').textContent = window.FM_money(state.total);
     if (badge) {
       badge.textContent = state.count;
       badge.style.display = state.count > 0 ? 'flex' : 'none';

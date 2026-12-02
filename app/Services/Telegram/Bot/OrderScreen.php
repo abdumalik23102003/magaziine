@@ -33,7 +33,7 @@ class OrderScreen
 
         $rows = $c->user->orders()->latest('id')->skip(($page - 1) * self::PER_PAGE)->take(self::PER_PAGE)->get()
             ->map(fn (Order $order) => [$c->button(
-                "{$order->number} · \${$order->total_price} · ".$c->t('status.'.$order->status->value),
+                "{$order->number} · ".\App\Support\Money::display($order->total_price).' · '.$c->t('status.'.$order->status->value),
                 'o:'.$order->id,
             )])
             ->all();
@@ -68,12 +68,12 @@ class OrderScreen
         array_push($lines, ...OrderTimeline::botLines($order));
         foreach ($order->items()->get() as $item) {
             $lines[] = '• '.e($item->product_name).' ('.e((string) $item->variant_name).') × '.(int) $item->quantity
-                .' = $'.number_format((float) $item->price * (float) $item->quantity, 2, '.', '');
+                .' = '.\App\Support\Money::display((float) $item->price * (float) $item->quantity);
         }
         $lines[] = '';
-        $lines[] = $c->t('cart.subtotal', ['amount' => $order->subtotal]);
-        $lines[] = $c->t('orders.fee', ['amount' => $order->delivery_fee]);
-        $lines[] = $c->t('cart.total', ['amount' => $order->total_price]);
+        $lines[] = $c->t('cart.subtotal', ['amount' => \App\Support\Money::display($order->subtotal)]);
+        $lines[] = $c->t('orders.fee', ['amount' => \App\Support\Money::display($order->delivery_fee)]);
+        $lines[] = $c->t('cart.total', ['amount' => \App\Support\Money::display($order->total_price)]);
         $lines[] = '';
         $lines[] = '👤 '.e((string) $order->customer_name);
         $lines[] = '📱 '.e((string) $order->phone);
@@ -235,7 +235,7 @@ class OrderScreen
             ];
         }
 
-        $lines[] = "\n".$c->t('cart.total', ['amount' => $order->total_price]);
+        $lines[] = "\n".$c->t('cart.total', ['amount' => \App\Support\Money::display($order->total_price)]);
         $rows[] = [$c->button($c->t('back'), 'o:'.$order->id)];
 
         $c->show(implode("\n", $lines), $rows);

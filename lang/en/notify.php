@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'order_placed' => "✅ <b>Order :number received</b>\n\n:items\n\n💰 Total: <b>$:total</b>\n📍 :address\n\nWe will message you here when its status changes.",
+    'order_placed' => "✅ <b>Order :number received</b>\n\n:items\n\n💰 Total: <b>:total</b>\n📍 :address\n\nWe will message you here when its status changes.",
     'status' => [
         'pending' => '🕒 Order <b>:number</b> is back in the queue.',
         'confirmed' => '✅ Order <b>:number</b> is confirmed.',
@@ -11,7 +11,7 @@ return [
         'arrived' => '📍 Your courier has arrived with order <b>:number</b>.',
         'delivered' => '🎉 Order <b>:number</b> was delivered. Thank you!',
         'failed' => '⚠️ Order <b>:number</b> could not be delivered. Our operator will contact you.',
-        'cancelled' => '❌ Order <b>:number</b> was cancelled ($:total).',
+        'cancelled' => '❌ Order <b>:number</b> was cancelled (:total).',
     ],
     'courier_order_available' => "🔔 New order: <b>:number</b>\n📍 :address\n💵 Cash due: :total\nSee the \"Open\" tab in the courier app.",
     'courier_order_cancelled' => "❌ Order <b>:number</b> was cancelled. Do not deliver it.",

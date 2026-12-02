@@ -30,10 +30,10 @@ class OrderForm
                 TextInput::make('delivery_entrance')->label('Entrance')->disabled(),
                 TextInput::make('delivery_floor')->label('Floor')->disabled(),
                 Textarea::make('note')->disabled()->columnSpanFull(),
-                TextInput::make('subtotal')->prefix('$')->disabled(),
-                TextInput::make('tax')->prefix('$')->disabled(),
-                TextInput::make('delivery_fee')->prefix('$')->disabled(),
-                TextInput::make('total_price')->prefix('$')->disabled(),
+                TextInput::make('subtotal')->suffix(\App\Support\Money::suffix())->disabled(),
+                TextInput::make('tax')->suffix(\App\Support\Money::suffix())->disabled(),
+                TextInput::make('delivery_fee')->suffix(\App\Support\Money::suffix())->disabled(),
+                TextInput::make('total_price')->suffix(\App\Support\Money::suffix())->disabled(),
             ]);
     }
 }

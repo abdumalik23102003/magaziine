@@ -21,7 +21,7 @@ class AdminOverview extends StatsOverviewWidget
         return [
             Stat::make('Users', $s['users']),
             Stat::make('Orders', $s['orders']),
-            Stat::make('Sales', '$'.number_format($s['sales'], 2))->description('Without cancelled orders'),
+            Stat::make('Sales', \App\Support\Money::display($s['sales']))->description('Without cancelled orders'),
             Stat::make('Moderation queue', $s['queue']),
             Stat::make('Open conversations', $s['open_conversations']),
         ];

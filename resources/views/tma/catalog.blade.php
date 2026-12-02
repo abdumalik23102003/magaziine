@@ -20,7 +20,7 @@
     <section class="hero">
         <span class="tag">Fresh today</span>
         <h1>Organic food, delivered fast</h1>
-        <p class="muted small">Free delivery from ${{ number_format((float) config('shop.free_delivery_from'), 0) }}.</p>
+        <p class="muted small">Free delivery from {{ \App\Support\Money::display((float) config('shop.free_delivery_from')) }}.</p>
         <a href="{{ route('tma.home', ['discounted' => 1]) }}" class="btn btn-small">See deals</a>
         <span class="art" aria-hidden="true">🥑</span>
     </section>

@@ -69,11 +69,11 @@ class OrderItemResource extends Resource
                 TextColumn::make('quantity')
                     ->numeric(),
                 TextColumn::make('price')
-                    ->money('USD'),
+                    ->formatStateUsing(fn ($state): string => \App\Support\Money::display($state)),
                 TextColumn::make('line_total')
                     ->label('Total')
                     ->state(fn (OrderItem $record): float => (float) $record->price * (float) $record->quantity)
-                    ->money('USD'),
+                    ->formatStateUsing(fn ($state): string => \App\Support\Money::display($state)),
                 TextColumn::make('order.created_at')
                     ->label('Date')
                     ->dateTime(),

@@ -49,7 +49,7 @@ class ProductVariant extends Model
             $discount = (int) $this->discount_percentage;
 
             if ($discount > 0) {
-                $price = round($price * (100 - $discount) / 100, 2);
+                $price = (float) \App\Support\Money::roundSom($price * (100 - $discount) / 100);
             }
 
             return number_format($price, 2, '.', '');

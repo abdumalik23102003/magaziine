@@ -46,7 +46,7 @@ class CheckoutTest extends TestCase
     public function test_checkout_page_renders_with_cart(): void
     {
         $user = User::factory()->create();
-        $variant = $this->cartWith($user, '10.00', 2);
+        $variant = $this->cartWith($user, '100000.00', 2);
 
         $this->actingAs($user)->get('/checkout')
             ->assertOk()
@@ -57,7 +57,7 @@ class CheckoutTest extends TestCase
     public function test_order_is_created_stock_reduced_and_cart_cleared(): void
     {
         $user = User::factory()->create();
-        $variant = $this->cartWith($user, '10.00', 2);
+        $variant = $this->cartWith($user, '100000.00', 2);
 
         $response = $this->actingAs($user)->post('/checkout', $this->form);
 
@@ -66,14 +66,14 @@ class CheckoutTest extends TestCase
 
         $this->assertSame($user->id, $order->user_id);
         $this->assertSame(OrderStatus::Pending, $order->status);
-        $this->assertSame('20.00', $order->subtotal);
+        $this->assertSame('200000.00', $order->subtotal);
         $this->assertSame('0.00', $order->delivery_fee);
-        $this->assertSame('20.00', $order->total_price);
+        $this->assertSame('200000.00', $order->total_price);
         $this->assertSame('Amir Temur 10, 12, Tashkent', $order->address);
 
         $item = $order->items()->first();
         $this->assertSame($variant->product->name, $item->product_name);
-        $this->assertSame('10.00', $item->price);
+        $this->assertSame('100000.00', $item->price);
         $this->assertSame(2, (int) $item->quantity);
 
         $this->assertSame(8, (int) $variant->fresh()->stock);
@@ -83,24 +83,24 @@ class CheckoutTest extends TestCase
     public function test_delivery_fee_is_charged_below_the_free_threshold_and_waived_above(): void
     {
         $small = User::factory()->create();
-        $this->cartWith($small, '10.00', 1);
+        $this->cartWith($small, '100000.00', 1);
         $this->actingAs($small)->post('/checkout', ['delivery_method' => 'express'] + $this->form);
-        $this->assertSame('13.99', Order::where('user_id', $small->id)->first()->total_price);
+        $this->assertSame('150000.00', Order::where('user_id', $small->id)->first()->total_price);
 
         $big = User::factory()->create();
-        $this->cartWith($big, '40.00', 1);
+        $this->cartWith($big, '250000.00', 1);
         $this->actingAs($big)->post('/checkout', ['delivery_method' => 'express'] + $this->form);
-        $this->assertSame('40.00', Order::where('user_id', $big->id)->first()->total_price);
+        $this->assertSame('250000.00', Order::where('user_id', $big->id)->first()->total_price);
     }
 
     public function test_discount_is_applied_to_the_order(): void
     {
         $user = User::factory()->create();
-        $this->cartWith($user, '20.00', 1, 10, 50);
+        $this->cartWith($user, '200000.00', 1, 10, 50);
 
         $this->actingAs($user)->post('/checkout', $this->form);
 
-        $this->assertSame('10.00', Order::first()->total_price);
+        $this->assertSame('100000.00', Order::first()->total_price);
     }
 
     public function test_validation_errors(): void

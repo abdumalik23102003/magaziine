@@ -29,9 +29,9 @@
     <div class="relative z-10 bg-surface-obsidian/90 border-b border-white/5 px-6 py-3">
         <div class="flex items-center justify-between text-xs mb-1.5">
             <span class="text-text-crisp font-semibold flex items-center gap-1.5">
-                <i class="bi bi-lightning-charge-fill text-accent-lime"></i> <span id="cart-delivery-text">Free delivery from ${{ $cartData['free_from'] }}</span>
+                <i class="bi bi-lightning-charge-fill text-accent-lime"></i> <span id="cart-delivery-text">Free delivery from {{ \App\Support\Money::display($cartData['free_from']) }}</span>
             </span>
-            <span class="text-primary font-mono font-bold text-[11px]">Orders over ${{ $cartData['free_from'] }}</span>
+            <span class="text-primary font-mono font-bold text-[11px]">Orders over {{ \App\Support\Money::display($cartData['free_from']) }}</span>
         </div>
         <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
             <div class="h-full bg-gradient-to-r from-accent-emerald via-primary to-accent-lime rounded-full transition-all duration-300" id="cart-progress-bar" style="width: {{ $cartData['progress'] }}%;"></div>
@@ -55,11 +55,11 @@
         <div class="space-y-2 text-xs font-mono">
             <div class="flex items-center justify-between text-zinc-400">
                 <span>Subtotal</span>
-                <span class="text-text-crisp font-semibold" id="cart-subtotal">${{ $cartData['subtotal'] }}</span>
+                <span class="text-text-crisp font-semibold" id="cart-subtotal">{{ \App\Support\Money::display($cartData['subtotal']) }}</span>
             </div>
             <div class="flex items-center justify-between text-zinc-400 {{ $cartData['tax_rate'] ? '' : 'hidden' }}" id="cart-tax-row">
                 <span>Estimated Tax</span>
-                <span class="text-text-crisp font-semibold" id="cart-tax">${{ $cartData['tax'] }}</span>
+                <span class="text-text-crisp font-semibold" id="cart-tax">{{ \App\Support\Money::display($cartData['tax']) }}</span>
             </div>
             <div class="flex items-center justify-between text-zinc-400">
                 <span>Delivery</span>
@@ -67,12 +67,12 @@
             </div>
             <div class="pt-2 border-t border-white/10 flex items-center justify-between">
                 <span class="text-sm font-display font-bold text-text-crisp">Total:</span>
-                <span class="text-xl font-display font-black text-primary" id="cart-total-value">${{ $cartData['total'] }}</span>
+                <span class="text-xl font-display font-black text-primary" id="cart-total-value">{{ \App\Support\Money::display($cartData['total']) }}</span>
             </div>
         </div>
         <button type="button" class="neon-glow-btn w-full py-4 rounded-full bg-primary hover:bg-emerald-400 text-surface-obsidian font-display font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all" id="cart-checkout-btn">
             <i class="bi bi-shield-lock-fill text-base"></i>
-            <span id="cart-checkout-label">Proceed to Checkout (${{ $cartData['total'] }})</span>
+            <span id="cart-checkout-label">Proceed to Checkout ({{ \App\Support\Money::display($cartData['total']) }})</span>
         </button>
         <button type="button" class="w-full py-2.5 rounded-full bg-transparent hover:bg-white/5 border border-white/10 hover:border-white/20 text-text-muted hover:text-text-crisp font-display font-medium text-xs uppercase tracking-wider transition-all" id="cart-continue-btn">Continue Shopping</button>
     </div>

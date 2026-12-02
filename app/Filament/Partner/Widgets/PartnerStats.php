@@ -17,7 +17,7 @@ class PartnerStats extends StatsOverviewWidget
         return [
             Stat::make('Products', $partners->products($user)->count()),
             Stat::make('Awaiting moderation', $partners->pendingCount($user)),
-            Stat::make('Sales, last 30 days', '$'.number_format($partners->salesLast30Days($user), 2))
+            Stat::make('Sales, last 30 days', \App\Support\Money::display($partners->salesLast30Days($user)))
                 ->description('Without cancelled orders'),
             Stat::make('Low stock variants', $partners->lowStock($user, $threshold)->count())
                 ->description("Below {$threshold} in stock"),

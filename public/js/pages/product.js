@@ -6,7 +6,7 @@
   const fm = window.FoodMart;
   const $ = (sel, ctx) => (ctx || document).querySelector(sel);
   const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
-  const money = (n) => '$' + Number(n).toFixed(2);
+  const money = (n) => window.FM_money(n);
 
   const state = { qty: 1, price: parseFloat(root.dataset.price), variantId: null };
 

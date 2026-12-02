@@ -92,7 +92,7 @@ class TelegramShopTest extends TestCase
 
     public function test_cart_page_shows_added_items(): void
     {
-        $variant = $this->variant(['name' => 'Red Apple', 'slug' => 'red-apple']);
+        $variant = $this->variant(['name' => 'Red Apple', 'slug' => 'red-apple'], ['price' => '10000.00']);
 
         $this->actingAs($this->user)
             ->postJson('/cart/items', ['variant_id' => $variant->id, 'quantity' => 2])
@@ -102,7 +102,7 @@ class TelegramShopTest extends TestCase
         $this->get('/tma/cart')
             ->assertOk()
             ->assertSee('Red Apple')
-            ->assertSee('$20.00')
+            ->assertSee('20 000 UZS')
             ->assertSee(route('tma.checkout'), false);
     }
 

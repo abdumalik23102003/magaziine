@@ -14,7 +14,7 @@
         </div>
         <div class="row muted small">
             <span>{{ $order->created_at->format('d M Y, H:i') }} &middot; {{ $order->items_count }} {{ $order->items_count === 1 ? 'item' : 'items' }}</span>
-            <span>${{ $order->total_price }}</span>
+            <span>{{ \App\Support\Money::display($order->total_price) }}</span>
         </div>
     </a>
 @empty

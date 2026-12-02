@@ -26,7 +26,7 @@ class CartScreen
         // Telegram klaviaturasi cheklangan: bir ekranda 20 tagacha qator.
         foreach (array_slice($cart['items'], 0, 20) as $index => $item) {
             $number = $index + 1;
-            $lines[] = "\n{$number}. <b>".e($item['name']).'</b> ('.e($item['variant']).")\n{$item['qty']} × \${$item['price']} = <b>\${$item['line_total']}</b>";
+            $lines[] = "\n{$number}. <b>".e($item['name']).'</b> ('.e($item['variant']).")\n{$item['qty']} × ".\App\Support\Money::display($item['price']).' = <b>'.\App\Support\Money::display($item['line_total']).'</b>';
             $rows[] = [
                 $c->button('➖', "ci:{$item['id']}:".($item['qty'] - 1)),
                 $c->button("#{$number}: {$item['qty']}", 'p:'.$item['product_id']),
@@ -35,12 +35,12 @@ class CartScreen
             ];
         }
 
-        $lines[] = "\n".$c->t('cart.subtotal', ['amount' => $cart['subtotal']]);
+        $lines[] = "\n".$c->t('cart.subtotal', ['amount' => \App\Support\Money::display($cart['subtotal'])]);
         if ($cart['tax_rate']) {
-            $lines[] = $c->t('cart.tax', ['amount' => $cart['tax']]);
+            $lines[] = $c->t('cart.tax', ['amount' => \App\Support\Money::display($cart['tax'])]);
         }
-        $lines[] = $cart['qualifies'] ? $c->t('cart.free') : $c->t('cart.remaining', ['amount' => $cart['remaining']]);
-        $lines[] = $c->t('cart.total', ['amount' => $cart['total']]);
+        $lines[] = $cart['qualifies'] ? $c->t('cart.free') : $c->t('cart.remaining', ['amount' => \App\Support\Money::display($cart['remaining'])]);
+        $lines[] = $c->t('cart.total', ['amount' => \App\Support\Money::display($cart['total'])]);
 
         $rows[] = [$c->button($c->t('cart.checkout'), 'co:start')];
         $rows[] = [$c->button($c->t('cart.clear'), 'cclr'), $c->button($c->t('menu.catalog'), 'cat')];
@@ -83,7 +83,7 @@ class CartScreen
         $rows = [];
         foreach (array_slice($list['items'], 0, 20) as $index => $item) {
             $number = $index + 1;
-            $lines[] = "\n{$number}. <b>".e($item['name']).'</b> ('.e($item['variant']).") — \${$item['price']}";
+            $lines[] = "\n{$number}. <b>".e($item['name']).'</b> ('.e($item['variant']).") — ".\App\Support\Money::display($item['price']);
             $rows[] = [
                 $c->button("#{$number} 👁", 'p:'.$item['id']),
                 $item['variant_id'] ? $c->button('🛒', 'fa:'.$item['id']) : $c->button('⛔', 'soldout'),

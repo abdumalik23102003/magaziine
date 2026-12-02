@@ -4,7 +4,7 @@
   const meta = document.querySelector('meta[name="csrf-token"]');
 
   fm.escape = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  fm.money = (n) => '$' + Number(n || 0).toFixed(2);
+  fm.money = (n) => window.FM_money(n);
 
   // JSON request to the server. Rejects with Error(message) on 4xx/5xx.
   fm.api = async function (method, url, body) {

@@ -22,7 +22,7 @@ class CouriersTable
                 TextColumn::make('vehicle')->label('Transport')->badge(),
                 TextColumn::make('status')->label('Holat')->badge()->sortable(),
                 IconColumn::make('on_shift')->label('Smenada')->boolean(),
-                TextColumn::make('delivery_rate')->label('Yetkazish haqi')->money('USD')->sortable(),
+                TextColumn::make('delivery_rate')->label('Yetkazish haqi')->formatStateUsing(fn ($state): string => \App\Support\Money::display($state))->sortable(),
                 TextColumn::make('orders_count')->counts('orders')->label('Buyurtmalar')->sortable(),
                 TextColumn::make('created_at')->label("Qo'shilgan")->dateTime()->sortable(),
             ])

@@ -246,7 +246,7 @@ class StaffScreen
             'name' => e($courier->user?->name ?? '—'),
             'phone' => e($courier->phone),
             'vehicle' => $c->t('staff_menu.vehicle.'.$courier->vehicle->value),
-            'rate' => $courier->delivery_rate,
+            'rate' => \App\Support\Money::display($courier->delivery_rate),
             'status' => $c->t('staff_menu.status.'.$courier->status->value),
             'shift' => $c->t('staff_menu.shift.'.($courier->on_shift ? 'on' : 'off')),
         ]), [

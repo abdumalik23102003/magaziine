@@ -85,7 +85,7 @@ class CatalogScreen
             ->map(function (Product $product) use ($c) {
                 $variant = $product->cardVariant();
 
-                return [$c->button($product->name.' — $'.$variant->final_price.($variant->has_discount ? ' 🔥' : ''), 'p:'.$product->id)];
+                return [$c->button($product->name.' — '.\App\Support\Money::display($variant->final_price).($variant->has_discount ? ' 🔥' : ''), 'p:'.$product->id)];
             })
             ->all();
 
@@ -134,8 +134,8 @@ class CatalogScreen
         }
         $lines[] = '';
         foreach ($product->activeVariants->sortBy(fn ($v) => (float) $v->final_price) as $variant) {
-            $lines[] = e($variant->name).' — <b>$'.$variant->final_price.'</b>'
-                .($variant->has_discount ? ' <s>$'.$variant->price.'</s>' : '');
+            $lines[] = e($variant->name).' — <b>'.\App\Support\Money::display($variant->final_price).'</b>'
+                .($variant->has_discount ? ' <s>'.\App\Support\Money::display($variant->price).'</s>' : '');
         }
 
         $text = implode("\n", $lines);
@@ -285,7 +285,7 @@ class CatalogScreen
         $rows = $product->activeVariants
             ->sortBy(fn ($v) => (float) $v->final_price)
             ->map(fn ($v) => [(float) $v->stock >= 1
-                ? $c->button("➕ {$v->name} — \${$v->final_price}", 'add:'.$v->id)
+                ? $c->button('➕ '.$v->name.' — '.\App\Support\Money::display($v->final_price), 'add:'.$v->id)
                 : $c->button("⛔ {$v->name} — ".$c->t('product.sold_out'), 'soldout')])
             ->values()
             ->all();

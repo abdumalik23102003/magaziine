@@ -27,7 +27,7 @@ return [
     ],
 
     /* Pul ko'rinishi: so'mga o'tilganda faqat shu ikki qiymat o'zgaradi (masalan prefiks '' va suffiks ' so\'m'). */
-    'currency_prefix' => env('COURIER_CURRENCY_PREFIX', '$'),
+    'currency_prefix' => env('COURIER_CURRENCY_PREFIX', ''),
     'currency_suffix' => env('COURIER_CURRENCY_SUFFIX', ''),
 
 ];

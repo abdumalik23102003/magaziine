@@ -27,7 +27,7 @@
 
 <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
     <x-profile-stat label="Orders" icon="inventory_2" :value="$stats['orders']" sub="All time" />
-    <x-profile-stat label="Total spent" icon="payments" icon-class="text-accent-electric-lime" :value="'$'.$stats['spent']" sub="Without cancelled orders" />
+    <x-profile-stat label="Total spent" icon="payments" icon-class="text-accent-electric-lime" :value="\App\Support\Money::display($stats['spent'])" sub="Without cancelled orders" />
     <x-profile-stat label="Saved items" icon="favorite" :value="$stats['saved']" sub="In your favorites" />
 </div>
 

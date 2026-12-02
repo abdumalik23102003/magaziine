@@ -24,7 +24,7 @@
             </div>
             <div class="grow">
                 <a href="{{ route('tma.products.show', $slugs[$item['product_id']]) }}"><b>{{ $item['name'] }}</b></a>
-                <div class="muted small">{{ $item['variant'] }} &middot; ${{ $item['price'] }}</div>
+                <div class="muted small">{{ $item['variant'] }} &middot; {{ \App\Support\Money::display($item['price']) }}</div>
                 <div class="stepper">
                     <form method="POST" action="{{ $item['qty'] > 1 ? route('cart.items.update', $item['id']) : route('cart.items.destroy', $item['id']) }}" data-once>
                         @csrf
@@ -46,7 +46,7 @@
                     </form>
                 </div>
             </div>
-            <b>${{ $item['line_total'] }}</b>
+            <b>{{ \App\Support\Money::display($item['line_total']) }}</b>
         </div>
     @endforeach
 
@@ -54,18 +54,18 @@
         @if ($cart['qualifies'])
             <b class="accent">🎁 Free delivery unlocked</b>
         @else
-            <span class="small">Add <b>${{ $cart['remaining'] }}</b> more for free delivery.</span>
+            <span class="small">Add <b>{{ \App\Support\Money::display($cart['remaining']) }}</b> more for free delivery.</span>
         @endif
         <div class="progress" role="progressbar" aria-label="Free delivery progress" aria-valuenow="{{ (int) $cart['progress'] }}" aria-valuemin="0" aria-valuemax="100"><i style="width: {{ min(100, (int) $cart['progress']) }}%"></i></div>
     </div>
 
     <div class="panel">
-    <div class="row"><span class="muted">Subtotal</span><span>${{ $cart['subtotal'] }}</span></div>
+    <div class="row"><span class="muted">Subtotal</span><span>{{ \App\Support\Money::display($cart['subtotal']) }}</span></div>
     @if ($cart['tax_rate'])
-        <div class="row"><span class="muted">Tax</span><span>${{ $cart['tax'] }}</span></div>
+        <div class="row"><span class="muted">Tax</span><span>{{ \App\Support\Money::display($cart['tax']) }}</span></div>
     @endif
     <div class="row"><span class="muted">Delivery</span><span>{{ $cart['qualifies'] ? 'FREE' : 'at checkout' }}</span></div>
-    <div class="row total"><span>Total</span><span>${{ $cart['total'] }}</span></div>
+    <div class="row total"><span>Total</span><span>{{ \App\Support\Money::display($cart['total']) }}</span></div>
     </div>
 
     <a href="{{ route('tma.checkout') }}" class="btn btn-block">Checkout</a>

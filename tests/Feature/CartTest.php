@@ -27,15 +27,15 @@ class CartTest extends TestCase
 
     public function test_guest_can_add_and_totals_use_discounted_prices(): void
     {
-        $plain = $this->variant();
-        $sale = $this->variant(['price' => '20.00', 'discount_percentage' => 25]);
+        $plain = $this->variant(['price' => '100000.00']);
+        $sale = $this->variant(['price' => '200000.00', 'discount_percentage' => 25]);
 
         $this->guest()->postJson('/cart/items', ['variant_id' => $plain->id, 'quantity' => 2])->assertOk();
 
         $this->guest()->postJson('/cart/items', ['variant_id' => $sale->id])
             ->assertOk()
             ->assertJsonPath('cart.count', 3)
-            ->assertJsonPath('cart.subtotal', '35.00')   // 2 x 10.00 + 1 x 15.00
+            ->assertJsonPath('cart.subtotal', '350000.00') // 2 x 100000 + 1 x 150000
             ->assertJsonPath('cart.qualifies', true);
     }
 

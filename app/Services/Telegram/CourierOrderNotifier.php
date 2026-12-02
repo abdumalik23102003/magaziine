@@ -63,7 +63,7 @@ class CourierOrderNotifier
 
         $this->api->sendMessage((int) $user->telegram_id, (string) __('notify.courier_order_changed', [
             'number' => $order->number,
-            'total' => $order->cash_due,
+            'total' => \App\Support\CourierText::money($order->cash_due),
         ], $this->notifier->locale($user)));
     }
 

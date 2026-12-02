@@ -59,7 +59,7 @@ class PartnerSeeder extends Seeder
             $product->variants()->create([
                 'sku' => 'PT-'.str_pad((string) ($i + 1), 4, '0', STR_PAD_LEFT).'-1',
                 'name' => '500 g',
-                'price' => '6.50',
+                'price' => '52000',
                 'discount_percentage' => null,
                 'stock' => 40,
                 'is_active' => true,

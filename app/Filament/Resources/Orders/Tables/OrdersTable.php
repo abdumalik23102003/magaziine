@@ -39,7 +39,7 @@ class OrdersTable
                     ->counts('items')
                     ->label('Items'),
                 TextColumn::make('total_price')
-                    ->money('USD')
+                    ->formatStateUsing(fn ($state): string => \App\Support\Money::display($state))
                     ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()

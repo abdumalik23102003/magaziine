@@ -40,7 +40,7 @@
     <div class="relative z-10 p-6 border-t border-white/10 bg-surface-carbon/90 backdrop-blur-xl space-y-3" id="wishlist-footer">
         <div class="flex items-center justify-between text-xs font-mono">
             <span class="text-text-muted">Total Saved Value:</span>
-            <span class="text-text-crisp font-bold font-display text-sm" id="wishlist-total-value">${{ $wishlistData['total'] }}</span>
+            <span class="text-text-crisp font-bold font-display text-sm" id="wishlist-total-value">{{ \App\Support\Money::display($wishlistData['total']) }}</span>
         </div>
         <button type="button" class="neon-glow-btn w-full py-3.5 rounded-full bg-primary hover:bg-emerald-400 text-surface-obsidian font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all" id="move-all-cart-btn">
             <i class="bi bi-bag-plus-fill text-base"></i> Move All to Cart

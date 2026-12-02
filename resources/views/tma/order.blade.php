@@ -15,20 +15,20 @@
 <div class="panel">
     @foreach ($order->items as $item)
         <div class="row">
-            <span>{{ $item->product_name }}<br><span class="muted small">{{ $item->variant_name }} &middot; ${{ $item->price }} x {{ (int) $item->quantity }}</span></span>
-            <b>${{ number_format((float) $item->price * (float) $item->quantity, 2) }}</b>
+            <span>{{ $item->product_name }}<br><span class="muted small">{{ $item->variant_name }} &middot; {{ \App\Support\Money::display($item->price) }} x {{ (int) $item->quantity }}</span></span>
+            <b>{{ \App\Support\Money::display((float) $item->price * (float) $item->quantity) }}</b>
         </div>
         @if ($order->isCancellableByCustomer())
             @include('tma.order-item-edit', ['order' => $order, 'item' => $item])
         @endif
     @endforeach
 
-    <div class="row sep"><span class="muted">Subtotal</span><span>${{ $order->subtotal }}</span></div>
+    <div class="row sep"><span class="muted">Subtotal</span><span>{{ \App\Support\Money::display($order->subtotal) }}</span></div>
     @if ((float) $order->tax > 0)
-        <div class="row"><span class="muted">Tax</span><span>${{ $order->tax }}</span></div>
+        <div class="row"><span class="muted">Tax</span><span>{{ \App\Support\Money::display($order->tax) }}</span></div>
     @endif
-    <div class="row"><span class="muted">Delivery</span><span>{{ (float) $order->delivery_fee === 0.0 ? 'FREE' : '$'.$order->delivery_fee }}</span></div>
-    <div class="row total"><span>Total</span><span>${{ $order->total_price }}</span></div>
+    <div class="row"><span class="muted">Delivery</span><span>{{ (float) $order->delivery_fee === 0.0 ? __('money.free') : \App\Support\Money::display($order->delivery_fee) }}</span></div>
+    <div class="row total"><span>Total</span><span>{{ \App\Support\Money::display($order->total_price) }}</span></div>
 </div>
 
 @if ($order->isCancellableByCustomer())

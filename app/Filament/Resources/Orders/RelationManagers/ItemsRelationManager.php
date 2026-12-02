@@ -24,7 +24,7 @@ class ItemsRelationManager extends RelationManager
             ->columns([
                 TextColumn::make('product_name')->label('Product'),
                 TextColumn::make('variant_name')->label('Variant'),
-                TextColumn::make('price')->money('USD'),
+                TextColumn::make('price')->formatStateUsing(fn ($state): string => \App\Support\Money::display($state)),
                 TextColumn::make('quantity')->numeric(),
             ]);
     }

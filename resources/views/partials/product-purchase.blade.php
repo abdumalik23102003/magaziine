@@ -24,8 +24,8 @@
             <a href="#discussion" class="transition-colors hover:text-primary">{{ (int) $product->comments_count }} {{ \Illuminate\Support\Str::plural('comment', (int) $product->comments_count) }}</a>
         </div>
         <div class="flex items-baseline gap-space-sm pt-space-sm">
-            <span class="font-display text-headline-lg text-accent-hyper-emerald font-bold tracking-tight" id="display-price">${{ number_format($packs[0]['price'], 2) }}</span>
-            <span id="old-price" class="font-headline-sm text-headline-sm text-text-muted line-through {{ $info['was'] ? '' : 'hidden' }}">{{ $info['was'] ? '$'.number_format($info['was'], 2) : '' }}</span>
+            <span class="font-display text-headline-lg text-accent-hyper-emerald font-bold tracking-tight" id="display-price">{{ \App\Support\Money::display($packs[0]['price']) }}</span>
+            <span id="old-price" class="font-headline-sm text-headline-sm text-text-muted line-through {{ $info['was'] ? '' : 'hidden' }}">{{ $info['was'] ? \App\Support\Money::display($info['was']) : '' }}</span>
             <span class="font-label-md text-label-md text-text-muted uppercase tracking-wider ml-auto" id="unit-price">Per {{ $product->unit->name }}</span>
         </div>
     </div>
@@ -52,7 +52,7 @@
             </div>
             <button type="button" id="add-to-cart-btn" class="flex-1 py-space-md px-space-lg rounded-lg bg-accent-hyper-emerald text-surface-obsidian font-label-lg text-label-lg uppercase font-bold tracking-wider hover:scale-[1.01] active:scale-[0.99] transition-all shadow-[0_0_24px_rgba(0,245,155,0.4)] flex items-center justify-center gap-2">
                 <span class="material-symbols-outlined text-[20px]">ac_unit</span>
-                <span id="cta-text">+ Add to Cart • ${{ number_format($packs[0]['price'], 2) }}</span>
+                <span id="cta-text">+ Add to Cart • {{ \App\Support\Money::display($packs[0]['price']) }}</span>
             </button>
         </div>
 

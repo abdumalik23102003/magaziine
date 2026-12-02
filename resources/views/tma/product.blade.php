@@ -46,9 +46,9 @@
                 @endif
             </span>
             <span>
-                <span class="price">${{ $variant->final_price }}</span>
+                <span class="price">{{ \App\Support\Money::display($variant->final_price) }}</span>
                 @if ($variant->has_discount)
-                    <span class="old">${{ $variant->price }}</span>
+                    <span class="old">{{ \App\Support\Money::display($variant->price) }}</span>
                 @endif
             </span>
         </label>

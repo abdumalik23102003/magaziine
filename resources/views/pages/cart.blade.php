@@ -27,7 +27,7 @@
                     </a>
                     <div class="flex-1 min-w-0">
                         <a href="{{ $item['url'] }}" class="font-display font-bold text-text-crisp hover:text-primary transition-colors">{{ $item['name'] }}</a>
-                        <p class="text-xs font-mono text-text-muted mt-0.5">{{ $item['variant'] }} &middot; ${{ $item['price'] }}@if ($item['old_price']) <span class="line-through text-zinc-500">${{ $item['old_price'] }}</span>@endif</p>
+                        <p class="text-xs font-mono text-text-muted mt-0.5">{{ $item['variant'] }} &middot; {{ \App\Support\Money::display($item['price']) }}@if ($item['old_price']) <span class="line-through text-zinc-500">{{ \App\Support\Money::display($item['old_price']) }}</span>@endif</p>
                     </div>
 
                     <form method="POST" action="{{ route('cart.items.update', $item['id']) }}" class="flex items-center gap-2">
@@ -37,7 +37,7 @@
                         <button type="submit" class="rounded-full border border-border-glass px-3 py-2 text-[11px] font-mono font-bold uppercase tracking-wider text-text-muted hover:text-primary hover:border-primary/40 transition-colors">Update</button>
                     </form>
 
-                    <div class="w-24 text-right font-display font-black text-text-crisp">${{ $item['line_total'] }}</div>
+                    <div class="w-24 text-right font-display font-black text-text-crisp">{{ \App\Support\Money::display($item['line_total']) }}</div>
 
                     <form method="POST" action="{{ route('cart.items.destroy', $item['id']) }}">
                         @csrf
@@ -55,15 +55,15 @@
         </section>
 
         <aside class="lg:col-span-4 dark-glass-card rounded-2xl p-6 space-y-3 text-sm font-mono">
-            <div class="flex justify-between text-text-muted"><span>Subtotal</span><span class="text-text-crisp font-bold">${{ $cart['subtotal'] }}</span></div>
+            <div class="flex justify-between text-text-muted"><span>Subtotal</span><span class="text-text-crisp font-bold">{{ \App\Support\Money::display($cart['subtotal']) }}</span></div>
             @if ($cart['tax_rate'])
-                <div class="flex justify-between text-text-muted"><span>Tax</span><span class="text-text-crisp font-bold">${{ $cart['tax'] }}</span></div>
+                <div class="flex justify-between text-text-muted"><span>Tax</span><span class="text-text-crisp font-bold">{{ \App\Support\Money::display($cart['tax']) }}</span></div>
             @endif
             <div class="flex justify-between text-text-muted"><span>Delivery</span><span class="text-primary font-bold">{{ $cart['qualifies'] ? 'FREE' : 'at checkout' }}</span></div>
             @unless ($cart['qualifies'])
-                <p class="text-[11px] text-accent-lime">Add ${{ $cart['remaining'] }} more for free delivery</p>
+                <p class="text-[11px] text-accent-lime">Add {{ \App\Support\Money::display($cart['remaining']) }} more for free delivery</p>
             @endunless
-            <div class="flex justify-between border-t border-border-glass pt-3 font-display text-lg font-black text-text-crisp"><span>Total</span><span class="text-primary">${{ $cart['total'] }}</span></div>
+            <div class="flex justify-between border-t border-border-glass pt-3 font-display text-lg font-black text-text-crisp"><span>Total</span><span class="text-primary">{{ \App\Support\Money::display($cart['total']) }}</span></div>
             <a href="{{ route('checkout') }}" class="water-ripple-target block rounded-full bg-primary hover:bg-emerald-400 py-3 text-center font-display text-xs font-bold uppercase tracking-wider text-black transition-colors">Proceed to checkout</a>
             <a href="{{ route('catalog.index') }}" class="block text-center text-xs text-text-muted hover:text-primary transition-colors">Continue shopping</a>
         </aside>

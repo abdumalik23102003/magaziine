@@ -34,10 +34,10 @@ class CourierSeeder extends Seeder
 
             // [email, ism, telefon, transport, haq, holat, smenada]
             $rows = [
-                ['courier1@magaziine.test', 'Ali Kuryer', '+998900000001', CourierVehicle::Moto, '2.50', CourierStatus::Active, true],
-                ['courier2@magaziine.test', 'Bekzod Kuryer', '+998900000002', CourierVehicle::Car, '3.00', CourierStatus::Active, false],
-                ['courier3@magaziine.test', 'Dilshod Kuryer', '+998900000003', CourierVehicle::Bike, '1.50', CourierStatus::Active, false],
-                ['courier4@magaziine.test', 'Eldor Kuryer', '+998900000004', CourierVehicle::None, '1.00', CourierStatus::Blocked, false],
+                ['courier1@magaziine.test', 'Ali Kuryer', '+998900000001', CourierVehicle::Moto, '35000', CourierStatus::Active, true],
+                ['courier2@magaziine.test', 'Bekzod Kuryer', '+998900000002', CourierVehicle::Car, '50000', CourierStatus::Active, false],
+                ['courier3@magaziine.test', 'Dilshod Kuryer', '+998900000003', CourierVehicle::Bike, '35000', CourierStatus::Active, false],
+                ['courier4@magaziine.test', 'Eldor Kuryer', '+998900000004', CourierVehicle::None, '20000', CourierStatus::Blocked, false],
             ];
 
             $couriers = [];
@@ -105,13 +105,13 @@ class CourierSeeder extends Seeder
             'phone' => $client->phone,
             'address' => 'Amir Temur ko\'chasi 1, Toshkent',
             'status' => $status,
-            'subtotal' => '10.00',
-            'tax' => '0.00',
-            'delivery_fee' => '1.99',
-            'total_price' => '11.99',
+            'subtotal' => '150000',
+            'tax' => '0',
+            'delivery_fee' => '20000',
+            'total_price' => '170000',
             'delivery_method' => 'evening',
             'payment_method' => 'cod',
-            'cash_due' => '11.99',
+            'cash_due' => '170000',
             'payment_status' => PaymentStatus::Unpaid,
             'courier_id' => $courier?->id,
             'assigned_at' => $courier ? now() : null,
@@ -121,7 +121,7 @@ class CourierSeeder extends Seeder
             $order->items()->create([
                 'product_name' => 'Test mahsulot',
                 'variant_name' => '1 dona',
-                'price' => '10.00',
+                'price' => '150000',
                 'quantity' => 1,
             ]);
         }

@@ -226,7 +226,7 @@ class CheckoutFlow
         $rows = [];
         foreach (array_keys((array) config('shop.delivery_methods')) as $key) {
             $fee = $this->fee($key);
-            $rows[] = [$c->button(Labels::delivery($key).' — '.($fee === 0 ? $c->t('free') : '$'.Money::format($fee)), 'co:method:'.$key)];
+            $rows[] = [$c->button(Labels::delivery($key).' — '.($fee === 0 ? $c->t('free') : \App\Support\Money::display(Money::format($fee))), 'co:method:'.$key)];
         }
 
         $c->send($c->t('checkout.ask_delivery'), ['inline_keyboard' => $rows]);
@@ -276,7 +276,7 @@ class CheckoutFlow
         $fee = $this->fee($data['delivery_method']);
         $tax = (int) round($cart['subtotal_cents'] * (float) config('shop.tax_rate'));
         $items = collect($cart['items'])
-            ->map(fn (array $item) => '• '.e($item['name']).' ('.e($item['variant']).') × '.$item['qty'].' = $'.$item['line_total'])
+            ->map(fn (array $item) => '• '.e($item['name']).' ('.e($item['variant']).') × '.$item['qty'].' = '.\App\Support\Money::display($item['line_total']))
             ->implode("\n");
 
         $c->send($c->t('checkout.confirm', [
@@ -286,8 +286,8 @@ class CheckoutFlow
             'address' => e(DeliveryAddress::format($this->addressParts($data))),
             'delivery' => e(Labels::delivery($data['delivery_method'])),
             'payment' => e(Labels::payment($data['payment_method'])),
-            'fee' => Money::format($fee),
-            'total' => Money::format($cart['subtotal_cents'] + $tax + $fee),
+            'fee' => \App\Support\Money::display(Money::format($fee)),
+            'total' => \App\Support\Money::display(Money::format($cart['subtotal_cents'] + $tax + $fee)),
         ]), ['inline_keyboard' => [[
             $c->button($c->t('checkout.place'), 'co:place'),
             $c->button($c->t('cancel'), 'co:cancel'),

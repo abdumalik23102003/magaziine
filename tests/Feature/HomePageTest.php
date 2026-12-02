@@ -35,11 +35,11 @@ class HomePageTest extends TestCase
     public function test_discounted_variant_final_price_is_calculated(): void
     {
         $variant = ProductVariant::factory()->create([
-            'price' => '10.00',
+            'price' => '10000.00',
             'discount_percentage' => 25,
         ]);
 
-        $this->assertSame('7.50', $variant->final_price);
+        $this->assertSame('7500.00', $variant->final_price);
         $this->assertTrue($variant->has_discount);
     }
 

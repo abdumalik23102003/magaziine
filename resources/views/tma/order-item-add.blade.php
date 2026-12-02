@@ -7,7 +7,7 @@
         <label class="field"><span>Add an item</span>
             <select name="variant_id" required>
                 @foreach ($addable as $variant)
-                    <option value="{{ $variant->id }}">{{ $variant->product?->name }} — {{ $variant->name }} (${{ $variant->final_price }})</option>
+                    <option value="{{ $variant->id }}">{{ $variant->product?->name }} — {{ $variant->name }} ({{ \App\Support\Money::display($variant->final_price) }})</option>
                 @endforeach
             </select>
         </label>

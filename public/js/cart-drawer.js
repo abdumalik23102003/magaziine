@@ -24,7 +24,7 @@
     const tag = i.discount > 0
       ? `<span class="inline-flex text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent-lime/15 text-accent-lime border border-accent-lime/30">-${i.discount}%</span>`
       : '<span class="inline-flex text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">In stock</span>';
-    const old = i.old_price ? `<span class="text-[11px] text-zinc-500 line-through ml-1">$${e(i.old_price)}</span>` : '';
+    const old = i.old_price ? `<span class="text-[11px] text-zinc-500 line-through ml-1">${window.FM_money(i.old_price)}</span>` : '';
     return `
       <div class="cart-item group relative p-4 rounded-2xl bg-surface-obsidian/75 border border-white/10 hover:border-primary/40 transition-all" data-variant-id="${i.id}">
         <div class="flex items-start gap-4">
@@ -32,14 +32,14 @@
           <div class="flex-1 min-w-0 pr-6">
             <div class="flex items-center gap-2 mb-1">${tag}<span class="text-[10px] text-zinc-400 font-mono truncate">${e(i.variant)}</span></div>
             <a href="${e(i.url)}" class="block font-display font-bold text-sm text-text-crisp truncate hover:text-primary transition-colors">${e(i.name)}</a>
-            <p class="text-xs text-text-muted mt-0.5">$${e(i.price)}${old}</p>
+            <p class="text-xs text-text-muted mt-0.5">${window.FM_money(i.price)}${old}</p>
             <div class="flex items-center justify-between mt-3">
               <div class="inline-flex items-center rounded-lg bg-surface-carbon border border-border-glass p-0.5">
                 <button type="button" class="cart-step w-6 h-6 rounded flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/5 text-xs" data-delta="-1" aria-label="Decrease"><i class="bi bi-dash"></i></button>
                 <span class="w-7 text-center font-mono font-bold text-xs text-text-crisp">${i.qty}</span>
                 <button type="button" class="cart-step w-6 h-6 rounded flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/5 text-xs" data-delta="1" aria-label="Increase"><i class="bi bi-plus"></i></button>
               </div>
-              <div class="font-display font-black text-sm text-text-crisp">$${e(i.line_total)}</div>
+              <div class="font-display font-black text-sm text-text-crisp">${window.FM_money(i.line_total)}</div>
             </div>
           </div>
         </div>
@@ -60,16 +60,16 @@
     clearBtn.classList.toggle('pointer-events-none', empty);
 
     $('cart-drawer-count').textContent = `${state.count} ${state.count === 1 ? 'item' : 'items'}`;
-    $('cart-subtotal').textContent = '$' + (state.subtotal || '0.00');
-    $('cart-tax').textContent = '$' + (state.tax || '0.00');
+    $('cart-subtotal').textContent = window.FM_money(state.subtotal);
+    $('cart-tax').textContent = window.FM_money(state.tax);
     $('cart-tax-row').classList.toggle('hidden', !state.tax_rate);
-    $('cart-total-value').textContent = '$' + (state.total || '0.00');
-    $('cart-checkout-label').textContent = `Proceed to Checkout ($${state.total || '0.00'})`;
+    $('cart-total-value').textContent = window.FM_money(state.total);
+    $('cart-checkout-label').textContent = `Proceed to Checkout (${window.FM_money(state.total)})`;
     $('cart-progress-bar').style.width = (state.progress || 0) + '%';
     $('cart-delivery-text').textContent = state.qualifies || empty
-      ? (empty ? `Free delivery from $${state.free_from}` : 'Free delivery unlocked!')
-      : `Add $${state.remaining} more for free delivery`;
-    $('cart-delivery-value').textContent = state.qualifies ? 'FREE' : 'at checkout';
+      ? (empty ? `Free delivery from ${window.FM_money(state.free_from)}` : 'Free delivery unlocked!')
+      : `Add ${window.FM_money(state.remaining)} more for free delivery`;
+    $('cart-delivery-value').textContent = state.qualifies ? ((window.FM_CURRENCY || {}).free || 'FREE') : 'at checkout';
 
     if (badge) {
       badge.textContent = state.count;

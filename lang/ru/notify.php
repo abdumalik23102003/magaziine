@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'order_placed' => "✅ <b>Заказ :number принят</b>\n\n:items\n\n💰 Итого: <b>$:total</b>\n📍 :address\n\nМы сообщим здесь, когда статус изменится.",
+    'order_placed' => "✅ <b>Заказ :number принят</b>\n\n:items\n\n💰 Итого: <b>:total</b>\n📍 :address\n\nМы сообщим здесь, когда статус изменится.",
     'status' => [
         'pending' => '🕒 Заказ <b>:number</b> снова в очереди.',
         'confirmed' => '✅ Заказ <b>:number</b> подтверждён.',
@@ -11,7 +11,7 @@ return [
         'arrived' => '📍 Курьер прибыл с заказом <b>:number</b>.',
         'delivered' => '🎉 Заказ <b>:number</b> доставлен. Спасибо за покупку!',
         'failed' => '⚠️ Заказ <b>:number</b> не удалось доставить. Оператор свяжется с вами.',
-        'cancelled' => '❌ Заказ <b>:number</b> отменён ($:total).',
+        'cancelled' => '❌ Заказ <b>:number</b> отменён (:total).',
     ],
     'courier_order_available' => "🔔 Новый заказ: <b>:number</b>\n📍 :address\n💵 К оплате: :total\nСмотрите во вкладке \"Открытые\" в приложении курьера.",
     'courier_order_cancelled' => "❌ Заказ <b>:number</b> отменён. Не доставляйте его.",

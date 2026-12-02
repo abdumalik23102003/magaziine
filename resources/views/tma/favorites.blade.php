@@ -24,7 +24,7 @@
             </div>
             <div class="grow">
                 <a href="{{ route('tma.products.show', $slugs[$item['id']]) }}"><b>{{ $item['name'] }}</b></a>
-                <div class="muted small">{{ $item['variant'] }} &middot; ${{ $item['price'] }}</div>
+                <div class="muted small">{{ $item['variant'] }} &middot; {{ \App\Support\Money::display($item['price']) }}</div>
                 <div class="stepper">
                     @if ($item['variant_id'])
                         <form method="POST" action="{{ route('cart.items.store') }}" data-ajax>

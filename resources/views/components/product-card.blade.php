@@ -52,9 +52,9 @@
 
     <div class="mt-auto pt-4 border-t border-border-glass flex items-center justify-between gap-2">
         <div class="flex items-baseline gap-1 font-display shrink-0">
-            <span class="text-xl font-black text-text-crisp">${{ $price }}</span>
+            <span class="text-xl font-black text-text-crisp">{{ \App\Support\Money::display($price) }}</span>
             @if ($oldPrice)
-                <span class="text-xs text-zinc-500 line-through">${{ $oldPrice }}</span>
+                <span class="text-xs text-zinc-500 line-through">{{ \App\Support\Money::display($oldPrice) }}</span>
             @endif
         </div>
 

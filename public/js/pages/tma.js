@@ -162,7 +162,7 @@
     const render = () => {
       const picked = document.querySelector('input[name="delivery_method"]:checked');
       const fee = picked ? parseFloat(picked.dataset.fee || '0') : 0;
-      total.textContent = '$' + (parseFloat(total.dataset.base) + fee).toFixed(2);
+      total.textContent = window.FM_money(parseFloat(total.dataset.base) + fee);
     };
     document.querySelectorAll('input[name="delivery_method"]').forEach((r) => r.addEventListener('change', render));
     render();

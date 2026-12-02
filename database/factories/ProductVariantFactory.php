@@ -13,7 +13,7 @@ class ProductVariantFactory extends Factory
             'product_id' => Product::factory(),
             'sku' => fake()->unique()->bothify('SKU-#####'),
             'name' => fake()->randomElement(['500 g', '1 kg', '2 kg', '1 pcs']),
-            'price' => fake()->randomFloat(2, 1, 50),
+            'price' => fake()->numberBetween(10, 300) * 500,
             'discount_percentage' => fake()->optional(0.3)->numberBetween(5, 40),
             'stock' => fake()->randomFloat(3, 0, 200),
             'is_active' => true,

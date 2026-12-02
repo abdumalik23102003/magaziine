@@ -28,7 +28,7 @@ class TelegramNotifier
         $this->send($user, __('notify.order_placed', [
             'number' => $order->number,
             'items' => $lines,
-            'total' => $order->total_price,
+            'total' => \App\Support\Money::display($order->total_price),
             'address' => e((string) $order->address),
         ], $locale), $this->orderButtons($order, $locale));
     }
@@ -56,7 +56,7 @@ class TelegramNotifier
 
         $this->send($user, __('notify.status.'.$order->status->value, [
             'number' => $order->number,
-            'total' => $order->total_price,
+            'total' => \App\Support\Money::display($order->total_price),
         ], $locale).$this->statusDetails($timeline, $locale), $markup);
     }
 

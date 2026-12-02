@@ -7,7 +7,7 @@
             <span class="px-2 py-0.5 rounded-full border text-[10px] font-mono font-bold uppercase tracking-wider {{ $order->status->badgeClass() }}">{{ $order->status->label() }}</span>
         </div>
         <p class="mt-1 text-xs font-mono text-text-muted">
-            {{ $order->created_at->format('d M Y, H:i') }} &middot; {{ $order->items_count }} {{ $order->items_count == 1 ? 'item' : 'items' }} &middot; <span class="text-text-crisp font-bold">${{ $order->total_price }}</span>
+            {{ $order->created_at->format('d M Y, H:i') }} &middot; {{ $order->items_count }} {{ $order->items_count == 1 ? 'item' : 'items' }} &middot; <span class="text-text-crisp font-bold">{{ \App\Support\Money::display($order->total_price) }}</span>
         </p>
     </div>
     <div class="flex items-center gap-2 shrink-0">

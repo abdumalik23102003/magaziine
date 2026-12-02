@@ -67,6 +67,8 @@
         };
     </script>
 
+    <script>window.FM_CURRENCY = {suffix: @json(\App\Support\Money::suffix()), free: @json(__('money.free'))};</script>
+    <script src="{{ asset('js/money.js') }}"></script>
     <script src="{{ asset('js/core.js') }}"></script>
     <script src="{{ asset('js/cart-drawer.js') }}"></script>
     <script src="{{ asset('js/wishlist-drawer.js') }}"></script>

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'order_placed' => "✅ <b>Buyurtma :number qabul qilindi</b>\n\n:items\n\n💰 Jami: <b>$:total</b>\n📍 :address\n\nHolati o'zgarsa shu yerga xabar beramiz.",
+    'order_placed' => "✅ <b>Buyurtma :number qabul qilindi</b>\n\n:items\n\n💰 Jami: <b>:total</b>\n📍 :address\n\nHolati o'zgarsa shu yerga xabar beramiz.",
     'status' => [
         'pending' => '🕒 Buyurtma <b>:number</b> navbatga qaytarildi.',
         'confirmed' => '✅ Buyurtma <b>:number</b> tasdiqlandi.',
@@ -11,7 +11,7 @@ return [
         'arrived' => '📍 Kuryer buyurtma <b>:number</b> bilan manzilingizga yetib keldi.',
         'delivered' => '🎉 Buyurtma <b>:number</b> yetkazildi. Xaridingiz uchun rahmat!',
         'failed' => '⚠️ Buyurtma <b>:number</b> yetkazilmadi. Operator siz bilan bog\'lanadi.',
-        'cancelled' => '❌ Buyurtma <b>:number</b> bekor qilindi ($:total).',
+        'cancelled' => '❌ Buyurtma <b>:number</b> bekor qilindi (:total).',
     ],
     'courier_order_available' => "🔔 Yangi buyurtma: <b>:number</b>\n📍 :address\n💵 Olinadigan summa: :total\nKuryer ilovasida \"Ochiq\" bo'limida ko'ring.",
     'courier_order_cancelled' => "❌ <b>:number</b> buyurtmasi bekor qilindi. Uni endi yetkazmang.",

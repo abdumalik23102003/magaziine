@@ -34,7 +34,7 @@ class VariantsRelationManager extends RelationManager
                     ->required()
                     ->numeric()
                     ->minValue(0)
-                    ->prefix('$'),
+                    ->suffix(\App\Support\Money::suffix()),
                 TextInput::make('discount_percentage')
                     ->numeric()
                     ->integer()
@@ -62,7 +62,7 @@ class VariantsRelationManager extends RelationManager
                 TextColumn::make('name')
                     ->searchable(),
                 TextColumn::make('price')
-                    ->money('USD')
+                    ->formatStateUsing(fn ($state): string => \App\Support\Money::display($state))
                     ->sortable(),
                 TextColumn::make('discount_percentage')
                     ->label('Discount')
