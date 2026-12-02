@@ -55,5 +55,36 @@
                 <p class="pos-muted">Hech kim topilmadi.</p>
             @endforelse
         </section>
+
+        <section class="pos-panel" wire:poll.5s>
+            <div class="pos-panel-head">
+                <div>
+                    <h2 class="pos-h2">Bot xabarlari jurnali</h2>
+                    <p class="pos-muted">
+                        @if (config('qa.fake_telegram'))
+                            Botdan chiqqan xabarlar haqiqiy Telegramga ketmaydi, shu yerda ko'rinadi (har 5 soniyada yangilanadi).
+                        @else
+                            QA_FAKE_TELEGRAM o'chiq: xabarlar haqiqiy Telegramga ketadi va bu yerda ko'rinmaydi.
+                        @endif
+                    </p>
+                </div>
+                <button type="button" class="pos-btn pos-btn-ghost" wire:click="clearOutbox" wire:confirm="Jurnal tozalanadi. Davom etamizmi?">Tozalash</button>
+            </div>
+
+            @forelse ($this->outbox as $message)
+                <div class="pos-courier" wire:key="qa-msg-{{ $message['id'] }}">
+                    <div class="pos-courier-info">
+                        <b>{{ $message['to'] }}</b>
+                        <span class="pos-muted">{{ $message['at'] }} · {{ $message['method'] }}</span>
+                        <div style="white-space:pre-wrap">{{ $message['text'] }}</div>
+                        @if ($message['buttons'] !== [])
+                            <span class="pos-muted">Tugmalar: {{ implode(' | ', $message['buttons']) }}</span>
+                        @endif
+                    </div>
+                </div>
+            @empty
+                <p class="pos-muted">Hozircha xabar yo'q.</p>
+            @endforelse
+        </section>
     </div>
 </x-filament-panels::page>

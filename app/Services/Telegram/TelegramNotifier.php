@@ -140,7 +140,7 @@ class TelegramNotifier
     /** @param  array<string, mixed>  $markup */
     public function send(User $user, string $text, array $markup = []): void
     {
-        if ($user->telegram_id === null || ! $this->api->configured()) {
+        if ($user->telegram_id === null || ! $this->api->canSend()) {
             return;
         }
 

@@ -106,6 +106,9 @@ class CourierOrderService
             if ($order->status !== OrderStatus::Ready) {
                 $this->throwError('not_available');
             }
+            if ((int) $order->user_id === (int) $locked->user_id) {
+                $this->throwError('own_order');
+            }
 
             $order->forceFill([
                 'courier_id' => $locked->id,

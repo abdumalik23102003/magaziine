@@ -2,6 +2,8 @@
 
 namespace App\Services\Telegram;
 
+use App\Models\QaMessage;
+use App\Support\Qa;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -25,6 +27,10 @@ class BotApi
      */
     public function call(string $method, array $params = [], int $timeout = 10): array
     {
+        if ($this->fake()) {
+            return $this->fakeCall($method, $params);
+        }
+
         if (! $this->configured()) {
             return ['ok' => false, 'description' => 'TELEGRAM_BOT_TOKEN is not set.'];
         }
@@ -79,6 +85,13 @@ class BotApi
      */
     public function sendPhoto(int|string $chatId, string $contents, string $filename, string $caption, array $markup = []): array
     {
+        if ($this->fake()) {
+            return $this->fakeCall('sendPhoto', [
+                'chat_id' => $chatId,
+                'caption' => '[rasm: '.$filename.'] '.$caption,
+            ] + ($markup === [] ? [] : ['reply_markup' => $markup]));
+        }
+
         if (! $this->configured()) {
             return ['ok' => false, 'description' => 'TELEGRAM_BOT_TOKEN is not set.'];
         }
@@ -122,6 +135,50 @@ class BotApi
         $body = $response->successful() ? $response->body() : '';
 
         return $body !== '' && strlen($body) <= $maxBytes ? $body : null;
+    }
+
+    /** Xabar yuborish mumkinmi: token bor yoki QA fake rejimi yoqilgan. */
+    public function canSend(): bool
+    {
+        return $this->fake() || $this->configured();
+    }
+
+    /** QA yoqilgan va fake bayrog'i yoniq: haqiqiy HTTP so'rov yuborilmaydi. */
+    public function fake(): bool
+    {
+        return Qa::enabled() && (bool) config('qa.fake_telegram');
+    }
+
+    /**
+     * Fake rejim: xabar qa_outbox ga yoziladi, javob haqiqiy kabi. Xabar bo'lmagan chaqiruvlar (getFile, setMyCommands...) jimgina ok.
+     *
+     * @param  array<string, mixed>  $params
+     * @return array<string, mixed>
+     */
+    private function fakeCall(string $method, array $params): array
+    {
+        $isMessage = isset($params['chat_id']) && (str_starts_with($method, 'send') || str_starts_with($method, 'edit'));
+        if (! $isMessage) {
+            return ['ok' => true, 'result' => true];
+        }
+
+        $text = $params['text'] ?? $params['caption'] ?? null;
+
+        try {
+            $message = QaMessage::query()->create([
+                'chat_id' => (string) $params['chat_id'],
+                'method' => $method,
+                'text' => $text === null ? null : (string) $text,
+                'markup' => is_array($params['reply_markup'] ?? null) ? $params['reply_markup'] : null,
+            ]);
+        } catch (\Throwable $e) {
+            // Jurnal yozilmasa ham asosiy jarayon (buyurtma holati) to'xtamasin.
+            Log::warning('QA outbox yozilmadi: '.$e->getMessage());
+
+            return ['ok' => true, 'result' => ['message_id' => 0]];
+        }
+
+        return ['ok' => true, 'result' => ['message_id' => $message->id]];
     }
 
     private function token(): string

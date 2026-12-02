@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Enums\CourierVehicle;
 use App\Enums\UserRole;
+use App\Models\QaMessage;
 use App\Models\User;
 use App\Services\CourierService;
 use App\Services\QaImpersonation;
@@ -53,6 +54,41 @@ class QaCenter extends Page
         }
 
         return $query->orderBy('name')->limit(40)->get();
+    }
+
+    /**
+     * Botdan chiqqan (fake) xabarlar: kimga va nima.
+     *
+     * @return Collection<int, array{id: int, at: ?string, to: string, method: string, text: string, buttons: list<string>}>
+     */
+    #[Computed]
+    public function outbox(): Collection
+    {
+        $messages = QaMessage::query()->latest('id')->limit(40)->get();
+
+        $users = $messages->isEmpty() ? collect() : User::query()
+            ->whereIn('telegram_id', $messages->pluck('chat_id')->all())
+            ->get(['id', 'name', 'telegram_id'])
+            ->keyBy(fn (User $user): string => (string) $user->telegram_id);
+
+        return $messages->map(fn (QaMessage $message): array => [
+            'id' => $message->id,
+            'at' => $message->created_at?->format('H:i:s'),
+            'to' => $users->get($message->chat_id)?->name ?? 'chat '.$message->chat_id,
+            'method' => $message->method,
+            'text' => $message->plainText(),
+            'buttons' => $message->buttonLabels(),
+        ]);
+    }
+
+    public function clearOutbox(): void
+    {
+        abort_unless(static::canAccess(), 403);
+
+        QaMessage::query()->delete();
+        unset($this->outbox);
+
+        Notification::make()->success()->title('Xabarlar jurnali tozalandi')->send();
     }
 
     /** Shu brauzerda ochadi: admin "Chiqish" bosganda parolsiz qaytadi. */

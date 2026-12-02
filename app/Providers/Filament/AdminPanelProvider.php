@@ -35,6 +35,7 @@ class AdminPanelProvider extends PanelProvider
             ->maxContentWidth('full')
             ->navigation(fn (\Filament\Navigation\NavigationBuilder $builder): \Filament\Navigation\NavigationBuilder => \App\Filament\AdminNavigation::build($builder))
             ->renderHook(\Filament\View\PanelsRenderHook::HEAD_END, fn () => view('filament.partials.panel-theme'))
+            ->renderHook(\Filament\View\PanelsRenderHook::BODY_END, fn () => view('partials.live'))
             ->userMenuItems([
                 Action::make('site-settings')
                     ->label('Settings & profile photo')

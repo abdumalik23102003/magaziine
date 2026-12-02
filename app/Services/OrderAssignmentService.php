@@ -80,6 +80,10 @@ class OrderAssignmentService
                 $this->fail('reason', 'Kuryerni almashtirish sababini yozing.');
             }
 
+            if ((int) $locked->user_id === (int) $target->user_id) {
+                $this->fail('courier', "Kuryer o'z buyurtmasiga biriktirilmaydi.");
+            }
+
             $this->checkCourier($target, $locked);
             $note = $reason ?? 'Courier #'.$target->id;
 

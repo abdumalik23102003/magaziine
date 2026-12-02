@@ -44,6 +44,7 @@ return [
         'bad_step' => "Bu qadamni bu holatda bosib bo'lmaydi.",
         'code_mismatch' => "Topshirish kodi noto'g'ri.",
         'bad_reason' => "Sabab noto'g'ri.",
+        'own_order' => "O'zingizning buyurtmangizni ola olmaysiz.",
 
         'blocked' => "Kuryerlik profilingiz bloklangan.",
         'shift_on' => 'Smena allaqachon boshlangan.',

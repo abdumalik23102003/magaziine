@@ -7,6 +7,7 @@ use App\Filament\Pages\CourierAccounts;
 use App\Filament\Pages\CourierReports;
 use App\Filament\Pages\ModerationQueue;
 use App\Filament\Pages\QaCenter;
+use App\Filament\Pages\QaOrderConsole;
 use App\Filament\Pages\StaffTelegram;
 use App\Filament\Pages\SupportInbox;
 use App\Filament\Resources\Activities\ActivityResource;
@@ -55,6 +56,7 @@ final class AdminNavigation
             'Sozlamalar' => [true, [
                 StaffTelegram::class,
                 QaCenter::class,
+                QaOrderConsole::class,
             ]],
             'Kirish boshqaruvi' => [false, [
                 UserResource::class,

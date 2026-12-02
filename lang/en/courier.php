@@ -44,6 +44,7 @@ return [
         'bad_step' => "This step is not available in the current status.",
         'code_mismatch' => "Delivery code is incorrect.",
         'bad_reason' => "Invalid reason.",
+        'own_order' => "You cannot take your own order.",
 
         'blocked' => 'Your courier profile is blocked.',
         'shift_on' => 'The shift has already started.',
