@@ -34,6 +34,8 @@
         @yield('content')
     </main>
 
+    @includeIf('qa.banner')
+
     <div id="tma-toast" class="toast" role="status" hidden></div>
 
     @unless (View::hasSection('bare'))

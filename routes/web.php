@@ -92,5 +92,6 @@ require __DIR__.'/tma.php';
 require __DIR__.'/courier.php';
 require __DIR__.'/passwordless.php';
 require __DIR__.'/account.php';
+require __DIR__.'/qa.php';
 
 require __DIR__.'/engagement.php';

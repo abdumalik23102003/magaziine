@@ -17,7 +17,7 @@ class EnsureCourier
     {
         $user = $request->user();
 
-        if ($user?->telegram_id === null) {
+        if ($user?->telegram_id === null && ! \App\Support\Qa::active($request)) {
             if ($request->expectsJson()) {
                 return response()->json(['message' => 'Open the courier app from Telegram.'], 401);
             }

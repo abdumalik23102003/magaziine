@@ -11,7 +11,7 @@ class EnsureTelegramUser
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if ($request->user()?->telegram_id === null) {
+        if ($request->user()?->telegram_id === null && ! \App\Support\Qa::active($request)) {
             if ($request->expectsJson()) {
                 return response()->json(['message' => 'Open the shop from Telegram.'], 401);
             }
