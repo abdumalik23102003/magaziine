@@ -21,3 +21,18 @@
 .cr-order .btn.cr-step { width: 100%; margin-top: .5rem; }
 .cr-items { list-style: none; padding: 0; margin: 0 0 .5rem 0; }
 .cr-item { display: flex; justify-content: space-between; padding: .3rem 0; border-bottom: 1px dashed rgba(255,255,255,.08); }
+
+/* [u-tu3] Kuryer ilovasi: joriy buyurtma, katta qadam tugmasi, kamida 48px tugmalar */
+.page .btn { min-height: 3rem; }
+.cr-now { border-color: rgb(var(--glow) / .55); }
+.cr-now .cr-addr { display: block; margin: .35rem 0 .6rem; font-size: 1.3rem; font-weight: 800; line-height: 1.3; color: inherit; text-decoration: none; }
+.cr-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .5rem; margin: .75rem 0; }
+.cr-tools .btn { width: 100%; }
+.cr-next { display: block; margin: .5rem 0 .3rem; }
+.cr-step { min-height: 3.5rem; }
+.cr-stepbar { position: sticky; bottom: calc(5.5rem + env(safe-area-inset-bottom)); z-index: 5; }
+.cr-sub { margin: 1rem 0 .5rem; font-size: 1rem; }
+.cr-order-link { display: block; color: inherit; text-decoration: none; }
+.cr-item-wrap { flex-wrap: wrap; gap: .4rem; align-items: center; }
+.cr-inline { margin: 0; display: flex; gap: .25rem; }
+.cr-item select { min-height: 3rem; }

@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
+use App\Filament\Pages\Concerns\BuildsCashierQueue;
 use App\Filament\Pages\Concerns\ConfirmsCashierPayment;
 use App\Filament\Pages\Concerns\FiltersCashierOrders;
 use App\Filament\Pages\Concerns\HandlesCashierActions;
@@ -23,6 +24,7 @@ use Livewire\Attributes\Computed;
 /** Kassa terminali: ko'rsatkichlar, kuryerlar stoykasi, buyurtmalar va jonli lenta. Admin va moderator. */
 class Cashier extends Page
 {
+    use BuildsCashierQueue;
     use ConfirmsCashierPayment;
     use FiltersCashierOrders;
     use HandlesCashierActions;
@@ -177,6 +179,6 @@ class Cashier extends Page
 
     protected function forgetOrders(): void
     {
-        unset($this->orders, $this->recent, $this->counts, $this->stats, $this->standRows);
+        unset($this->orders, $this->recent, $this->counts, $this->stats, $this->standRows, $this->queue);
     }
 }

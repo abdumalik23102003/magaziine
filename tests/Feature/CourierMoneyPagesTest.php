@@ -70,10 +70,11 @@ class CourierMoneyPagesTest extends TestCase
         $this->delivered($courier, '60.00');
 
         Livewire::actingAs(User::factory()->moderator()->create())->test(Cashier::class)
+            ->set('section', 'money')
             ->assertOk()
             ->assertSee('Kuryerlar qarzi')
             ->assertSee('Tasdiq kutmoqda')
-            ->assertSee('Kuryerlar stoykasi');
+            ->assertSee(__('ux_cashier.money.stand_title'));
 
         $stats = app(CourierBalances::class)->cashierStats();
         $this->assertSame('75.00', $stats['debt']);
