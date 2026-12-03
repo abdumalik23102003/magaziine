@@ -10,7 +10,7 @@
 <div data-live-region="main" style="display:contents" data-live-channel="courier.{{ request()->attributes->get('courier')?->id }}" data-live-match="{{ $order->id }}">
 <div class="panel">
     <div class="row"><span class="muted">{{ __('courier.card.order') }}</span><b>{{ \App\Support\CourierText::orderNumber($order) }}</b></div>
-    <div class="row"><span class="muted">{{ __('courier.card.status') }}</span><b>{{ __('courier.status.'.$order->status->value) }}</b></div>
+    <div class="row"><span class="muted">{{ __('courier.card.status') }}</span><b class="status status-{{ $order->status->value }}">{{ $order->status->label() }}</b></div>
     <div class="row"><span class="muted">{{ __('courier.card.customer') }}</span><b>{{ $order->customer_name }}</b></div>
     @if ($order->phone)
         <div class="row"><span class="muted">{{ __('courier.card.phone') }}</span><span>{{ $order->phone }}</span></div>

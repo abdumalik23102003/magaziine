@@ -33,7 +33,7 @@ class OrderScreen
 
         $rows = $c->user->orders()->latest('id')->skip(($page - 1) * self::PER_PAGE)->take(self::PER_PAGE)->get()
             ->map(fn (Order $order) => [$c->button(
-                "{$order->number} · ".\App\Support\Money::display($order->total_price).' · '.$c->t('status.'.$order->status->value),
+                "{$order->number} · ".\App\Support\Money::display($order->total_price).' · '.$order->status->icon().' '.$order->status->label(),
                 'o:'.$order->id,
             )])
             ->all();
@@ -61,7 +61,7 @@ class OrderScreen
         }
 
         $lines = [
-            "<b>{$order->number}</b> — ".$c->t('status.'.$order->status->value),
+            "<b>{$order->number}</b> — ".$order->status->icon().' '.$order->status->label(),
             $order->created_at->setTimezone((string) config('support.hours.timezone', 'Asia/Tashkent'))->format('d.m.Y H:i'),
             '',
         ];

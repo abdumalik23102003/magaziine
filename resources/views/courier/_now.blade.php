@@ -9,7 +9,7 @@
 <div class="panel cr-now">
     <div class="row">
         <b>{{ \App\Support\CourierText::orderNumber($order) }}</b>
-        <span class="muted small">{{ __('courier.status.'.$order->status->value) }}</span>
+        <span class="small status status-{{ $order->status->value }}">{{ $order->status->label() }}</span>
     </div>
 
     <a class="cr-addr" href="{{ url('/courier/orders/'.$order->id) }}">{{ $order->address ?: '—' }}</a>

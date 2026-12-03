@@ -1,6 +1,7 @@
 <x-filament-panels::page>
     @include('filament.partials.pos-styles')
     @include('filament.partials.pos-queue-styles')
+    @include('partials.first-run', ['role' => 'cashier'])
 
     @php
         $stats = $this->stats;

@@ -11,8 +11,8 @@ Har sessiya: umumiy qoidalar (1-bo'lim) + kerakli faza/topshirish yozuvi. Kod `c
 | S (so'm) | tayyor | `s1-t1..t5` |
 | F1 (test rejimi) | tayyor | `f1-a..f`, QA markazi |
 | **B (botda rollar)** | **tayyor** | B1 `f-b1-botmode.sh`, B2 `f-b2-courier-screen.sh`, B3-B5 `f-b3-b5-finish.sh` (`BotChatSync`, `CourierBotObserver`, xabar tugmalari, `/courier/mode` va `/tma/mode`, `CourierModeTest`) |
-| **U (kassa/kuryer UX)** | **jarayonda** | Tafsilot pastda: "FAZA U: holat" |
-| F0 (xarita, demo) | boshlanmagan | U dan keyin |
+| **U (kassa/kuryer UX)** | **tayyor** | TU.1-TU.5 skriptlari yozilgan, tafsilot pastda: "FAZA U: holat" |
+| **F0 (xarita, demo)** | **tayyor (hujjat)** | `f0-hujjatlar.sh`: `docs/FEATURES.md`, `docs/ROLES.md`, `docs/DEMO.md` |
 | M, F3, G, F4, L | boshlanmagan | |
 | F2 (jonli panel) | qisman | T2.1, T2.3, T2.6 tayyor; T2.2 da `OrderPlaced`, `OrderStatusChanged` bor, `CourierShiftChanged` va `PaymentCollected` yo'q; T2.4 kanban va T2.5 kuryerlar ro'yxati yo'q. F2 qoldig'i F3 va G dan keyin |
 | D, R, F5, F6, F7 | boshlanmagan | |
@@ -36,9 +36,16 @@ TZ dan tashqari bajarilgan: jonli support chat (`f2-d`), production tayyorgarlig
 | TU.1 UX audit | tayyor | `docs/ux-audit.md`, `u-tu1-audit.sh` |
 | TU.2 Kassa: "Nima qilish kerak" navbati | tayyor | `u-tu2-kassa.sh` |
 | TU.3 Kuryer ilovasi: bitta joriy buyurtma | tayyor | `u-tu3-kuryer.sh` |
-| TU.4 Holat so'zlari/ranglari yagona, bo'sh holatlar | keyingi | |
-| TU.5 Birinchi kirish ko'rsatmasi | boshlanmagan | |
+| TU.4 Holat so'zlari/ranglari yagona, bo'sh holatlar | tayyor | `u-tu4-holat.sh` (`lang/*/status.php`, `OrderStatus::label()/icon()`, `StatusUnifiedTest`) |
+| TU.5 Birinchi kirish ko'rsatmasi | tayyor | `u-tu5-yoriqnoma.sh` (`partials/first-run`, `lang/*/ux_guide.php`, `FirstRunGuideTest`) |
 
-Keyingi qadam: TU.4 (holat nomlari va ranglari, bo'sh holatlar), so'ng TU.5. FAZA U tugagach F0.
+FAZA U tugadi, F0 hujjatlari yozildi. Keyingi: 2-guruh, FAZA M (kuryer qarzi va ish haqi qoidasi).
 Skriptlar yozilgan, lekin muallif testlarni yurgizib tasdiqlamaguncha "tayyor" faqat kod yozilganini bildiradi.
 <!-- faza-u:end -->
+
+<!-- ochiq-masalalar:start -->
+## Ochiq masalalar
+
+- Kassa qidiruvi (`FiltersCashierOrders`): raqamli qidiruv buyurtma ID bilan birga telefon raqamini ham qidiradi (masalan `44` telefonida `44` bor boshqa buyurtma ham chiqadi). Tuzatish kechiktirilgan, test o'zgartirilmaydi, `CourierMoneyPagesTest` 8/8 o'tgan.
+- Muallif testlarni yurgizib tasdiqlamaguncha "tayyor" faqat kod yozilganini bildiradi.
+<!-- ochiq-masalalar:end -->

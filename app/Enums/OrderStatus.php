@@ -31,6 +31,29 @@ enum OrderStatus: string implements HasColor, HasLabel
 
     public function label(): string
     {
+        return (string) __('status.'.$this->value);
+    }
+
+    /** Bot uchun belgi (rang o'rnida): Telegramda CSS yo'q. */
+    public function icon(): string
+    {
+        return match ($this) {
+            self::Pending => '🕒',
+            self::Confirmed => '✅',
+            self::Preparing => '👨‍🍳',
+            self::Ready => '📦',
+            self::Assigned => '🛵',
+            self::OnTheWay => '🚚',
+            self::Arrived => '📍',
+            self::Delivered, self::Completed => '✅',
+            self::Cancelled => '❌',
+            self::Failed => '⚠️',
+        };
+    }
+
+    /** Eski ingliz nomlari: faqat ma'lumot uchun, yagona manba status.php (lang papkasida). */
+    private function legacyLabel(): string
+    {
         return match ($this) {
             self::Pending => 'Pending',
             self::Confirmed => 'Confirmed',
@@ -55,7 +78,7 @@ enum OrderStatus: string implements HasColor, HasLabel
     {
         return match ($this) {
             self::Pending, self::Arrived => 'warning',
-            self::Confirmed, self::Preparing => 'info',
+            self::Confirmed, self::Preparing, self::Ready => 'info',
             self::Ready, self::Assigned, self::OnTheWay => 'primary',
             self::Delivered, self::Completed => 'success',
             self::Cancelled, self::Failed => 'danger',

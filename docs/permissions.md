@@ -1,5 +1,7 @@
 # Rollar va ruxsatlar (1-faza)
 
+> Eslatma (2026-12-03): bu hujjat faqat 1-faza va hamkor uchun. Joriy to'liq jadval (kuryer, kassa, support, QA): [ROLES.md](ROLES.md).
+
 | Resurs | admin | moderator | operator | partner | customer |
 |---|---|---|---|---|---|
 | Product | hammasi | ko'rish, approve, reject | - | faqat o'z brendi: CRUD | - |

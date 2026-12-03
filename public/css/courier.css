@@ -36,3 +36,12 @@
 .cr-item-wrap { flex-wrap: wrap; gap: .4rem; align-items: center; }
 .cr-inline { margin: 0; display: flex; gap: .25rem; }
 .cr-item select { min-height: 3rem; }
+
+/* status-yagona: tma.css bilan bir xil ranglar */
+.status { font-weight: 700; }
+.status-pending { color: #d99a00; }
+.status-confirmed, .status-preparing, .status-ready { color: #3b9eff; }
+.status-assigned, .status-on_the_way { color: #6c7bff; }
+.status-arrived { color: #e07b00; }
+.status-delivered, .status-completed { color: #2fb36b; }
+.status-failed, .status-cancelled { color: #e5484d; }

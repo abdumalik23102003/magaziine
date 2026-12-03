@@ -35,6 +35,9 @@
     </main>
 
     @includeIf('qa.banner')
+    @auth
+        @include('partials.first-run', ['role' => 'courier'])
+    @endauth
 
     <div id="tma-toast" class="toast" role="status" hidden></div>
 

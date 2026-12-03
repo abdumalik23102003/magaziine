@@ -54,7 +54,7 @@ class OrderController extends Controller
         $updated = $this->orders->advance($request->attributes->get('courier'), $order);
 
         return back()->with('status', __('courier.step.done', [
-            'status' => __('courier.status.'.$updated->status->value),
+            'status' => $updated->status->label(),
         ]));
     }
 

@@ -2,7 +2,7 @@
     <a class="cr-order-link" href="{{ url('/courier/orders/'.$order->id) }}">
         <div class="row">
             <b>{{ \App\Support\CourierText::orderNumber($order) }}</b>
-            <span class="muted small">{{ __('courier.status.'.$order->status->value) }}</span>
+            <span class="small status status-{{ $order->status->value }}">{{ $order->status->label() }}</span>
         </div>
         <div class="row">
             <span class="muted">{{ $order->customer_name }}</span>
