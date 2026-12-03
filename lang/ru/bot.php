@@ -20,6 +20,12 @@ return [
         'cancel' => 'Отмена',
     ],
     'menu' => [
+        'courier_shift' => '🚚 Моя смена',
+        'courier_app' => '🚚 Приложение курьера',
+        'to_courier' => '🚚 Режим курьера',
+        'to_customer' => '🛍 Режим покупателя',
+        'courier_orders' => '📦 Мои доставки',
+        'courier_account' => '👤 Аккаунт курьера',
         'catalog' => '🛍 Каталог',
         'search' => '🔎 Поиск',
         'cart' => '🛒 Корзина',
@@ -28,6 +34,7 @@ return [
         'support' => '💬 Поддержка',
         'profile' => '👤 Профиль',
         'settings' => '⚙️ Настройки',
+        'courier_button' => 'Курьер',
     ],
     'greeting' => [
         'morning' => 'Доброе утро, <b>:name</b>! ☀️',

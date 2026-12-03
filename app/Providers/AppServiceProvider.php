@@ -69,6 +69,7 @@ class AppServiceProvider extends ServiceProvider
         Order::observe(TelegramOrderObserver::class);
         Order::observe(CourierOrderObserver::class);
         Order::observe(OrderLiveObserver::class);
+        \App\Models\Courier::observe(\App\Observers\CourierBotObserver::class);
 
         // Tahrir jurnali (T3.2) bo'lsa, biriktirilgan kuryerga "buyurtma o'zgardi" xabari ketadi.
         foreach (['App\\Models\\OrderEditLog', 'App\\Models\\OrderEdit'] as $editLog) {

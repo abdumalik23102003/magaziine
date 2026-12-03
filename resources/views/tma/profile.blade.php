@@ -20,6 +20,12 @@
 </header>
 
 <a href="{{ route('tma.support') }}" class="btn btn-soft btn-block"><i class="bi bi-chat-dots" aria-hidden="true"></i> Chat with support</a>
+@if ($user->isCourier())
+<form method="POST" action="{{ route('tma.mode') }}" data-once>
+    @csrf
+    <button type="submit" class="btn btn-soft btn-block">{{ __('bot.menu.to_courier') }}</button>
+</form>
+@endif
 
 <h2>Profile photo</h2>
 <div class="panel">

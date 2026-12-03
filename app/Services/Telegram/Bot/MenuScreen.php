@@ -2,14 +2,22 @@
 
 namespace App\Services\Telegram\Bot;
 
+use App\Support\BotMode;
+
 /** Salomlashish, asosiy menyu va oddiy matnga javob. */
 class MenuScreen
 {
-    public function __construct(private CatalogScreen $catalog) {}
+    public function __construct(private CatalogScreen $catalog, private CourierScreen $courier) {}
 
     public function start(BotContext $c): void
     {
         $c->clearState();
+
+        if ($c->mode() === BotMode::COURIER) {
+            $this->courier->panel($c, $this->greeting($c));
+
+            return;
+        }
 
         $c->send($this->greeting($c)."\n\n".$c->t('welcome'), $c->mainKeyboard());
 
@@ -18,6 +26,7 @@ class MenuScreen
             [$c->button($c->t('menu.catalog'), 'cat'), $c->button($c->t('deals'), 'c:d:1')],
             [$c->button($c->t('website'), 'web')],
             $c->staff ? [$c->button($c->t('staff_menu.open'), 'st')] : [],
+            $c->user->isCourier() ? [$c->button($c->t('menu.to_courier'), 'cm:courier')] : [],
         ]));
 
         if ($c->user->isTelegramPlaceholder()) {
@@ -29,7 +38,7 @@ class MenuScreen
 
     public function help(BotContext $c): void
     {
-        $c->send($c->t('help'), $c->mainKeyboard());
+        $c->send($c->t($c->mode() === BotMode::COURIER ? 'help_courier' : 'help'), $c->mainKeyboard());
     }
 
     public function cancel(BotContext $c): void

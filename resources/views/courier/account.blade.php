@@ -55,4 +55,9 @@
         <p class="muted">{{ __('courier_account.empty') }}</p>
     @endforelse
 </div>
+
+<form method="POST" action="{{ route('courier.mode') }}" data-once style="margin-top: 1.25rem">
+    @csrf
+    <button type="submit" class="btn btn-soft btn-block">{{ __('bot.menu.to_customer') }}</button>
+</form>
 @endsection

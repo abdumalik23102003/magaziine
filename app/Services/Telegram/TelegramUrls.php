@@ -31,6 +31,11 @@ class TelegramUrls
         return $path === '' ? $base : $base.'/'.ltrim($path, '/');
     }
 
+    /** Kuryer Mini App manzili (/tma ostida emas): courierApp('open') -> SAYT/courier/open. */
+    public function courierApp(string $path = ''): string
+    {
+        return $this->site().'/courier'.($path === '' ? '' : '/'.ltrim($path, '/'));
+    }
     /** Telegram tugmalari faqat HTTPS manzilni qabul qiladi. */
     public function isPublic(string $url): bool
     {

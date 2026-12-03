@@ -1,0 +1,29 @@
+# Magaziine: TZ v2 bo'yicha progress
+
+Hujjat: `Magaziine Test rejimi, Apartments, API va servislarga ajratish (TZ v2).md`. Tartib (6-bo'lim):
+1-guruh S -> F1 -> B -> U -> F0; 2-guruh M -> F3 -> G + F4 -> F2 -> L; 3-guruh D -> R -> F5 -> F6 -> F7.
+Har sessiya: umumiy qoidalar (1-bo'lim) + kerakli faza/topshirish yozuvi. Kod `cat`/idempotent `.sh` ko'rinishida.
+
+## Holat (oxirgi yangilanish: FAZA B tugadi)
+
+| Faza | Holat | Izoh |
+| --- | --- | --- |
+| S (so'm) | tayyor | `s1-t1..t5` |
+| F1 (test rejimi) | tayyor | `f1-a..f`, QA markazi |
+| **B (botda rollar)** | **tayyor** | B1 `f-b1-botmode.sh`, B2 `f-b2-courier-screen.sh`, B3-B5 `f-b3-b5-finish.sh` (`BotChatSync`, `CourierBotObserver`, xabar tugmalari, `/courier/mode` va `/tma/mode`, `CourierModeTest`) |
+| **U (kassa/kuryer UX)** | **keyingi** | TZ 7-bo'lim, FAZA U (TU.1-TU.5) |
+| F0 (xarita, demo) | boshlanmagan | U dan keyin |
+| M, F3, G, F4, L | boshlanmagan | |
+| F2 (jonli panel) | qisman | T2.1, T2.3, T2.6 tayyor; T2.2 da `OrderPlaced`, `OrderStatusChanged` bor, `CourierShiftChanged` va `PaymentCollected` yo'q; T2.4 kanban va T2.5 kuryerlar ro'yxati yo'q. F2 qoldig'i F3 va G dan keyin |
+| D, R, F5, F6, F7 | boshlanmagan | |
+
+TZ dan tashqari bajarilgan: jonli support chat (`f2-d`), production tayyorgarligi, `php artisan live:check`, `docs/live.md`.
+
+## Faza B natijasi
+
+- `users.bot_mode`, `App\Support\BotMode` (default: faol kuryer -> courier, boshqalar -> customer; bloklangan kuryerda saqlangan qiymat e'tiborga olinmaydi).
+- Bot: kuryer menyusi, `/courier /customer /mode`, smena tugmalari (`cs:*`), rejim (`cm:*`), chatga xos buyruqlar va pastdagi menyu tugmasi (`BotChatSync`).
+- `CourierBotObserver` (`Courier` modeli): qo'shildi/tiklandi/blokdan chiqdi -> kuryer rejimi; bloklandi/olib tashlandi -> mijoz menyusi.
+- Kuryerga xabarlarda ilovani ochadigan `web_app` tugma (HTTPS bo'lsa).
+- Mini App: kuryer ilovasi hisobida "Mijoz rejimi", mijoz profilida (faqat kuryerga) "Kuryer rejimi".
+- Eslatma: `web_app` tugmalari faqat HTTPS manzilda ishlaydi (lokalda ngrok/cloudflared).

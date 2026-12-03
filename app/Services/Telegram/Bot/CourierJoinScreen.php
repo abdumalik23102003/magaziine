@@ -56,6 +56,7 @@ class CourierJoinScreen
         }
 
         $c->clearState();
+        $c->user->refresh();
         $c->send($c->t('courier.joined', ['name' => e($c->user->name)]), $c->mainKeyboard());
 
         $this->tellInviter($c, $courier);

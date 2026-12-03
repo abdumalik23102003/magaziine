@@ -30,5 +30,7 @@ Route::prefix('courier')->name('courier.')->middleware(EnsureCourier::class)->gr
 
     Route::get('account', [\App\Http\Controllers\Courier\AccountController::class, 'show'])->name('account');
 
+    Route::post('mode', [\App\Http\Controllers\Courier\ModeController::class, 'update'])->name('mode');
+
     // [courier-routes] keyingi skriptlar marshrutni shu belgidan oldin qo'shadi.
 });

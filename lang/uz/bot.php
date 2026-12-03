@@ -20,6 +20,12 @@ return [
         'cancel' => 'Bekor qilish',
     ],
     'menu' => [
+        'courier_shift' => '🚚 Mening smenam',
+        'courier_app' => '🚚 Kuryer ilovasi',
+        'to_courier' => '🚚 Kuryer rejimi',
+        'to_customer' => '🛍 Xaridor rejimi',
+        'courier_orders' => '📦 Buyurtmalarim',
+        'courier_account' => '👤 Kuryer hisobi',
         'catalog' => '🛍 Katalog',
         'search' => '🔎 Qidiruv',
         'cart' => '🛒 Savat',
@@ -28,6 +34,7 @@ return [
         'support' => '💬 Yordam xizmati',
         'profile' => '👤 Profil',
         'settings' => '⚙️ Sozlamalar',
+        'courier_button' => 'Kuryer',
     ],
     'greeting' => [
         'morning' => 'Xayrli tong, <b>:name</b>! ☀️',

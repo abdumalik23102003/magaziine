@@ -9,6 +9,7 @@ use App\Services\StaffTelegramService;
 use App\Services\Telegram\BotApi;
 use App\Services\Telegram\TelegramNotifier;
 use App\Services\Telegram\TelegramUrls;
+use App\Support\BotMode;
 use App\Services\TelegramAuthService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -26,6 +27,7 @@ class BotKernel
         private TelegramAuthService $telegram,
         private TelegramNotifier $notifier,
         private MenuScreen $menu,
+        private CourierScreen $courierScreen,
         private CatalogScreen $catalog,
         private CartScreen $cart,
         private CheckoutFlow $checkout,
@@ -210,11 +212,28 @@ class BotKernel
             return;
         }
 
+        if ($this->isTranslation($text, 'menu.to_courier')) {
+            $c->clearState();
+            $this->switchCourierMode($c, BotMode::COURIER);
+            return;
+        }
+
+        if ($this->isTranslation($text, 'menu.to_customer')) {
+            $c->clearState();
+            $this->switchCourierMode($c, BotMode::CUSTOMER);
+            return;
+        }
+
+        if ($this->isTranslation($text, 'menu.courier_shift')) {
+            $c->clearState();
+            $this->courierScreen->shift($c);
+            return;
+        }
+
         foreach (self::MENU as $key) {
             if ($this->isTranslation($text, 'menu.'.$key)) {
                 $c->clearState();
                 $this->open($c, $key);
-
                 return;
             }
         }
@@ -252,6 +271,9 @@ class BotKernel
             $command === 'start' && str_starts_with($argument, 'link_') => $this->account->askLink($c, substr($argument, 5)),
             $command === 'start' => $this->menu->start($c),
             $command === 'menu' => $this->menu->start($c),
+            $command === 'courier' => $this->switchCourierMode($c, BotMode::COURIER),
+            $command === 'customer' => $this->switchCourierMode($c, BotMode::CUSTOMER),
+            $command === 'mode' => $this->courierScreen->mode($c),
             $command === 'search' && $argument !== '' => $this->catalog->search($c, $argument),
             in_array($command, self::MENU, true) => $this->open($c, $command),
             $command === 'website' => $this->account->website($c),
@@ -273,6 +295,23 @@ class BotKernel
         };
     }
 
+    /** Kuryer/mijoz rejimini almashtirib, mos ekranni ko‘rsatadi. */
+    private function switchCourierMode(BotContext $c, string $mode): void
+    {
+        $result = $this->courierScreen->switchTo($c, $mode);
+
+        if ($result === null) {
+            return;
+        }
+
+        if ($result === BotMode::COURIER) {
+            $this->courierScreen->panel($c, $c->t('courier.mode_courier'));
+            return;
+        }
+
+        $this->menu->start($c);
+    }
+
     /** callback_data: "amal:arg1:arg2" (64 baytgacha). */
     private function callback(BotContext $c, string $data): void
     {
@@ -284,6 +323,8 @@ class BotKernel
 
         match ($action) {
             'menu' => $this->menu->start($c),
+            'cm' => $this->switchCourierMode($c, $arg),
+            'cs' => $this->courierScreen->shiftAction($c, $arg),
             'cat' => $this->catalog->categories($c),
             'c' => $this->catalog->products($c, $arg, max(1, (int) $second)),
             'p' => $this->catalog->product($c, $id),

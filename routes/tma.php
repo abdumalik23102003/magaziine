@@ -29,6 +29,7 @@ Route::prefix('tma')->name('tma.')->group(function () {
         Route::post('orders/{order}/reorder', [OrderController::class, 'reorder'])->name('orders.reorder');
 
         Route::view('support', 'tma.support')->name('support');
+        Route::post('mode', [\App\Http\Controllers\Tma\ModeController::class, 'update'])->name('mode');
 
         Route::get('profile', [ProfileController::class, 'show'])->name('profile');
         Route::post('profile/email', [EmailController::class, 'store'])->middleware('throttle:6,1,profile-email-send')->name('profile.email.store');

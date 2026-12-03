@@ -51,3 +51,45 @@ Tekshirish (admin panel konsolida): `MagLive.private('orders.staff', { '*': cons
 
 `SUPPORT_BROADCAST` bo'sh bo'lsa jonli rejimga ergashadi, `false` bo'lsa majburan o'chiriladi.
 Mehmonlar (kirmaganlar) private kanalga kira olmaydi: ular avvalgidek poll qiladi.
+
+## Production
+
+Sxema: brauzer `wss://SAYT/app/...` -> nginx -> Reverb (`127.0.0.1:8080`). Laravel hodisani Reverb ga ichkaridan (`http://127.0.0.1:8080`) yuboradi.
+Namunalar: `deploy/live/nginx.conf`, `deploy/live/supervisor.conf`.
+
+Kalitlarni yaratish (har biri alohida):
+
+    php -r "echo bin2hex(random_bytes(16)), PHP_EOL;"
+
+`.env` (production):
+
+    APP_ENV=production
+    BROADCAST_CONNECTION=reverb
+    QUEUE_CONNECTION=database
+    REVERB_APP_ID=<tasodifiy>
+    REVERB_APP_KEY=<tasodifiy>
+    REVERB_APP_SECRET=<tasodifiy>
+    REVERB_HOST=127.0.0.1
+    REVERB_PORT=8080
+    REVERB_SCHEME=http
+    REVERB_SERVER_HOST=127.0.0.1
+    REVERB_SERVER_PORT=8080
+    REVERB_ALLOWED_ORIGINS=sayt.example.com
+    LIVE_WS_HOST=
+    LIVE_WS_PORT=443
+    LIVE_WS_SCHEME=https
+    TRUSTED_PROXIES=*
+
+Tekshirish: `php artisan live:check --connect` (xato bo'lsa chiqish kodi 1).
+
+Har deployda:
+
+    php artisan config:cache
+    php artisan queue:restart
+    php artisan reverb:restart
+
+Eslatmalar:
+- Mini App (Telegram) va sayt faqat `wss` bilan ishlaydi: SSL majburiy.
+- Reverb ko'p ulanish ochadi: serverda fayl limiti (`ulimit -n`) kamida 10000 bo'lsin.
+- Jonli rejim uzilsa sahifalar avvalgi poll bilan ishlayveradi (60 soniya zaxira), hech narsa buzilmaydi.
+- `LIVE_ENABLED=false` jonli rejimni darhol o'chiradi (`config:cache` dan keyin).

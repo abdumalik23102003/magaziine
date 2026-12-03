@@ -26,7 +26,12 @@ class WebhookTest extends TestCase
         ]);
 
         Http::preventStrayRequests();
-        Http::fake(['api.telegram.org/*' => Http::response(['ok' => true, 'result' => []])]);
+        Http::fake([
+            'https://api.telegram.org/*' => Http::response([
+                'ok' => true,
+                'result' => [],
+            ]),
+        ]);
     }
 
     /** @param  array<string, mixed>  $update */

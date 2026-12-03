@@ -6,6 +6,7 @@ use App\Models\TelegramSession;
 use App\Models\User;
 use App\Services\Telegram\BotApi;
 use App\Services\Telegram\TelegramUrls;
+use App\Support\BotMode;
 
 /** Bitta update davomidagi holat va javob yuborish yordamchilari. */
 class BotContext
@@ -25,6 +26,12 @@ class BotContext
     ) {}
 
     /** @param  array<string, mixed>  $replace */
+    /** Joriy foydalanuvchining bot rejimi. */
+    public function mode(): string
+    {
+        return BotMode::for($this->user);
+    }
+
     public function t(string $key, array $replace = []): string
     {
         return (string) __('bot.'.$key, $replace);
@@ -128,12 +135,28 @@ class BotContext
             : [];
     }
 
+    public function courierAppRow(string $path = '', ?string $label = null): array
+    {
+        $url = $this->urls->courierApp($path);
+
+        return $this->urls->isPublic($url)
+            ? [['text' => $label ?? $this->t('menu.courier_app'), 'web_app' => ['url' => $url]]]
+            : [];
+    }
+
     /** Pastdagi doimiy menyu. @return array<string, mixed> */
     public function mainKeyboard(): array
     {
         $rows = [];
-        foreach ([['catalog', 'search'], ['cart', 'favorites'], ['orders', 'support'], ['profile', 'settings']] as $pair) {
-            $rows[] = array_map(fn (string $key): array => ['text' => $this->t('menu.'.$key)], $pair);
+
+        if ($this->mode() === BotMode::COURIER) {
+            $rows[] = [['text' => $this->t('menu.courier_shift')]];
+            $rows[] = [['text' => $this->t('menu.courier_app')]];
+            $rows[] = [['text' => $this->t('menu.to_customer')]];
+        } else {
+            foreach ([['catalog', 'search'], ['cart', 'favorites'], ['orders', 'support'], ['profile', 'settings']] as $pair) {
+                $rows[] = array_map(fn (string $key): array => ['text' => $this->t('menu.'.$key)], $pair);
+            }
         }
 
         return ['keyboard' => $rows, 'resize_keyboard' => true, 'is_persistent' => true];

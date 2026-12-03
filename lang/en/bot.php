@@ -20,6 +20,12 @@ return [
         'cancel' => 'Cancel',
     ],
     'menu' => [
+        'courier_shift' => '🚚 My shift',
+        'courier_app' => '🚚 Courier app',
+        'to_courier' => '🚚 Courier mode',
+        'to_customer' => '🛍 Customer mode',
+        'courier_orders' => '📦 My deliveries',
+        'courier_account' => '👤 Courier account',
         'catalog' => '🛍 Catalog',
         'search' => '🔎 Search',
         'cart' => '🛒 Cart',
@@ -28,6 +34,7 @@ return [
         'support' => '💬 Support',
         'profile' => '👤 Profile',
         'settings' => '⚙️ Settings',
+        'courier_button' => 'Courier',
     ],
     'greeting' => [
         'morning' => 'Good morning, <b>:name</b>! ☀️',

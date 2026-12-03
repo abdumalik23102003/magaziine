@@ -65,7 +65,10 @@ class CourierOrderChangedTest extends TestCase
         app(CourierOrderNotifier::class)->orderChanged($order);
         app(CourierOrderNotifier::class)->orderChanged($order);
 
-        Http::assertSentCount(1);
+        $messages = Http::recorded(
+            fn (Request $request) => str_contains($request->url(), '/sendMessage')
+        );
+        $this->assertCount(1, $messages);
     }
 
     public function test_nobody_is_notified_without_a_courier_or_telegram_or_after_delivery(): void
@@ -76,7 +79,10 @@ class CourierOrderChangedTest extends TestCase
         $notifier->orderChanged($this->order(OrderStatus::Assigned, $this->courier(null)));
         $notifier->orderChanged($this->order(OrderStatus::Delivered, $this->courier(778)));
 
-        Http::assertNothingSent();
+        $messages = Http::recorded(
+            fn (Request $request) => str_contains($request->url(), '/sendMessage')
+        );
+        $this->assertCount(0, $messages);
     }
 
     public function test_history_is_empty_for_an_untouched_order(): void

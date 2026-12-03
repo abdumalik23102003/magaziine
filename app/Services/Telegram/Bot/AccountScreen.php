@@ -161,6 +161,10 @@ class AccountScreen
         if (! $user->isTelegramPlaceholder()) {
             $rows[] = [$c->button($c->t('settings.disconnect'), 'dc')];
         }
+        if ($user->isCourier()) {
+            $courierMode = $c->mode() === \App\Support\BotMode::COURIER;
+            $rows[] = [$c->button($c->t($courierMode ? 'menu.to_customer' : 'menu.to_courier'), 'cm:'.($courierMode ? 'customer' : 'courier'))];
+        }
         $rows[] = [$c->button($c->t('menu.profile'), 'prof')];
         if ($app = $c->appRow('profile', $c->t('settings.app'))) {
             $rows[] = $app;
