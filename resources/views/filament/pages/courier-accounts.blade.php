@@ -11,6 +11,7 @@
                 <input type="search" class="pos-search" placeholder="Ism yoki telefon" wire:model.live.debounce.400ms="search">
             </div>
 
+            @php($holdings = app(\App\Services\CourierCustody::class)->holdings($this->rows->pluck('courier')))
             @forelse ($this->rows as $row)
                 @php($courier = $row['courier'])
                 <div class="pos-courier" wire:key="acc-{{ $courier->id }}">
@@ -24,10 +25,16 @@
                         </span>
                     </div>
                     <div class="pos-courier-debt {{ (float) $row['debt'] > 0 ? 'pos-red' : 'pos-muted' }}">
-                        <small>Kassaga qarz</small><b>{{ $money($row['debt']) }}</b>
+                        <small>{{ __('custody.to_hand_over') }}</small><b>{{ $money($row['debt']) }}</b>
                     </div>
                     <div class="pos-courier-debt">
-                        <small>Ish haqi qoldig'i</small><b>{{ $money($row['balance']) }}</b>
+                        <small>{{ __('custody.in_hand') }}</small><b>{{ $money($holdings[$courier->id]['custody'] ?? 0) }}</b>
+                    </div>
+                    <div class="pos-courier-debt">
+                        <small>{{ __('custody.earned') }}</small><b>{{ $money($row['balance']) }}</b>
+                    </div>
+                    <div class="pos-courier-debt">
+                        <small>{{ __('custody.pending') }}</small><b>{{ $money($holdings[$courier->id]['pending'] ?? 0) }}</b>
                     </div>
                     <div class="pos-courier-debt">
                         <small>Bugun</small><b>{{ $money($row['today']) }}</b>

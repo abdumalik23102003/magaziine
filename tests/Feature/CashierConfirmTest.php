@@ -67,7 +67,28 @@ class CashierConfirmTest extends TestCase
         $ledger = app(CourierLedger::class);
         $this->assertSame('100.00', $ledger->cashDebt($courier));
         $this->assertSame('20.00', $ledger->earningsBalance($courier));
-        $this->assertNotNull(CourierTransaction::query()->where('type', 'collect')->value('shift_id'));
+        $this->assertSame(
+            0,
+            CourierTransaction::query()
+                ->where('order_id', $order->id)
+                ->where('type', Type::Collect->value)
+                ->count()
+        );
+
+        $this->assertSame(
+            1,
+            CourierTransaction::query()
+                ->where('order_id', $order->id)
+                ->where('type', Type::Custody->value)
+                ->count()
+        );
+
+        $this->assertNotNull(
+            CourierTransaction::query()
+                ->where('order_id', $order->id)
+                ->where('type', Type::Earning->value)
+                ->value('shift_id')
+        );
     }
 
     public function test_confirming_twice_is_refused_and_does_not_double_write(): void

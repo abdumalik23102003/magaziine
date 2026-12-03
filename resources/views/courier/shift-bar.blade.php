@@ -8,6 +8,9 @@
             <div class="row"><span class="muted">{{ __('courier.shift.summary_time') }}</span><span>{{ $summary['started_at'] }} – {{ $summary['ended_at'] }}</span></div>
             <div class="row"><span class="muted">{{ __('courier.shift.summary_orders') }}</span><b>{{ $summary['orders'] }}</b></div>
             <div class="row"><span class="muted">{{ __('courier.shift.summary_collected') }}</span><b>{{ \App\Support\CourierText::money($summary['collected']) }}</b></div>
+            @isset($summary['debt'])
+                <div class="row"><span class="muted">{{ __('custody.shift_debt') }}</span><b>{{ \App\Support\CourierText::money($summary['debt']) }}</b></div>
+            @endisset
             <div class="row total"><span>{{ __('courier.shift.summary_hand_over') }}</span><span>{{ \App\Support\CourierText::money($summary['to_hand_over']) }}</span></div>
         </div>
     @endif

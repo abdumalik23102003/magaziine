@@ -57,7 +57,7 @@ class CourierReport
                 'name' => $courier->user?->name ?? '#'.$courier->id,
                 'phone' => (string) $courier->phone,
                 'orders' => (int) ($orders[$courier->id] ?? 0),
-                'collected' => $own[Type::Collect->value] ?? 0,
+                'collected' => ($own[Type::Collect->value] ?? 0) + ($own[Type::Custody->value] ?? 0) + ($own[Type::CustodyRelease->value] ?? 0),
                 'handed' => abs($own[Type::Handover->value] ?? 0),
                 'earning' => $own[Type::Earning->value] ?? 0,
                 'bonus' => $own[Type::Bonus->value] ?? 0,

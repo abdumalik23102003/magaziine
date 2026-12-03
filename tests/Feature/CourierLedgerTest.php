@@ -103,14 +103,22 @@ class CourierLedgerTest extends TestCase
     public function test_an_order_is_written_once_per_type(): void
     {
         $courier = $this->courier();
-        $order = $this->order($courier);
+        // Bu test faqat Collect idempotency'sini tekshiradi.
+        // Order uchun avtomatik Custody yozuvini yaratmaymiz.
+        $order = Order::withoutEvents(fn () => $this->order($courier));
         $ledger = app(CourierLedger::class);
 
         $first = $ledger->record($courier, Type::Collect, '10.00', null, null, $order);
         $second = $ledger->record($courier, Type::Collect, '10.00', null, null, $order);
 
         $this->assertEquals($first->id, $second->id);
-        $this->assertSame(1, CourierTransaction::query()->where('order_id', $order->id)->count());
+        $this->assertSame(
+            1,
+            CourierTransaction::query()
+                ->where('order_id', $order->id)
+                ->where('type', Type::Collect->value)
+                ->count()
+        );
         $this->assertSame('10.00', $ledger->cashDebt($courier));
     }
 

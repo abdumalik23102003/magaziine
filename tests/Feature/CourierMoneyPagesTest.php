@@ -77,7 +77,7 @@ class CourierMoneyPagesTest extends TestCase
             ->assertSee(__('ux_cashier.money.stand_title'));
 
         $stats = app(CourierBalances::class)->cashierStats();
-        $this->assertSame('75.00', $stats['debt']);
+        $this->assertSame('135.00', $stats['debt']);
         $this->assertSame(1, $stats['awaiting_count']);
         $this->assertSame('60.00', $stats['awaiting_sum']);
         $this->assertSame(1, $stats['on_shift']);

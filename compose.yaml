@@ -38,19 +38,6 @@ services:
             - sail
         depends_on:
             - laravel.test
-    queue:
-        image: 'sail-8.5/app'
-        command: 'php artisan queue:listen --tries=1 --timeout=60'
-        environment:
-            WWWUSER: '${WWWUSER}'
-            LARAVEL_SAIL: 1
-        volumes:
-            - '.:/var/www/html'
-        networks:
-            - sail
-        depends_on:
-            - laravel.test
-            - mysql
     mailpit:
         image: 'axllent/mailpit:latest'
         ports:

@@ -13,7 +13,8 @@ Har sessiya: umumiy qoidalar (1-bo'lim) + kerakli faza/topshirish yozuvi. Kod `c
 | **B (botda rollar)** | **tayyor** | B1 `f-b1-botmode.sh`, B2 `f-b2-courier-screen.sh`, B3-B5 `f-b3-b5-finish.sh` (`BotChatSync`, `CourierBotObserver`, xabar tugmalari, `/courier/mode` va `/tma/mode`, `CourierModeTest`) |
 | **U (kassa/kuryer UX)** | **tayyor** | TU.1-TU.5 skriptlari yozilgan, tafsilot pastda: "FAZA U: holat" |
 | **F0 (xarita, demo)** | **tayyor (hujjat)** | `f0-hujjatlar.sh`: `docs/FEATURES.md`, `docs/ROLES.md`, `docs/DEMO.md` |
-| M, F3, G, F4, L | boshlanmagan | |
+| **M (qarz va ish haqi)** | **tayyor (kod)** | `m-tm1-qoida.sh`, tafsilot pastda: "FAZA M natijasi" |
+| F3, G, F4, L | boshlanmagan | |
 | F2 (jonli panel) | qisman | T2.1, T2.3, T2.6 tayyor; T2.2 da `OrderPlaced`, `OrderStatusChanged` bor, `CourierShiftChanged` va `PaymentCollected` yo'q; T2.4 kanban va T2.5 kuryerlar ro'yxati yo'q. F2 qoldig'i F3 va G dan keyin |
 | D, R, F5, F6, F7 | boshlanmagan | |
 
@@ -49,3 +50,12 @@ Skriptlar yozilgan, lekin muallif testlarni yurgizib tasdiqlamaguncha "tayyor" f
 - Kassa qidiruvi (`FiltersCashierOrders`): raqamli qidiruv buyurtma ID bilan birga telefon raqamini ham qidiradi (masalan `44` telefonida `44` bor boshqa buyurtma ham chiqadi). Tuzatish kechiktirilgan, test o'zgartirilmaydi, `CourierMoneyPagesTest` 8/8 o'tgan.
 - Muallif testlarni yurgizib tasdiqlamaguncha "tayyor" faqat kod yozilganini bildiradi.
 <!-- ochiq-masalalar:end -->
+
+## FAZA M natijasi (kuryer qarzi va ish haqi)
+
+- Qoida: kuryer buyurtmani qabul qilishi bilan summa zimmasiga yoziladi (`custody`, naqd summa bo'lsa); olib tashlash, bekor, yetkazilmadi, tovar qaytdi: `custody_release`; kassaga topshirish: `handover`; ish haqi (`earning`) faqat kassir buyurtmani yopgach.
+- `App\Services\CourierCustody::sync()` buyurtma holatidan hisoblaydi, `OrderCustodyObserver` har saqlashda chaqiradi (idempotent). Migratsiya: `courier_transactions.cycle` (bir buyurtmada zimma bir necha marta ochilib yopilishi mumkin, unikal: order_id + type + cycle).
+- Kassir yopganda: zimma bor bo'lsa faqat olingan summa farqi `adjustment` bilan tuzatiladi; zimma hech qachon bo'lmagan eski buyurtmada eski yo'l (`collect`).
+- Eski ochiq buyurtmalar uchun: `php artisan courier:backfill-custody` (`--dry-run`), qayta yurgizish xavfsiz.
+- Ekranlar: kuryer hisobi (Zimmada, Kutilmoqda), kassa "Kuryer hisobi" (Topshirishi kerak, Zimmada, Ish haqi yopilgan, Kutilmoqda), smena yakuni (jami zimmada). Hisobot "yig'ilgan" = collect + custody + release.
+- Testlar: `CourierCustodyTest` (qabul, takroriy saqlash, olib tashlash va qayta olish, almashtirish, bekor/yetkazilmadi, to'liq aylana, farq, eski yo'l, oldindan to'langan, holdings, backfill).

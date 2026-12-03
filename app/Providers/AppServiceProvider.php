@@ -68,6 +68,7 @@ class AppServiceProvider extends ServiceProvider
         Order::observe(OrderStatusLogObserver::class);
         Order::observe(TelegramOrderObserver::class);
         Order::observe(CourierOrderObserver::class);
+        Order::observe(\App\Observers\OrderCustodyObserver::class);
         Order::observe(OrderLiveObserver::class);
         \App\Models\Courier::observe(\App\Observers\CourierBotObserver::class);
 

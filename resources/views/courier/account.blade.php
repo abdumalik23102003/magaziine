@@ -36,6 +36,20 @@
     </div>
 </div>
 
+@php($hold = app(\App\Services\CourierCustody::class)->holdings([request()->attributes->get('courier')?->id ?? 0])[request()->attributes->get('courier')?->id ?? 0] ?? ['custody' => '0', 'pending' => '0'])
+<div class="ca-grid" style="margin-top: .75rem">
+    <div class="panel">
+        <span class="muted small">{{ __('custody.in_hand') }}</span>
+        <b>{{ \App\Support\CourierText::money($hold['custody']) }}</b>
+        <span class="muted small">{{ __('custody.in_hand_hint') }}</span>
+    </div>
+    <div class="panel">
+        <span class="muted small">{{ __('custody.pending') }}</span>
+        <b>{{ \App\Support\CourierText::money($hold['pending']) }}</b>
+        <span class="muted small">{{ __('custody.pending_hint') }}</span>
+    </div>
+</div>
+
 <h2 style="margin-top: 1.25rem">{{ __('courier_account.history') }}</h2>
 <div class="panel">
     @forelse ($history as $tx)

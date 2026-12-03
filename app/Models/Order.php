@@ -73,6 +73,11 @@ class Order extends Model
     }
 
     /** Buyurtmani yetkazadigan kuryer (biriktirilmaguncha null). */
+    public function courierTransactions(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(CourierTransaction::class);
+    }
+
     public function courier(): BelongsTo
     {
         return $this->belongsTo(Courier::class);

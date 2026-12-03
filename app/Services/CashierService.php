@@ -58,9 +58,7 @@ class CashierService
             if ($courier !== null) {
                 $shift = $this->shiftAt($courier, $locked->collected_at ?? now());
 
-                if (Money::cents($locked->collected_amount) > 0) {
-                    $this->ledger->record($courier, CourierTransactionType::Collect, (string) $locked->collected_amount, null, $actor, $locked, $shift);
-                }
+                app(\App\Services\CourierCustody::class)->settleCollected($locked, $courier, $actor, $shift);
 
                 if (Money::cents($courier->delivery_rate) > 0) {
                     $this->ledger->record($courier, CourierTransactionType::Earning, (string) $courier->delivery_rate, null, $actor, $locked, $shift);

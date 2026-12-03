@@ -152,6 +152,7 @@ class CourierShiftService
                 'orders' => $orders,
                 'collected' => Money::format($collected),
                 'to_hand_over' => Money::format($collected),
+                'debt' => app(CourierLedger::class)->cashDebt($locked),
                 'started_at' => $startedAt->copy()->timezone((string) config('support.hours.timezone', 'Asia/Tashkent'))->format('H:i'),
                 'ended_at' => $endedAt->copy()->timezone((string) config('support.hours.timezone', 'Asia/Tashkent'))->format('H:i'),
             ];

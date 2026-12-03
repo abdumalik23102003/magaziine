@@ -16,10 +16,12 @@ enum CourierTransactionType: string
     case Penalty = 'penalty';
     case Payout = 'payout';
     case Adjustment = 'adjustment';
+    case Custody = 'custody';
+    case CustodyRelease = 'custody_release';
 
     public function affectsCash(): bool
     {
-        return in_array($this, [self::Collect, self::Handover, self::Adjustment], true);
+        return in_array($this, [self::Collect, self::Handover, self::Adjustment, self::Custody, self::CustodyRelease], true);
     }
 
     public function affectsEarnings(): bool
@@ -31,8 +33,8 @@ enum CourierTransactionType: string
     public function sign(): int
     {
         return match ($this) {
-            self::Collect, self::Earning, self::Bonus => 1,
-            self::Handover, self::Penalty, self::Payout => -1,
+            self::Collect, self::Earning, self::Bonus, self::Custody => 1,
+            self::Handover, self::Penalty, self::Payout, self::CustodyRelease => -1,
             self::Adjustment => 0,
         };
     }
@@ -51,7 +53,10 @@ enum CourierTransactionType: string
 
     public function label(): string
     {
-        return (string) __('courier_account.type.'.$this->value);
+        return match ($this) {
+            self::Custody, self::CustodyRelease => (string) __('custody.type.'.$this->value),
+            default => (string) __('courier_account.type.'.$this->value),
+        };
     }
 
     /** @return list<string> */
