@@ -325,6 +325,7 @@ class BotKernel
             'menu' => $this->menu->start($c),
             'cm' => $this->switchCourierMode($c, $arg),
             'cs' => $this->courierScreen->shiftAction($c, $arg),
+            'cl' => $this->courierScreen->sendLocation($c, $id),
             'cat' => $this->catalog->categories($c),
             'c' => $this->catalog->products($c, $arg, max(1, (int) $second)),
             'p' => $this->catalog->product($c, $id),

@@ -1,0 +1,101 @@
+<?php
+
+namespace App\Filament\Resources\Apartments;
+
+use App\Filament\Resources\Apartments\Pages\CreateApartment;
+use App\Filament\Resources\Apartments\Pages\EditApartment;
+use App\Filament\Resources\Apartments\Pages\ListApartments;
+use App\Filament\Resources\Apartments\RelationManagers\CouriersRelationManager;
+use App\Filament\Resources\Apartments\RelationManagers\ProductsRelationManager;
+use App\Filament\Resources\Apartments\RelationManagers\StaffRelationManager;
+use App\Models\Apartment;
+use BackedEnum;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+use Illuminate\Support\Str;
+
+/** Apartmentlar (nuqta/filial): faqat admin (ApartmentPolicy). */
+class ApartmentResource extends Resource
+{
+    protected static ?string $model = Apartment::class;
+
+    protected static ?string $recordTitleAttribute = 'name';
+
+    protected static ?string $navigationLabel = 'Apartmentlar';
+
+    protected static ?string $modelLabel = 'apartment';
+
+    protected static ?string $pluralModelLabel = 'Apartmentlar';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingStorefront;
+
+    protected static ?int $navigationSort = 9;
+
+    public static function form(Schema $schema): Schema
+    {
+        return $schema->components([
+            TextInput::make('name')->label('Nomi')->required()->maxLength(255)
+                ->live(onBlur: true)
+                ->afterStateUpdated(fn ($state, callable $set, ?Apartment $record) => $record ? null : $set('slug', Str::slug((string) $state))),
+            TextInput::make('slug')->label('ID (slug)')->required()->maxLength(255)->alphaDash()->unique(ignoreRecord: true),
+            TextInput::make('address')->label('Manzil')->maxLength(255),
+            TextInput::make('phone')->label('Telefon')->tel()->maxLength(32),
+            TextInput::make('lat')->label('Kenglik (lat)')->required()->numeric()->minValue(-90)->maxValue(90)
+                ->helperText('Xaritadan (Google/Yandex) nuqtani bosib koordinatani nusxalang.'),
+            TextInput::make('lng')->label('Uzunlik (lng)')->required()->numeric()
+                ->rules([fn (\Filament\Schemas\Components\Utilities\Get $get, ?Apartment $record) => function (string $attribute, $value, \Closure $fail) use ($get, $record) { /* apartment_location: bir joyda ikki punkt bo'lmaydi */
+                    $exists = Apartment::query()->where("lat", $get("lat"))->where("lng", $value)->when($record, fn ($q) => $q->whereKeyNot($record->id))->exists();
+                    if ($exists) { $fail("Bu lokatsiyada boshqa punkt bor."); }
+                }])->minValue(-180)->maxValue(180),
+            TextInput::make('radius_km')->label('Radius (km)')->numeric()->minValue(0.1)->maxValue(500)->default(10)->required(),
+            TextInput::make('timezone')->label('Vaqt zonasi')->default('Asia/Tashkent')->required()->maxLength(64),
+            Toggle::make('is_active')->label('Faol')->default(true),
+        ])->columns(2);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('name')->label('Nomi')->searchable()->sortable(),
+                TextColumn::make('slug')->label('ID')->searchable(),
+                TextColumn::make('address')->label('Manzil')->limit(40)->placeholder('-'),
+                TextColumn::make('radius_km')->label('Radius')->suffix(' km'),
+                TextColumn::make('staff_count')->counts('staff')->label('Xodim'),
+                TextColumn::make('couriers_count')->counts('couriers')->label('Kuryer'),
+                TextColumn::make('products_count')->counts('products')->label('Mahsulot'),
+                IconColumn::make('is_active')->label('Faol')->boolean(),
+            ])
+            ->recordActions([
+                EditAction::make(),
+                DeleteAction::make()
+                    ->hidden(fn (Apartment $record): bool => $record->slug === Apartment::MAIN_SLUG),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            StaffRelationManager::class,
+            CouriersRelationManager::class,
+            ProductsRelationManager::class,
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListApartments::route('/'),
+            'create' => CreateApartment::route('/create'),
+            'edit' => EditApartment::route('/{record}/edit'),
+        ];
+    }
+}

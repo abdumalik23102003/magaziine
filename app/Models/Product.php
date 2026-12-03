@@ -110,4 +110,10 @@ class Product extends Model
             ->sortBy(fn (ProductVariant $variant) => (float) $variant->final_price)
             ->first();
     }
+
+    /** Mahsulot mavjud nuqtalar (qoldiq va ixtiyoriy narx pivotda). */
+    public function apartments(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(\App\Models\Apartment::class, "apartment_product")->withPivot(["stock", "price"])->withTimestamps();
+    }
 }

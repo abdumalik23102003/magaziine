@@ -215,6 +215,8 @@ return [
         'text_only' => 'Only text messages are supported for now.',
     ],
     'courier' => [
+        'location_sent' => 'Location sent',
+        'location_none' => 'No location, or not your order',
         'ask_phone' => "🚴 You were invited to become a courier.\n\nSend your phone number (button below or type it):",
         'joined' => '✅ Welcome to the team, <b>:name</b>! You are now a courier. The administrator will tell you how to start.',
         'already' => '✅ You are already a courier.',

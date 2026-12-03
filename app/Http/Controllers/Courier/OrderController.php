@@ -49,6 +49,17 @@ class OrderController extends Controller
             ->with('status', __('courier.order.taken', ['number' => CourierText::orderNumber($taken)]));
     }
 
+    /** Mijoz lokatsiyasini kuryerning Telegram botiga yuboradi. */
+    public function sendLocation(Request $request, int $order): RedirectResponse
+    {
+        $courier = $request->attributes->get("courier");
+        $found = $this->orders->findForCourier($courier, $order);
+
+        $ok = app(\App\Services\Telegram\CourierLocationSender::class)->send($found, $courier);
+
+        return back()->with("status", $ok ? __("ux_courier.location_sent") : __("ux_courier.location_failed"));
+    }
+
     public function advance(Request $request, int $order): RedirectResponse
     {
         $updated = $this->orders->advance($request->attributes->get('courier'), $order);

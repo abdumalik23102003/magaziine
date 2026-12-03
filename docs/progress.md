@@ -59,3 +59,14 @@ Skriptlar yozilgan, lekin muallif testlarni yurgizib tasdiqlamaguncha "tayyor" f
 - Eski ochiq buyurtmalar uchun: `php artisan courier:backfill-custody` (`--dry-run`), qayta yurgizish xavfsiz.
 - Ekranlar: kuryer hisobi (Zimmada, Kutilmoqda), kassa "Kuryer hisobi" (Topshirishi kerak, Zimmada, Ish haqi yopilgan, Kutilmoqda), smena yakuni (jami zimmada). Hisobot "yig'ilgan" = collect + custody + release.
 - Testlar: `CourierCustodyTest` (qabul, takroriy saqlash, olib tashlash va qayta olish, almashtirish, bekor/yetkazilmadi, to'liq aylana, farq, eski yo'l, oldindan to'langan, holdings, backfill).
+
+## FAZA 3 — Apartments poydevori (bajarildi, testlarni ishga tushirish kerak)
+- T3.1 migratsiyalar + data-migratsiya (Asosiy apartment), T3.2 modellar/factory, T3.3 ApartmentContext + ApartmentScope (Order, Courier) + BelongsToApartment, T3.4 Filament ApartmentResource (xodim/kuryer/mahsulot relation manager), T3.5 ApartmentPolicy + docs/permissions.md, T3.6 tests/Feature/ApartmentFoundationTest.php.
+- Qoldi: FAZA G (geo, eng yaqin punkt) + FAZA F4 (mahsulot/mijoz scope, nuqta tanlash UI, savat bitta nuqtada), keyin F2 qoldig'i, L, D, R, F5-F7.
+
+## FAZA G, 1-qism (geo yadro) — bajarildi, testlarni ishga tushirish kerak
+- TG.1 RoutingService + OsrmDriver (kesh, timeout, xatoda zaxira) + HaversineDriver, config/routing.php (.env: ROUTING_DRIVER=osrm, OSRM_URL), GeoServiceProvider.
+- TG.2 lat/lng majburiy (Filament) + DB unique(lat,lng). ESLATMA: "Asosiy apartment" lokatsiyasini admin panelda kiritishi shart (hozir bo'sh: resolver uni o'tkazib yuboradi).
+- TG.3 ApartmentResolver::forCart(lat, lng, items[variant_id, quantity]) -> ApartmentResolution (apartment, route, error, missingVariantIds).
+- TG.8 tests/Feature/GeoRoutingTest.php.
+- Qoldi G: TG.4 katalog filtri (punkt tanlash), TG.5 checkout ko'rsatish + orders.route_distance_m/route_duration_s, TG.6 EtaService, TG.7 geokodlash/qo'lda tanlash. Keyin F4 (T4.3-T4.7: qoldiq kamayishi apartment_product bo'yicha, kuryer ochiq ro'yxati, filtrlar, vaqt zonasi, QA/seeder).

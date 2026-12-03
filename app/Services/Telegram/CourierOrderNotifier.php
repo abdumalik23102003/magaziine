@@ -40,7 +40,7 @@ class CourierOrderNotifier
             'number' => $order->number,
             'address' => e((string) $order->address),
             'total' => CourierText::money($order->cash_due),
-        ], $locale), $this->appButton($path, $locale));
+        ], $locale), $this->appButton($path, $locale, $order));
     }
 
     public function orderChanged(Order $order): void
@@ -67,7 +67,7 @@ class CourierOrderNotifier
         $this->api->sendMessage((int) $user->telegram_id, (string) __('notify.courier_order_changed', [
             'number' => $order->number,
             'total' => CourierText::money($order->cash_due),
-        ], $locale), $this->appButton('orders/'.$order->id, $locale));
+        ], $locale), $this->appButton('orders/'.$order->id, $locale, $order));
     }
 
     /** Yangi tayyor buyurtma: smenadagi (pauzada emas) barcha faol kuryerlarga xabar. */
@@ -118,25 +118,32 @@ class CourierOrderNotifier
     }
 
     /**
-     * Kuryer ilovasining sahifasini ochadigan tugma. HTTPS bo'lmasa (lokal) tugmasiz yuboriladi.
+     * Xabar tugmalari: kuryer ilovasi (HTTPS bo'lsa) va mijoz lokatsiyasi (buyurtmada pin bo'lsa).
      *
      * @return array<string, mixed>
      */
-    private function appButton(?string $path, string $locale): array
+    private function appButton(?string $path, string $locale, ?Order $order = null): array
     {
-        if ($path === null) {
-            return [];
+        $rows = [];
+
+        if ($path !== null) {
+            $url = $this->urls->courierApp($path);
+
+            if ($this->urls->isPublic($url)) {
+                $rows[] = [[
+                    'text' => (string) __('bot.menu.courier_app', [], $locale),
+                    'web_app' => ['url' => $url],
+                ]];
+            }
         }
 
-        $url = $this->urls->courierApp($path);
-
-        if (! $this->urls->isPublic($url)) {
-            return [];
+        if ($order !== null && $order->hasLocation()) {
+            $rows[] = [[
+                'text' => (string) __('notify.courier_location_btn', [], $locale),
+                'callback_data' => 'cl:'.$order->id,
+            ]];
         }
 
-        return ['inline_keyboard' => [[[
-            'text' => (string) __('bot.menu.courier_app', [], $locale),
-            'web_app' => ['url' => $url],
-        ]]]];
+        return $rows === [] ? [] : ['inline_keyboard' => $rows];
     }
 }

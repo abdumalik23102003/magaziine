@@ -142,4 +142,16 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
 
         return in_array($brandId, $this->brandIdsCache, true);
     }
+
+    /** Xodim ishlaydigan nuqtalar (apartment_user). */
+    public function apartments(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(\App\Models\Apartment::class, "apartment_user")->withTimestamps();
+    }
+
+    /** Mijozning asosiy nuqtasi (users.apartment_id). */
+    public function apartment(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(\App\Models\Apartment::class);
+    }
 }

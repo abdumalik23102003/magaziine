@@ -15,6 +15,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /** Kuryer profili. Hisob (users) mijoz bo'lib qoladi, shuning uchun kuryer ham buyurtma bera oladi. */
 class Courier extends Model
 {
+    use \App\Models\Concerns\BelongsToApartment;
+
     /** @use HasFactory<CourierFactory> */
     use HasFactory, SoftDeletes;
 

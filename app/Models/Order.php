@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\DB;
 
 class Order extends Model
 {
+    use \App\Models\Concerns\BelongsToApartment;
+
     /** Tuzilmali yetkazish maydonlari (OrderService::place faqat shularni qabul qiladi). */
     public const DELIVERY_FIELDS = [
         'delivery_lat', 'delivery_lng', 'delivery_country', 'delivery_country_code', 'delivery_region',

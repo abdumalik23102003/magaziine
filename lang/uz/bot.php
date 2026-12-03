@@ -215,6 +215,8 @@ return [
         'text_only' => 'Hozircha faqat matnli xabar yuborish mumkin.',
     ],
     'courier' => [
+        'location_sent' => 'Lokatsiya botga yuborildi',
+        'location_none' => 'Lokatsiya mavjud emas yoki bu sizning buyurtmangiz emas',
         'ask_phone' => "🚴 Sizni kuryer bo'lishga taklif qilishdi.\n\nTelefon raqamingizni yuboring (pastdagi tugma orqali yoki yozib):",
         'joined' => '✅ Jamoaga xush kelibsiz, <b>:name</b>! Endi siz kuryersiz. Qanday boshlashni administrator aytadi.',
         'already' => '✅ Siz allaqachon kuryersiz.',

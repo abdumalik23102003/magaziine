@@ -35,6 +35,12 @@
             <a class="btn btn-soft" href="tel:{{ $tel }}"><i class="bi bi-telephone" aria-hidden="true"></i> {{ __('ux_courier.call') }}</a>
         @endif
         <a class="btn btn-soft" href="{{ $map }}" target="_blank" rel="noopener"><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ __('ux_courier.map') }}</a>
+        @if ($order->hasLocation() && in_array($order->status, [\App\Enums\OrderStatus::Assigned, \App\Enums\OrderStatus::OnTheWay, \App\Enums\OrderStatus::Arrived], true))
+            <form method="POST" action="{{ route('courier.orders.location', $order->id) }}" class="cr-inline">
+                @csrf
+                <button type="submit" class="btn btn-soft"><i class="bi bi-send" aria-hidden="true"></i> {{ __('ux_courier.send_location') }}</button>
+            </form>
+        @endif
     </div>
 
     @include('courier._step', ['order' => $order, 'compact' => true])

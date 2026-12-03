@@ -64,6 +64,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Telegram xabarnomalari (buyurtma holati, support javobi).
         // Holatlar tarixi (xabardan oldin yoziladi).
+        \App\Models\User::observe(\App\Observers\StaffApartmentObserver::class);
         Order::observe(OrderEtaObserver::class);
         Order::observe(OrderStatusLogObserver::class);
         Order::observe(TelegramOrderObserver::class);

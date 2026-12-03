@@ -26,4 +26,5 @@ return [
     'reply' => '✍️ Javob yozish',
     'linked' => '🔗 Tayyor, <b>:name</b>! Sayt, bot va Mini App endi bitta hisob.',
     'courier_order_changed' => "✏️ <b>:number</b> buyurtmasi o'zgardi. Mijozdan olinadigan summa: :total. Buyurtma tarkibini qayta tekshiring.",
+    'courier_location_btn' => '📍 Mijoz lokatsiyasi',
 ];

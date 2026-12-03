@@ -25,3 +25,10 @@ draft -> pending (submitForReview) -> published (approve) | rejected (reject, sa
 - moderator hamkorning draft'ini ko'rmaydi (faqat pending/published/rejected)
 - saytda faqat: status=published, published_at <= hozir, brendi (bor bo'lsa) faol
 - partner panel hali yo'q: hamkor Post'ni hozircha faqat policy/servis orqali boshqaradi (Filament `partner` panel keyingi fazada)
+
+## Apartments (FAZA 3)
+- `Apartment` resursi: faqat admin (ApartmentPolicy). Asosiy apartment (`slug=asosiy`) o'chirilmaydi.
+- Ko'rinish (`ApartmentScope`, `Order` va `Courier` da): admin hamma nuqtani ko'radi; moderator/operator faqat biriktirilgan nuqtalarni (`apartment_user`). Nuqtasi bo'lmagan yozuvlar va nuqtasiz xodim cheklanmaydi (xavfsiz zaxira). Konsol, navbat va mijoz/kuryer so'rovlari scope bilan cheklanmaydi.
+- Yangi xodim avtomatik Asosiy apartmentga biriktiriladi; admin boshqa nuqtaga o'tkazadi.
+- Yangi buyurtma/kuryer nuqtasi: `ApartmentContext::current()` (xodim: tanlangan, mijoz: `users.apartment_id`, aks holda Asosiy).
+- Mahsulot/mijoz bo'yicha scope va nuqta tanlash UI: FAZA 4 (G bilan birga).

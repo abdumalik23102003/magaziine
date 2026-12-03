@@ -9,4 +9,7 @@ return [
     'km' => ':d km',
     'meters' => ':d m',
     'eta' => 'Vaqt: :time',
+    'send_location' => "Lokatsiyani botga yuborish",
+    'location_sent' => "Lokatsiya botga yuborildi",
+    'location_failed' => "Lokatsiya yuborilmadi (pin yo'q yoki bot ulanmagan)",
 ];

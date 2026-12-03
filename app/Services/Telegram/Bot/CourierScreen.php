@@ -171,6 +171,23 @@ class CourierScreen
         return $result;
     }
 
+    /** Callback "cl:ID": buyurtma lokatsiyasini kuryerning o'ziga yuboradi (faqat o'z buyurtmasi). */
+    public function sendLocation(BotContext $c, int $orderId): void
+    {
+        $courier = $this->courier($c);
+        $order = $courier ? \App\Models\Order::query()->where("courier_id", $courier->id)->whereKey($orderId)->first() : null;
+
+        if ($courier === null || $order === null || ! $order->hasLocation()) {
+            $c->toast($c->t("courier.location_none"), true);
+
+            return;
+        }
+
+        app(\App\Services\Telegram\CourierLocationSender::class)->send($order, $courier)
+            ? $c->toast($c->t("courier.location_sent"))
+            : $c->toast($c->t("courier.location_none"), true);
+    }
+
     private function courier(BotContext $c): ?Courier
     {
         // Servis bazadan yangilaydi: eski relation qolib ketmasin.

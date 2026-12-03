@@ -32,5 +32,7 @@ Route::prefix('courier')->name('courier.')->middleware(EnsureCourier::class)->gr
 
     Route::post('mode', [\App\Http\Controllers\Courier\ModeController::class, 'update'])->name('mode');
 
+    Route::post('orders/{order}/location', [OrderController::class, 'sendLocation'])->whereNumber('order')->name('orders.location');
+
     // [courier-routes] keyingi skriptlar marshrutni shu belgidan oldin qo'shadi.
 });

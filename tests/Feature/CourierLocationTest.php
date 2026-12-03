@@ -6,8 +6,8 @@ use App\Enums\OrderStatus;
 use App\Models\Courier;
 use App\Models\Order;
 use App\Models\User;
-use App\Services\CourierLocationService;
-use App\Services\Telegram\Bot\BotKernel;
+use App\Services\Telegram\CourierLocationSender;
+use App\Services\Telegram\CourierOrderNotifier;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
@@ -17,106 +17,88 @@ class CourierLocationTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const COURIER = 880001;
-
-    private const CUSTOMER = 880002;
-
-    private int $updateId = 100;
-
     protected function setUp(): void
     {
         parent::setUp();
 
         config(['telegram.bot_token' => '123456:TEST']);
-
         Http::preventStrayRequests();
         Http::fake(['api.telegram.org/*' => Http::response(['ok' => true, 'result' => ['message_id' => 1]])]);
     }
 
-    private function user(int $telegramId): User
-    {
-        $user = User::factory()->create();
-        $user->forceFill(['telegram_id' => $telegramId, 'locale' => 'en', 'telegram_notifications' => true])->save();
-
-        return $user;
-    }
-
     private function courier(): Courier
     {
-        return Courier::factory()->for($this->user(self::COURIER))->onShift()->create();
+        $user = User::factory()->create();
+        $user->forceFill([
+            'telegram_id' => random_int(100000, 999999999),
+            'locale' => 'en',
+        ])->save();
+
+        return Courier::factory()->for($user)->create();
     }
 
-    private function order(Courier $courier, OrderStatus $status = OrderStatus::OnTheWay): Order
+    private function order(Courier $courier, bool $pin = true, OrderStatus $status = OrderStatus::Assigned): Order
     {
-        return Order::create([
-            'user_id' => $this->user(self::CUSTOMER)->id,
+        $order = Order::create([
+            'user_id' => User::factory()->create()->id,
             'customer_name' => 'Ali',
             'status' => $status,
             'total_price' => '25.00',
+            'cash_due' => '25.00',
             'courier_id' => $courier->id,
         ]);
+
+        if ($pin) {
+            $order->forceFill(['delivery_lat' => 41.3111, 'delivery_lng' => 69.2797])->saveQuietly();
+        }
+
+        return $order->refresh();
     }
 
-    private function send(string $type, float $lat, ?int $livePeriod = 3600, int $from = self::COURIER): void
+    public function test_location_is_sent_to_the_courier_chat(): void
     {
-        app(BotKernel::class)->handle([
-            'update_id' => ++$this->updateId,
-            $type => [
-                'message_id' => 5,
-                'date' => now()->timestamp,
-                'chat' => ['id' => $from, 'type' => 'private'],
-                'from' => ['id' => $from, 'is_bot' => false, 'first_name' => 'K', 'language_code' => 'en'],
-                'location' => array_filter(['latitude' => $lat, 'longitude' => 69.27, 'live_period' => $livePeriod]),
-            ],
-        ]);
+        $courier = $this->courier();
+
+        $this->assertTrue(app(CourierLocationSender::class)->send($this->order($courier), $courier));
+
+        Http::assertSent(fn (Request $r) => str_contains($r->url(), '/sendLocation')
+            && (int) $r->data()['chat_id'] === (int) $courier->user->telegram_id
+            && abs((float) $r->data()['latitude'] - 41.3111) < 0.0001);
     }
 
-    public function test_live_location_is_stored_and_the_customer_is_told_once(): void
+    public function test_nothing_is_sent_without_pin_or_for_other_courier_or_finished_order(): void
+    {
+        $courier = $this->courier();
+        $sender = app(CourierLocationSender::class);
+
+        $this->assertFalse($sender->send($this->order($courier, pin: false), $courier));
+        $this->assertFalse($sender->send($this->order($courier, status: OrderStatus::Delivered), $courier));
+        $this->assertFalse($sender->send($this->order($this->courier()), $courier));
+
+        Http::assertNotSent(fn (Request $r) => str_contains($r->url(), '/sendLocation'));
+    }
+
+    public function test_assignment_message_carries_the_location_button_only_with_a_pin(): void
+    {
+        $courier = $this->courier();
+
+        app(CourierOrderNotifier::class)->assigned($this->order($courier), $courier);
+        app(CourierOrderNotifier::class)->assigned($this->order($courier, pin: false), $courier);
+
+        $withButton = Http::recorded(fn (Request $r) => str_contains($r->url(), '/sendMessage')
+            && str_contains(json_encode($r->data()), 'cl:'));
+
+        $this->assertCount(1, $withButton);
+    }
+
+    public function test_courier_app_button_posts_the_location(): void
     {
         $courier = $this->courier();
         $order = $this->order($courier);
 
-        $this->send('message', 41.31);
-        $this->send('edited_message', 41.32);
+        $this->actingAs($courier->user)->post(route('courier.orders.location', $order->id))
+            ->assertRedirect();
 
-        $this->assertSame('41.3200000', $courier->fresh()->last_lat);
-        $this->assertStringContainsString('mlat=41.3200000', (string) app(CourierLocationService::class)->urlFor($order->fresh()));
-
-        $told = Http::recorded(fn (Request $r) => (int) ($r->data()['chat_id'] ?? 0) === self::CUSTOMER
-            && str_contains((string) ($r->data()['text'] ?? ''), 'live location'));
-        $this->assertCount(1, $told);
-    }
-
-    public function test_stopping_the_live_location_hides_it(): void
-    {
-        $courier = $this->courier();
-        $order = $this->order($courier);
-        $this->send('message', 41.31);
-
-        $this->send('edited_message', 41.31, null);
-
-        $this->assertNull($courier->fresh()->last_lat);
-        $this->assertNull(app(CourierLocationService::class)->urlFor($order->fresh()));
-    }
-
-    public function test_old_points_and_orders_not_on_the_way_are_hidden(): void
-    {
-        $courier = $this->courier();
-        $assigned = $this->order($courier, OrderStatus::Assigned);
-        $this->send('message', 41.31);
-        $this->assertNull(app(CourierLocationService::class)->urlFor($assigned));
-
-        $assigned->update(['status' => OrderStatus::OnTheWay]);
-        $this->assertNotNull(app(CourierLocationService::class)->urlFor($assigned));
-
-        $this->travel(20)->minutes();
-        $this->assertNull(app(CourierLocationService::class)->urlFor($assigned));
-    }
-
-    public function test_locations_from_other_people_are_ignored(): void
-    {
-        $this->user(880003);
-
-        $this->assertFalse(app(CourierLocationService::class)->receive(880003, ['latitude' => 41.3, 'longitude' => 69.2]));
+        Http::assertSent(fn (Request $r) => str_contains($r->url(), '/sendLocation'));
     }
 }
