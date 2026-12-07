@@ -6,7 +6,7 @@ use App\Enums\OrderStatus;
 use App\Models\Courier;
 use App\Models\Order;
 use App\Models\User;
-use App\Services\CourierLocationService;
+use App\Services\Couriers\CourierLocationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;

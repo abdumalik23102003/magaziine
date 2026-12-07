@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ResolveLocationRequest;
-use App\Services\LocationService;
+use App\Services\Apartments\LocationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 

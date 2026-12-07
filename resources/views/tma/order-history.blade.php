@@ -1,4 +1,4 @@
-@php($history = app(\App\Services\OrderEditHistory::class)->for($order))
+@php($history = app(\App\Services\Orders\OrderEditHistory::class)->for($order))
 @if ($history->isNotEmpty())
     <div class="panel">
         <h2 style="margin-top: 0">Changes</h2>

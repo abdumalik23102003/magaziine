@@ -2,7 +2,7 @@
 
 namespace App\Models\Scopes;
 
-use App\Services\ApartmentContext;
+use App\Services\Apartments\ApartmentContext;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Scope;

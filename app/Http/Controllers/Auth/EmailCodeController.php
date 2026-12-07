@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Services\EmailSignInService;
-use App\Services\LoginCodeService;
-use App\Services\WebSignIn;
+use App\Services\Accounts\EmailSignInService;
+use App\Services\Accounts\LoginCodeService;
+use App\Services\Accounts\WebSignIn;
 use App\Support\OneTimeCode;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;

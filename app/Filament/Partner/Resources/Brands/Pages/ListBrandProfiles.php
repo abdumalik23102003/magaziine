@@ -4,7 +4,7 @@ namespace App\Filament\Partner\Resources\Brands\Pages;
 
 use App\Filament\Partner\Resources\Brands\BrandProfileResource;
 use App\Models\Brand;
-use App\Services\PartnerService;
+use App\Services\Catalog\PartnerService;
 use Filament\Resources\Pages\ListRecords;
 
 class ListBrandProfiles extends ListRecords

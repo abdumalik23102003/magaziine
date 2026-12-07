@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Tma;
 
 use App\Http\Controllers\Controller;
-use App\Services\AvatarService;
-use App\Services\TelegramAuthService;
-use App\Services\TelegramLinkService;
+use App\Services\Accounts\AvatarService;
+use App\Services\Accounts\TelegramAuthService;
+use App\Services\Accounts\TelegramLinkService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

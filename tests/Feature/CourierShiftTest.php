@@ -7,7 +7,7 @@ use App\Models\Courier;
 use App\Models\CourierShift;
 use App\Models\Order;
 use App\Models\User;
-use App\Services\CourierShiftService;
+use App\Services\Couriers\CourierShiftService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;

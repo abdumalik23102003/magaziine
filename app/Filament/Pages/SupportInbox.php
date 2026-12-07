@@ -5,7 +5,7 @@ namespace App\Filament\Pages;
 use App\Models\CannedReply;
 use App\Models\SupportConversation;
 use App\Models\User;
-use App\Services\SupportInboxService;
+use App\Services\Helpdesk\SupportInboxService;
 use App\Support\Staff;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;

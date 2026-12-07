@@ -6,7 +6,7 @@ use App\Enums\UserRole;
 use App\Models\Product;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
-use App\Services\ProductService;
+use App\Services\Catalog\ProductService;
 use Illuminate\Database\Eloquent\Model;
 
 /**

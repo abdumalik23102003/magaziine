@@ -5,7 +5,8 @@ namespace App\Filament\Partner\Resources\Orders;
 use App\Enums\UserRole;
 use App\Filament\Partner\Resources\Orders\Pages\ListOrderItems;
 use App\Models\OrderItem;
-use App\Services\PartnerService;
+use App\Services\Catalog\PartnerService;
+use App\Support\Money;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
@@ -69,11 +70,11 @@ class OrderItemResource extends Resource
                 TextColumn::make('quantity')
                     ->numeric(),
                 TextColumn::make('price')
-                    ->formatStateUsing(fn ($state): string => \App\Support\Money::display($state)),
+                    ->formatStateUsing(fn ($state): string => Money::display($state)),
                 TextColumn::make('line_total')
                     ->label('Total')
                     ->state(fn (OrderItem $record): float => (float) $record->price * (float) $record->quantity)
-                    ->formatStateUsing(fn ($state): string => \App\Support\Money::display($state)),
+                    ->formatStateUsing(fn ($state): string => Money::display($state)),
                 TextColumn::make('order.created_at')
                     ->label('Date')
                     ->dateTime(),

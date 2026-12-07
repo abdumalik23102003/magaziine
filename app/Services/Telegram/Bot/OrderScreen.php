@@ -4,8 +4,8 @@ namespace App\Services\Telegram\Bot;
 
 use App\Models\Order;
 use App\Models\OrderItem;
-use App\Services\OrderItemChanges;
-use App\Services\OrderService;
+use App\Services\Orders\OrderItemChanges;
+use App\Services\Orders\OrderService;
 use App\Support\LocalDay;
 use App\Support\Money;
 use App\Support\OrderTimeline;

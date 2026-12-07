@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Tma;
 
 use App\Http\Controllers\Controller;
-use App\Services\TelegramAuthService;
+use App\Services\Accounts\TelegramAuthService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 

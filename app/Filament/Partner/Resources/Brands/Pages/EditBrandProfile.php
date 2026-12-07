@@ -3,7 +3,7 @@
 namespace App\Filament\Partner\Resources\Brands\Pages;
 
 use App\Filament\Partner\Resources\Brands\BrandProfileResource;
-use App\Services\BrandStoryService;
+use App\Services\Catalog\BrandStoryService;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;

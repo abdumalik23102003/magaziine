@@ -4,7 +4,7 @@ namespace App\Filament\Resources\Products\Actions;
 
 use App\Enums\ApprovalStatus;
 use App\Models\Product;
-use App\Services\ProductService;
+use App\Services\Catalog\ProductService;
 use DomainException;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;

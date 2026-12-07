@@ -4,7 +4,7 @@ namespace App\Filament\Resources\Orders\Actions;
 
 use App\Enums\OrderStatus;
 use App\Models\Order;
-use App\Services\EtaService;
+use App\Services\Orders\EtaService;
 use Filament\Actions\Action;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
@@ -15,7 +15,7 @@ class EtaActions
     public static function change(): Action
     {
         return Action::make('changeEta')
-            ->label("Yetib borish vaqti")
+            ->label('Yetib borish vaqti')
             ->icon('heroicon-o-clock')
             ->color('gray')
             ->schema([

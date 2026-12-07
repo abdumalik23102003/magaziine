@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Models\Brand;
 use App\Models\ProductImage;
 use App\Models\User;
-use App\Services\BrandService;
+use App\Services\Catalog\BrandService;
 use Tests\TestCase;
 
 class MediaUrlTest extends TestCase

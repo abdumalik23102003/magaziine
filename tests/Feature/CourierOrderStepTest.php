@@ -3,10 +3,13 @@
 namespace Tests\Feature;
 
 use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
 use App\Models\Courier;
 use App\Models\Order;
+use App\Models\OrderStatusLog;
 use App\Models\User;
-use App\Services\CourierOrderService;
+use App\Services\Couriers\CourierOrderService;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
 use Tests\Concerns\MakesCouriers;
@@ -44,7 +47,7 @@ class CourierOrderStepTest extends TestCase
         $this->assertSame(OrderStatus::Assigned, $order->status);
         $this->assertNotNull($order->assigned_at);
         $this->assertSame($this->courierOf($user)->id, (int) $order->courier_id);
-        $this->assertSame(1, \App\Models\OrderStatusLog::query()
+        $this->assertSame(1, OrderStatusLog::query()
             ->where('order_id', $order->id)->where('to_status', 'assigned')->where('actor_type', 'courier')->count());
     }
 
@@ -108,7 +111,7 @@ class CourierOrderStepTest extends TestCase
         $service->advance($courier, $order->id);
         $order->refresh();
         $this->assertSame(OrderStatus::Delivered, $order->status);
-        $this->assertSame(\App\Enums\PaymentStatus::Collected, $order->payment_status);
+        $this->assertSame(PaymentStatus::Collected, $order->payment_status);
         $this->assertSame('12.00', (string) $order->collected_amount);
     }
 
@@ -118,7 +121,7 @@ class CourierOrderStepTest extends TestCase
         $courier = $this->courierOf($user);
         $foreign = $this->order(OrderStatus::OnTheWay);
 
-        $this->expectException(\Illuminate\Database\Eloquent\ModelNotFoundException::class);
+        $this->expectException(ModelNotFoundException::class);
         app(CourierOrderService::class)->advance($courier, $foreign->id);
     }
 

@@ -6,7 +6,7 @@ use App\Filament\Resources\Orders\Actions\CourierAssignActions;
 use App\Filament\Resources\Orders\Actions\EtaActions;
 use App\Filament\Resources\Orders\OrderResource;
 use App\Filament\Resources\Orders\Pages\Concerns\EditsOrder360;
-use App\Services\OrderHistory;
+use App\Services\Orders\OrderHistory;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Collection;

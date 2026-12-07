@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use App\Services\CartService;
-use App\Services\LoginCodeService;
-use App\Services\SupportChatService;
-use App\Services\WishlistService;
+use App\Services\Accounts\LoginCodeService;
+use App\Services\Helpdesk\SupportChatService;
+use App\Services\Orders\CartService;
+use App\Services\Orders\WishlistService;
 use App\Support\Visitor;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;

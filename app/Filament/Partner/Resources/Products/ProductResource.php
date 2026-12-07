@@ -10,7 +10,7 @@ use App\Filament\Partner\Resources\Products\Tables\ProductsTable;
 use App\Filament\Resources\Products\RelationManagers\ImagesRelationManager;
 use App\Filament\Resources\Products\RelationManagers\VariantsRelationManager;
 use App\Models\Product;
-use App\Services\PartnerService;
+use App\Services\Catalog\PartnerService;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;

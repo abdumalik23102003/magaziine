@@ -9,7 +9,7 @@ use App\Models\AuditLog;
 use App\Models\Courier;
 use App\Models\Order;
 use App\Models\User;
-use App\Services\OrderAssignmentService;
+use App\Services\Couriers\OrderAssignmentService;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;

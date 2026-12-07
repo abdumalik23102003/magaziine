@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Enums\CourierTransactionType as Type;
 use App\Models\Courier;
 use App\Models\User;
-use App\Services\CourierLedger;
+use App\Services\Couriers\CourierLedger;
 use App\Support\CourierText;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\MakesCouriers;

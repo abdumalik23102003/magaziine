@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Tma;
 
 use App\Http\Controllers\CheckoutController as WebCheckoutController;
 use App\Http\Controllers\Controller;
-use App\Services\CartService;
+use App\Services\Orders\CartService;
 use App\Support\Money;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;

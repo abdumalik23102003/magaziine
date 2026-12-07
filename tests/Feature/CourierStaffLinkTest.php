@@ -6,7 +6,7 @@ use App\Filament\Pages\StaffTelegram;
 use App\Models\AuditLog;
 use App\Models\TelegramToken;
 use App\Models\User;
-use App\Services\StaffTelegramService;
+use App\Services\Accounts\StaffTelegramService;
 use App\Services\Telegram\Bot\BotKernel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;

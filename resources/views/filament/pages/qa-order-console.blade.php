@@ -83,11 +83,11 @@
                         <button type="button" class="pos-btn pos-btn-green" wire:click="takeOrder">Kuryer oladi</button>
                     @endif
 
-                    @if (app(\App\Services\OrderAssignmentService::class)->canAssign($order))
+                    @if (app(\App\Services\Couriers\OrderAssignmentService::class)->canAssign($order))
                         <button type="button" class="pos-btn pos-btn-blue" wire:click="assignCourier">Kuryer biriktirish</button>
                     @endif
 
-                    @if (app(\App\Services\OrderAssignmentService::class)->canUnassign($order))
+                    @if (app(\App\Services\Couriers\OrderAssignmentService::class)->canUnassign($order))
                         <button type="button" class="pos-btn pos-btn-ghost" wire:click="unassignCourier" wire:confirm="Kuryer olib tashlanadi. Davom etamizmi?">Kuryerni olib tashlash</button>
                     @endif
 
@@ -116,7 +116,7 @@
                 @endif
 
                 {{-- Kassa --}}
-                @if (app(\App\Services\CashierService::class)->canConfirm($order))
+                @if (app(\App\Services\Orders\CashierService::class)->canConfirm($order))
                     <h3 class="pos-h2" style="font-size:1rem">Kassa</h3>
                     <div style="margin-bottom:1rem">
                         <button type="button" class="pos-btn pos-btn-green" wire:click="confirmPayment" wire:confirm="Pul olinganini tasdiqlaysizmi? Buyurtma yakunlanadi.">Summani tasdiqlash</button>

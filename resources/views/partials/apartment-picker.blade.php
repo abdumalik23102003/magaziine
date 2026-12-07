@@ -1,6 +1,6 @@
 {{-- Katalog filtri: "Punkt: Avtomatik | nomi". $field va $label katalog sahifasidan keladi. --}}
 @php
-    $selection = app(\App\Services\ApartmentSelection::class);
+    $selection = app(\App\Services\Apartments\ApartmentSelection::class);
     $apartments = $selection->options();
     $chosen = $selection->chosen();
     $active = $selection->current(auth()->user());

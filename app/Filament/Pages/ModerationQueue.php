@@ -2,7 +2,7 @@
 
 namespace App\Filament\Pages;
 
-use App\Services\ModerationQueueService;
+use App\Services\Catalog\ModerationQueueService;
 use App\Support\Staff;
 use DomainException;
 use Filament\Notifications\Notification;

@@ -3,7 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Models\User;
-use App\Services\StaffTelegramService;
+use App\Services\Accounts\StaffTelegramService;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;

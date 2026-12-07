@@ -5,7 +5,7 @@ namespace App\Services\Api;
 use App\Enums\UserRole;
 use App\Models\ApiToken;
 use App\Models\User;
-use App\Services\ApartmentContext;
+use App\Services\Apartments\ApartmentContext;
 use Illuminate\Support\Str;
 
 /**

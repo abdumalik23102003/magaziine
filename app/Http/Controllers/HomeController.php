@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
-use App\Services\BrandService;
-use App\Services\PostService;
+use App\Services\Catalog\BrandService;
+use App\Services\Catalog\PostService;
 use Illuminate\Contracts\View\View;
 
 class HomeController extends Controller

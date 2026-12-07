@@ -3,8 +3,8 @@
 namespace App\Services\Telegram\Bot;
 
 use App\Models\Courier;
-use App\Services\CourierInviteService;
-use App\Services\CourierService;
+use App\Services\Couriers\CourierInviteService;
+use App\Services\Couriers\CourierService;
 use Illuminate\Validation\ValidationException;
 
 /** `/start courier_<token>`: taklif bilan kelgan odam telefon yuboradi va o'z mijoz hisobida kuryer bo'ladi. */

@@ -5,8 +5,8 @@ namespace App\Filament\Pages\Concerns;
 use App\Enums\CourierTransactionType as Type;
 use App\Models\Courier;
 use App\Models\CourierShift;
-use App\Services\CourierLedger;
-use App\Services\ShiftSettlement;
+use App\Services\Couriers\CourierLedger;
+use App\Services\Couriers\ShiftSettlement;
 use App\Support\Staff;
 use Filament\Actions\Action;
 use Filament\Forms\Components\TextInput;
@@ -26,7 +26,7 @@ trait ManagesCourierMoney
             ->icon('heroicon-o-arrow-down-tray')
             ->color('success')
             ->modalHeading(fn (array $arguments): string => 'Naqd topshirildi: '.$this->courierName($arguments))
-            ->modalDescription("Kuryer kassaga topshirgan summani kiriting. Qarz shu summaga kamayadi.")
+            ->modalDescription('Kuryer kassaga topshirgan summani kiriting. Qarz shu summaga kamayadi.')
             ->fillForm(function (array $arguments): array {
                 $debt = app(CourierLedger::class)->cashDebt($this->courierFrom($arguments));
 
@@ -101,7 +101,7 @@ trait ManagesCourierMoney
             ->icon($icon)
             ->color($color)
             ->modalHeading(fn (array $arguments): string => $label.': '.$this->courierName($arguments))
-            ->modalDescription($signed ? "Musbat summa qarzni oshiradi, manfiy kamaytiradi." : null)
+            ->modalDescription($signed ? 'Musbat summa qarzni oshiradi, manfiy kamaytiradi.' : null)
             ->fillForm(function (array $arguments) use ($type): array {
                 if ($type !== Type::Payout) {
                     return [];

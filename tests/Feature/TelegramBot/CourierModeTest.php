@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace Tests\Feature\TelegramBot;
 
+use App\Enums\OrderStatus;
 use App\Models\Courier;
+use App\Models\Order;
 use App\Models\User;
-use App\Services\CourierService;
+use App\Services\Couriers\CourierService;
 use App\Services\Telegram\Bot\BotKernel;
+use App\Services\Telegram\CourierOrderNotifier;
 use App\Support\BotMode;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
@@ -174,11 +177,11 @@ class CourierModeTest extends TestCase
 
     public function test_order_messages_carry_the_courier_app_button(): void
     {
-        $notifier = app(\App\Services\Telegram\CourierOrderNotifier::class);
-        $order = \App\Models\Order::create([
+        $notifier = app(CourierOrderNotifier::class);
+        $order = Order::create([
             'user_id' => User::factory()->create()->id,
             'customer_name' => 'Ali',
-            'status' => \App\Enums\OrderStatus::Assigned,
+            'status' => OrderStatus::Assigned,
             'total_price' => '12.00',
             'cash_due' => '12.00',
             'courier_id' => $this->courier->id,

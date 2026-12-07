@@ -4,7 +4,7 @@ namespace App\Services\Telegram\Bot;
 
 use App\Models\Courier;
 use App\Models\Order;
-use App\Services\CourierShiftService;
+use App\Services\Couriers\CourierShiftService;
 use App\Services\Telegram\BotChatSync;
 use App\Services\Telegram\CourierLocationSender;
 use App\Support\BotMode;

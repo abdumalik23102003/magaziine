@@ -8,7 +8,8 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\User;
-use App\Services\CourierOrderService;
+use App\Services\Couriers\CourierOrderService;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
 use Tests\Concerns\MakesCouriers;
@@ -77,7 +78,7 @@ class CourierUnavailableItemTest extends TestCase
         $other = $this->makeCourier(onShift: true);
         [$order, $item] = $this->arrivedWithItem($other);
 
-        $this->expectException(\Illuminate\Database\Eloquent\ModelNotFoundException::class);
+        $this->expectException(ModelNotFoundException::class);
         app(CourierOrderService::class)->markUnavailable($this->courierOf($user), $order->id, $item->id, 'other');
     }
 

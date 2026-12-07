@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Courier;
 
 use App\Http\Controllers\Controller;
-use App\Services\CourierShiftService;
+use App\Services\Couriers\CourierShiftService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 

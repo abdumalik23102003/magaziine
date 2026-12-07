@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Services\CourierLocationService;
+use App\Services\Couriers\CourierLocationService;
 use Illuminate\Console\Command;
 
 class PurgeCourierLocations extends Command

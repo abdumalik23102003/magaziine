@@ -9,7 +9,7 @@ use App\Filament\Widgets\SalesTrendChart;
 use App\Models\Apartment;
 use App\Models\Order;
 use App\Models\User;
-use App\Services\SalesAnalytics;
+use App\Services\Reporting\SalesAnalytics;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Livewire\Livewire;

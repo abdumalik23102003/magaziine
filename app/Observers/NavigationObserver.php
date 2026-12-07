@@ -2,7 +2,7 @@
 
 namespace App\Observers;
 
-use App\Services\NavigationService;
+use App\Services\Catalog\NavigationService;
 use Illuminate\Database\Eloquent\Model;
 
 /** Kategoriya, brend, post yoki mahsulot o'zgarganda Katalog dropdowni keshi tozalanadi. */

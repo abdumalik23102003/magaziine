@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Services\TelegramAuthService;
-use App\Services\WebSignIn;
+use App\Services\Accounts\TelegramAuthService;
+use App\Services\Accounts\WebSignIn;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;

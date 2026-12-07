@@ -4,9 +4,10 @@ namespace App\Services\Telegram\Bot;
 
 use App\Models\Courier;
 use App\Models\User;
-use App\Services\CourierInviteService;
-use App\Services\CourierService;
-use App\Services\StaffTelegramService;
+use App\Services\Accounts\StaffTelegramService;
+use App\Services\Couriers\CourierInviteService;
+use App\Services\Couriers\CourierService;
+use App\Support\Money;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -246,7 +247,7 @@ class StaffScreen
             'name' => e($courier->user?->name ?? '—'),
             'phone' => e($courier->phone),
             'vehicle' => $c->t('staff_menu.vehicle.'.$courier->vehicle->value),
-            'rate' => \App\Support\Money::display($courier->delivery_rate),
+            'rate' => Money::display($courier->delivery_rate),
             'status' => $c->t('staff_menu.status.'.$courier->status->value),
             'shift' => $c->t('staff_menu.shift.'.($courier->on_shift ? 'on' : 'off')),
         ]), [

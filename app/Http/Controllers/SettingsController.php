@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\AvatarService;
+use App\Services\Accounts\AvatarService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

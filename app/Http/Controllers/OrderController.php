@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use App\Models\OrderItem;
-use App\Services\CartService;
-use App\Services\OrderItemChanges;
-use App\Services\OrderService;
+use App\Services\Orders\CartService;
+use App\Services\Orders\OrderItemChanges;
+use App\Services\Orders\OrderService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

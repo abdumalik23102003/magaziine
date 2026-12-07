@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Courier;
 
 use App\Http\Controllers\Controller;
-use App\Services\CourierLocationService;
+use App\Services\Couriers\CourierLocationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 

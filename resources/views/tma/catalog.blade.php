@@ -37,7 +37,7 @@
     <button type="submit" class="btn btn-icon" aria-label="Search" style="width: 3rem; height: auto"><i class="bi bi-search"></i></button>
 </form>
 
-@php($pointSelection = app(\App\Services\ApartmentSelection::class))
+@php($pointSelection = app(\App\Services\Apartments\ApartmentSelection::class))
 @php($points = $pointSelection->options())
 @php($chosenPoint = $pointSelection->chosen())
 @if ($points->count() > 1)

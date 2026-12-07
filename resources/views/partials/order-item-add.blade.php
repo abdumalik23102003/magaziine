@@ -10,7 +10,7 @@
                 <option value="{{ $variant->id }}">{{ $variant->product?->name }} — {{ $variant->name }} ({{ \App\Support\Money::display($variant->final_price) }})</option>
             @endforeach
         </select>
-        <input type="number" name="quantity" value="1" min="1" max="{{ \App\Services\CartService::MAX_QTY }}"
+        <input type="number" name="quantity" value="1" min="1" max="{{ \App\Services\Orders\CartService::MAX_QTY }}"
             class="w-20 rounded-lg border border-border-glass bg-transparent px-2 py-2 text-sm font-mono text-text-crisp" aria-label="Quantity">
         <button type="submit" class="rounded-full bg-primary px-5 py-2 font-display text-xs font-bold uppercase tracking-wider text-black">Add item</button>
     </form>

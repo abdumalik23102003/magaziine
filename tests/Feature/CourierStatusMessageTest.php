@@ -6,7 +6,7 @@ use App\Enums\OrderStatus;
 use App\Models\Courier;
 use App\Models\Order;
 use App\Models\User;
-use App\Services\OrderStateMachine;
+use App\Services\Orders\OrderStateMachine;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;

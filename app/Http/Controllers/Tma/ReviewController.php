@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Tma;
 use App\Http\Controllers\Controller;
 use App\Models\Comment;
 use App\Models\Product;
-use App\Services\CommentService;
+use App\Services\Catalog\CommentService;
 use DomainException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

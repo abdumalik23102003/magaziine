@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Courier;
 
 use App\Http\Controllers\Controller;
-use App\Services\CourierDaySummary;
+use App\Services\Couriers\CourierDaySummary;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 

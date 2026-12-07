@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
-use App\Services\CommentService;
-use App\Services\PostService;
+use App\Services\Catalog\CommentService;
+use App\Services\Catalog\PostService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 

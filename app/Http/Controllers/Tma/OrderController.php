@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Tma;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
-use App\Services\OrderItemChanges;
-use App\Services\OrderService;
+use App\Services\Orders\OrderItemChanges;
+use App\Services\Orders\OrderService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

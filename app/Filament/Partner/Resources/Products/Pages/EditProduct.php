@@ -4,7 +4,7 @@ namespace App\Filament\Partner\Resources\Products\Pages;
 
 use App\Filament\Partner\Resources\Products\ProductResource;
 use App\Filament\Resources\Products\Actions\ProductActions;
-use App\Services\PartnerService;
+use App\Services\Catalog\PartnerService;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 

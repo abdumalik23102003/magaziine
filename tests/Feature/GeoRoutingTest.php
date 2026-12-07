@@ -5,11 +5,12 @@ namespace Tests\Feature;
 use App\Models\Apartment;
 use App\Models\Product;
 use App\Models\ProductVariant;
-use App\Services\ApartmentResolver;
+use App\Services\Apartments\ApartmentResolver;
 use App\Services\Routing\HaversineDriver;
 use App\Services\Routing\OsrmDriver;
 use App\Services\Routing\RouteResult;
 use App\Services\Routing\RoutingService;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -80,7 +81,7 @@ class GeoRoutingTest extends TestCase
     {
         $this->point('A', 41.30, 69.20);
 
-        $this->expectException(\Illuminate\Database\QueryException::class);
+        $this->expectException(QueryException::class);
         $this->point('B', 41.30, 69.20);
     }
 

@@ -4,7 +4,7 @@ namespace App\Models\Concerns;
 
 use App\Models\Apartment;
 use App\Models\Scopes\ApartmentScope;
-use App\Services\ApartmentContext;
+use App\Services\Apartments\ApartmentContext;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /** apartment_id + ApartmentScope; yangi yozuv nuqtasi berilmasa joriy nuqta (yoki Asosiy) olinadi. */

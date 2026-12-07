@@ -3,8 +3,8 @@
 namespace App\Observers;
 
 use App\Models\Brand;
-use App\Services\BrandService;
-use App\Services\BrandStoryService;
+use App\Services\Catalog\BrandService;
+use App\Services\Catalog\BrandStoryService;
 use Illuminate\Support\Facades\Storage;
 
 class BrandObserver

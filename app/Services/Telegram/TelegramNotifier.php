@@ -5,7 +5,7 @@ namespace App\Services\Telegram;
 use App\Models\Order;
 use App\Models\SupportMessage;
 use App\Models\User;
-use App\Services\CourierLocationService;
+use App\Services\Couriers\CourierLocationService;
 use App\Support\Money;
 use App\Support\OrderTimeline;
 use Illuminate\Support\Facades\Cache;

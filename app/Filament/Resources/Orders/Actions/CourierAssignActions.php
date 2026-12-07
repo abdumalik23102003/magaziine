@@ -4,7 +4,7 @@ namespace App\Filament\Resources\Orders\Actions;
 
 use App\Models\Courier;
 use App\Models\Order;
-use App\Services\OrderAssignmentService;
+use App\Services\Couriers\OrderAssignmentService;
 use App\Support\CourierState;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;

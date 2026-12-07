@@ -4,7 +4,7 @@ namespace App\Filament\Partner\Resources\Posts\Pages;
 
 use App\Filament\Partner\Resources\Posts\PostResource;
 use App\Filament\Resources\Posts\Pages\EditPost as AdminEditPost;
-use App\Services\PartnerService;
+use App\Services\Catalog\PartnerService;
 use Illuminate\Database\Eloquent\Model;
 
 class EditPost extends AdminEditPost

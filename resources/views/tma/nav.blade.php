@@ -1,4 +1,4 @@
-@inject('tmaCart', 'App\Services\CartService')
+@inject('tmaCart', 'App\Services\Orders\CartService')
 @php($tmaCount = $tmaCart->summary()['count'])
 <nav class="tabbar" aria-label="Shop sections">
     <a href="{{ route('tma.home') }}" class="{{ request()->routeIs('tma.home', 'tma.products.show') ? 'on' : '' }}"><i class="bi bi-shop" aria-hidden="true"></i>Shop</a>

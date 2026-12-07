@@ -3,7 +3,7 @@
 use App\Http\Controllers\Auth\EmailCodeController;
 use App\Http\Controllers\Auth\SocialAuthController;
 use App\Http\Controllers\Auth\TelegramWidgetController;
-use App\Services\SocialAuthService;
+use App\Services\Accounts\SocialAuthService;
 use Illuminate\Support\Facades\Route;
 
 // Parolsiz kirish usullari: email kod, Google/GitHub, Telegram. web.php oxirida ulanadi.

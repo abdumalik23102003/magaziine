@@ -12,7 +12,7 @@ use App\Models\Courier;
 use App\Models\CourierShift;
 use App\Models\Order;
 use App\Models\User;
-use App\Services\CourierService;
+use App\Services\Couriers\CourierService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;

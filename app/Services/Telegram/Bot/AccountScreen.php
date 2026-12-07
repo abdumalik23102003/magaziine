@@ -2,10 +2,11 @@
 
 namespace App\Services\Telegram\Bot;
 
-use App\Services\AccountMerger;
-use App\Services\AvatarService;
+use App\Services\Accounts\AccountMerger;
+use App\Services\Accounts\AvatarService;
+use App\Services\Accounts\TelegramLinkService;
 use App\Services\Telegram\TelegramNotifier;
-use App\Services\TelegramLinkService;
+use App\Support\BotMode;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -162,7 +163,7 @@ class AccountScreen
             $rows[] = [$c->button($c->t('settings.disconnect'), 'dc')];
         }
         if ($user->isCourier()) {
-            $courierMode = $c->mode() === \App\Support\BotMode::COURIER;
+            $courierMode = $c->mode() === BotMode::COURIER;
             $rows[] = [$c->button($c->t($courierMode ? 'menu.to_customer' : 'menu.to_courier'), 'cm:'.($courierMode ? 'customer' : 'courier'))];
         }
         $rows[] = [$c->button($c->t('menu.profile'), 'prof')];

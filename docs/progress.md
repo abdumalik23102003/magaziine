@@ -54,7 +54,7 @@ Skriptlar yozilgan, lekin muallif testlarni yurgizib tasdiqlamaguncha "tayyor" f
 ## FAZA M natijasi (kuryer qarzi va ish haqi)
 
 - Qoida: kuryer buyurtmani qabul qilishi bilan summa zimmasiga yoziladi (`custody`, naqd summa bo'lsa); olib tashlash, bekor, yetkazilmadi, tovar qaytdi: `custody_release`; kassaga topshirish: `handover`; ish haqi (`earning`) faqat kassir buyurtmani yopgach.
-- `App\Services\CourierCustody::sync()` buyurtma holatidan hisoblaydi, `OrderCustodyObserver` har saqlashda chaqiradi (idempotent). Migratsiya: `courier_transactions.cycle` (bir buyurtmada zimma bir necha marta ochilib yopilishi mumkin, unikal: order_id + type + cycle).
+- `App\Services\Couriers\CourierCustody::sync()` buyurtma holatidan hisoblaydi, `OrderCustodyObserver` har saqlashda chaqiradi (idempotent). Migratsiya: `courier_transactions.cycle` (bir buyurtmada zimma bir necha marta ochilib yopilishi mumkin, unikal: order_id + type + cycle).
 - Kassir yopganda: zimma bor bo'lsa faqat olingan summa farqi `adjustment` bilan tuzatiladi; zimma hech qachon bo'lmagan eski buyurtmada eski yo'l (`collect`).
 - Eski ochiq buyurtmalar uchun: `php artisan courier:backfill-custody` (`--dry-run`), qayta yurgizish xavfsiz.
 - Ekranlar: kuryer hisobi (Zimmada, Kutilmoqda), kassa "Kuryer hisobi" (Topshirishi kerak, Zimmada, Ish haqi yopilgan, Kutilmoqda), smena yakuni (jami zimmada). Hisobot "yig'ilgan" = collect + custody + release.

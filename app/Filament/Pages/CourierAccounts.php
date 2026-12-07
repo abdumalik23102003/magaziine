@@ -4,8 +4,8 @@ namespace App\Filament\Pages;
 
 use App\Filament\Pages\Concerns\ManagesCourierMoney;
 use App\Models\Courier;
-use App\Services\CourierBalances;
-use App\Services\CourierLedger;
+use App\Services\Couriers\CourierBalances;
+use App\Services\Couriers\CourierLedger;
 use App\Support\Staff;
 use Filament\Pages\Page;
 use Illuminate\Support\Collection;

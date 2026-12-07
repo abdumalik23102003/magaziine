@@ -1,5 +1,5 @@
 @php
-    $socialProviders = app(\App\Services\SocialAuthService::class)->enabled();
+    $socialProviders = app(\App\Services\Accounts\SocialAuthService::class)->enabled();
     $telegramBot = filled(config('telegram.bot_token')) && filled(config('telegram.bot_username'))
         ? ltrim((string) config('telegram.bot_username'), '@')
         : null;

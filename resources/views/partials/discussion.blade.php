@@ -58,7 +58,7 @@
             @endunless
 
             <label for="comment-body" class="sr-only">Your comment</label>
-            <textarea id="comment-body" name="body" rows="3" maxlength="{{ \App\Services\CommentService::MAX_LENGTH }}" placeholder="Share your experience or ask a question..." class="{{ $input }}">{{ $mainFormActive ? old('body') : '' }}</textarea>
+            <textarea id="comment-body" name="body" rows="3" maxlength="{{ \App\Services\Catalog\CommentService::MAX_LENGTH }}" placeholder="Share your experience or ask a question..." class="{{ $input }}">{{ $mainFormActive ? old('body') : '' }}</textarea>
 
             @if ($mainFormActive && $errors->any())
                 <p class="mt-2 text-sm font-mono text-red-300" role="alert">{{ $errors->first('body') ?: $errors->first('rating') }}</p>

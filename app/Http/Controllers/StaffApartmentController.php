@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\ApartmentContext;
+use App\Services\Apartments\ApartmentContext;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 

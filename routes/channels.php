@@ -2,7 +2,7 @@
 
 use App\Models\SupportConversation;
 use App\Models\User;
-use App\Services\ApartmentContext;
+use App\Services\Apartments\ApartmentContext;
 use Illuminate\Support\Facades\Broadcast;
 
 /*

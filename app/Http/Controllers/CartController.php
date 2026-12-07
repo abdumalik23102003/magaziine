@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\CartService;
+use App\Services\Orders\CartService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;

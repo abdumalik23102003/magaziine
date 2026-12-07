@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\CartService;
-use App\Services\CheckoutPlacement;
-use App\Services\OrderService;
+use App\Services\Orders\CartService;
+use App\Services\Orders\CheckoutPlacement;
+use App\Services\Orders\OrderService;
 use App\Support\CheckoutRules;
 use App\Support\Money;
 use Illuminate\Contracts\View\View;

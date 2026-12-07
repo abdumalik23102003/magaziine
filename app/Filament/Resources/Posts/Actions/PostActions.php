@@ -4,7 +4,7 @@ namespace App\Filament\Resources\Posts\Actions;
 
 use App\Enums\PostStatus;
 use App\Models\Post;
-use App\Services\PostService;
+use App\Services\Catalog\PostService;
 use DomainException;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;

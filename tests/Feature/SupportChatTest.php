@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\SupportConversation;
 use App\Models\User;
-use App\Services\SupportChatService;
+use App\Services\Helpdesk\SupportChatService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

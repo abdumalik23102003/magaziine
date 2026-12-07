@@ -12,7 +12,7 @@
             </select>
         </label>
         <label class="field"><span>Quantity</span>
-            <input type="number" name="quantity" value="1" min="1" max="{{ \App\Services\CartService::MAX_QTY }}">
+            <input type="number" name="quantity" value="1" min="1" max="{{ \App\Services\Orders\CartService::MAX_QTY }}">
         </label>
         <button type="submit" class="btn btn-block">Add</button>
     </form>

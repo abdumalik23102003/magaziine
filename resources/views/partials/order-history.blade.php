@@ -1,4 +1,4 @@
-@php($history = app(\App\Services\OrderEditHistory::class)->for($order))
+@php($history = app(\App\Services\Orders\OrderEditHistory::class)->for($order))
 @if ($history->isNotEmpty())
     <div class="border-t border-border-glass pt-4">
         <p class="text-[10px] font-mono font-bold uppercase tracking-widest text-primary">Changes</p>

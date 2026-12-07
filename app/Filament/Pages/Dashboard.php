@@ -3,7 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Models\Apartment;
-use App\Services\SalesAnalytics;
+use App\Services\Reporting\SalesAnalytics;
 use Filament\Forms\Components\Select;
 use Filament\Pages\Dashboard as BaseDashboard;
 use Filament\Pages\Dashboard\Concerns\HasFiltersForm;

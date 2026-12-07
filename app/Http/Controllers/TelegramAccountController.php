@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Enums\UserRole;
+use App\Services\Accounts\TelegramAuthService;
+use App\Services\Accounts\TelegramLinkService;
 use App\Services\Telegram\BotApi;
 use App\Services\Telegram\TelegramUrls;
-use App\Services\TelegramAuthService;
-use App\Services\TelegramLinkService;
 use App\Support\PasswordlessGuard;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;

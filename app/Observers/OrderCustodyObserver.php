@@ -3,7 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Order;
-use App\Services\CourierCustody;
+use App\Services\Couriers\CourierCustody;
 
 /** FAZA M: buyurtma kuryerga biriktirilishi, holati yoki summasi o'zgarganda zimma yozuvlarini moslaydi. */
 class OrderCustodyObserver

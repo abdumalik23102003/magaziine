@@ -3,7 +3,7 @@
 namespace App\Services\Telegram\Bot;
 
 use App\Enums\SenderType;
-use App\Services\SupportChatService;
+use App\Services\Helpdesk\SupportChatService;
 use Illuminate\Support\Str;
 
 /** Support: botdagi xabarlar admin paneldagi "Support inbox" ga tushadi, javob botga qaytadi. */

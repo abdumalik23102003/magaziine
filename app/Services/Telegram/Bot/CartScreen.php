@@ -2,8 +2,9 @@
 
 namespace App\Services\Telegram\Bot;
 
-use App\Services\CartService;
-use App\Services\WishlistService;
+use App\Services\Orders\CartService;
+use App\Services\Orders\WishlistService;
+use App\Support\Money;
 
 /** Savat va sevimlilar (saytdagi bilan bir xil ma'lumot). */
 class CartScreen
@@ -26,7 +27,7 @@ class CartScreen
         // Telegram klaviaturasi cheklangan: bir ekranda 20 tagacha qator.
         foreach (array_slice($cart['items'], 0, 20) as $index => $item) {
             $number = $index + 1;
-            $lines[] = "\n{$number}. <b>".e($item['name']).'</b> ('.e($item['variant']).")\n{$item['qty']} × ".\App\Support\Money::display($item['price']).' = <b>'.\App\Support\Money::display($item['line_total']).'</b>';
+            $lines[] = "\n{$number}. <b>".e($item['name']).'</b> ('.e($item['variant']).")\n{$item['qty']} × ".Money::display($item['price']).' = <b>'.Money::display($item['line_total']).'</b>';
             $rows[] = [
                 $c->button('➖', "ci:{$item['id']}:".($item['qty'] - 1)),
                 $c->button("#{$number}: {$item['qty']}", 'p:'.$item['product_id']),
@@ -35,12 +36,12 @@ class CartScreen
             ];
         }
 
-        $lines[] = "\n".$c->t('cart.subtotal', ['amount' => \App\Support\Money::display($cart['subtotal'])]);
+        $lines[] = "\n".$c->t('cart.subtotal', ['amount' => Money::display($cart['subtotal'])]);
         if ($cart['tax_rate']) {
-            $lines[] = $c->t('cart.tax', ['amount' => \App\Support\Money::display($cart['tax'])]);
+            $lines[] = $c->t('cart.tax', ['amount' => Money::display($cart['tax'])]);
         }
-        $lines[] = $cart['qualifies'] ? $c->t('cart.free') : $c->t('cart.remaining', ['amount' => \App\Support\Money::display($cart['remaining'])]);
-        $lines[] = $c->t('cart.total', ['amount' => \App\Support\Money::display($cart['total'])]);
+        $lines[] = $cart['qualifies'] ? $c->t('cart.free') : $c->t('cart.remaining', ['amount' => Money::display($cart['remaining'])]);
+        $lines[] = $c->t('cart.total', ['amount' => Money::display($cart['total'])]);
 
         $rows[] = [$c->button($c->t('cart.checkout'), 'co:start')];
         $rows[] = [$c->button($c->t('cart.clear'), 'cclr'), $c->button($c->t('menu.catalog'), 'cat')];
@@ -83,7 +84,7 @@ class CartScreen
         $rows = [];
         foreach (array_slice($list['items'], 0, 20) as $index => $item) {
             $number = $index + 1;
-            $lines[] = "\n{$number}. <b>".e($item['name']).'</b> ('.e($item['variant']).") — ".\App\Support\Money::display($item['price']);
+            $lines[] = "\n{$number}. <b>".e($item['name']).'</b> ('.e($item['variant']).') — '.Money::display($item['price']);
             $rows[] = [
                 $c->button("#{$number} 👁", 'p:'.$item['id']),
                 $item['variant_id'] ? $c->button('🛒', 'fa:'.$item['id']) : $c->button('⛔', 'soldout'),

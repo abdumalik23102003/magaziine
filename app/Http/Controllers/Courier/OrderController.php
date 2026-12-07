@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Courier;
 
 use App\Enums\OrderStatus;
 use App\Http\Controllers\Controller;
-use App\Services\CourierLocationService;
-use App\Services\CourierOrderService;
+use App\Services\Couriers\CourierLocationService;
+use App\Services\Couriers\CourierOrderService;
 use App\Services\Telegram\CourierLocationSender;
 use App\Support\AfterResponse;
 use App\Support\CourierText;

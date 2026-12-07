@@ -4,7 +4,7 @@ namespace App\Console\Commands;
 
 use App\Enums\OrderStatus;
 use App\Models\Order;
-use App\Services\CourierCustody;
+use App\Services\Couriers\CourierCustody;
 use Illuminate\Console\Command;
 
 /**

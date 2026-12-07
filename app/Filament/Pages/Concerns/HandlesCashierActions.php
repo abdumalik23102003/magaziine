@@ -5,7 +5,7 @@ namespace App\Filament\Pages\Concerns;
 use App\Filament\Resources\Orders\Actions\CourierAssignActions;
 use App\Models\Courier;
 use App\Models\Order;
-use App\Services\OrderAssignmentService;
+use App\Services\Couriers\OrderAssignmentService;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;

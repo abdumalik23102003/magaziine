@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Tma;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
-use App\Services\CartService;
-use App\Services\WishlistService;
+use App\Services\Orders\CartService;
+use App\Services\Orders\WishlistService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 

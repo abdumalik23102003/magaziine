@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Filament\Partner\Resources\Brands\Pages\EditBrandProfile;
 use App\Models\Brand;
 use App\Models\User;
-use App\Services\BrandStoryService;
+use App\Services\Catalog\BrandStoryService;
 use Filament\Facades\Filament;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;

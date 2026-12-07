@@ -3,7 +3,7 @@
 namespace App\Filament\Widgets;
 
 use App\Enums\UserRole;
-use App\Services\DashboardStatsService;
+use App\Services\Reporting\DashboardStatsService;
 use App\Support\Money;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;

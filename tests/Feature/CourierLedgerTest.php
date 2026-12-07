@@ -7,7 +7,7 @@ use App\Models\Courier;
 use App\Models\CourierTransaction;
 use App\Models\Order;
 use App\Models\User;
-use App\Services\CourierLedger;
+use App\Services\Couriers\CourierLedger;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
 use Tests\Concerns\MakesCouriers;

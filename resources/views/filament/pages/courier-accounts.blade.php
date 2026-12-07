@@ -11,7 +11,7 @@
                 <input type="search" class="pos-search" placeholder="Ism yoki telefon" wire:model.live.debounce.400ms="search">
             </div>
 
-            @php($holdings = app(\App\Services\CourierCustody::class)->holdings($this->rows->pluck('courier')))
+            @php($holdings = app(\App\Services\Couriers\CourierCustody::class)->holdings($this->rows->pluck('courier')))
             @forelse ($this->rows as $row)
                 @php($courier = $row['courier'])
                 <div class="pos-courier" wire:key="acc-{{ $courier->id }}">

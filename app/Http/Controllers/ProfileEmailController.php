@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Mail\EmailChangedMail;
 use App\Models\User;
-use App\Services\AccountMerger;
-use App\Services\LoginCodeService;
-use App\Services\WebSignIn;
+use App\Services\Accounts\AccountMerger;
+use App\Services\Accounts\LoginCodeService;
+use App\Services\Accounts\WebSignIn;
 use App\Support\OneTimeCode;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\UniqueConstraintViolationException;

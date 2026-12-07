@@ -3,7 +3,7 @@
     <form method="POST" action="{{ route('orders.items.update', [$order, $item]) }}" class="flex items-center gap-2">
         @csrf
         @method('PUT')
-        <input type="number" name="quantity" value="{{ (int) $item->quantity }}" min="1" max="{{ \App\Services\CartService::MAX_QTY }}"
+        <input type="number" name="quantity" value="{{ (int) $item->quantity }}" min="1" max="{{ \App\Services\Orders\CartService::MAX_QTY }}"
             class="w-20 rounded-lg border border-border-glass bg-transparent px-2 py-1 text-sm font-mono text-text-crisp" aria-label="Quantity">
         <button type="submit" class="rounded-full border border-primary/30 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-primary hover:bg-primary hover:text-black transition-colors">Update</button>
     </form>

@@ -3,7 +3,7 @@
 namespace App\Services\Telegram\Bot;
 
 use App\Models\Apartment;
-use App\Services\ApartmentSelection;
+use App\Services\Apartments\ApartmentSelection;
 
 /** Botda mijozning punkti: /punkt. Tanlov users.apartment_id da saqlanadi; "Avtomatik" = bo'sh (eng yaqin punkt). */
 class PointScreen

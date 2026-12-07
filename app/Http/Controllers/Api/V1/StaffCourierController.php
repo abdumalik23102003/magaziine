@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Models\Courier;
-use App\Services\CourierBalances;
+use App\Services\Couriers\CourierBalances;
 use App\Support\Money;
 use Illuminate\Http\JsonResponse;
 

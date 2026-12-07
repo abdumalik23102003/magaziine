@@ -6,7 +6,7 @@ use App\Enums\OrderStatus;
 use App\Models\AuditLog;
 use App\Models\Order;
 use App\Models\User;
-use App\Services\EtaService;
+use App\Services\Orders\EtaService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\ValidationException;

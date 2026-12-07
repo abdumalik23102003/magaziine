@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Enums\OrderStatus;
 use App\Models\Courier;
 use App\Models\Order;
+use App\Services\Couriers\CourierLocationService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
@@ -68,8 +69,8 @@ final class OrderTimeline
             ] : null,
             'eta' => ! $closed && $reached < self::index('arrived') ? self::time($order->eta_at) : null,
             'courier' => $courier,
-            'location_url' => $courier !== null && class_exists(\App\Services\CourierLocationService::class)
-                ? app(\App\Services\CourierLocationService::class)->urlFor($order)
+            'location_url' => $courier !== null && class_exists(CourierLocationService::class)
+                ? app(CourierLocationService::class)->urlFor($order)
                 : null,
         ];
     }

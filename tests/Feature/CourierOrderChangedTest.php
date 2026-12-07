@@ -6,7 +6,7 @@ use App\Enums\OrderStatus;
 use App\Models\Courier;
 use App\Models\Order;
 use App\Models\User;
-use App\Services\OrderEditHistory;
+use App\Services\Orders\OrderEditHistory;
 use App\Services\Telegram\CourierOrderNotifier;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;

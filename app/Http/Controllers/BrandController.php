@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\BrandShowRequest;
 use App\Models\Brand;
-use App\Services\BrandService;
-use App\Services\BrandStoryService;
-use App\Services\PostService;
+use App\Services\Catalog\BrandService;
+use App\Services\Catalog\BrandStoryService;
+use App\Services\Catalog\PostService;
 use App\Support\ProductSorting;
 use Illuminate\Contracts\View\View;
 

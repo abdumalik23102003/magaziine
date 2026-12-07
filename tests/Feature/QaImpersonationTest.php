@@ -4,8 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\AuditLog;
 use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\QaImpersonation;
+use App\Services\Accounts\QaImpersonation;
+use App\Services\Reporting\AuditLogger;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\Concerns\MakesCouriers;

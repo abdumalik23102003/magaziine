@@ -5,7 +5,7 @@ namespace App\Filament\Widgets;
 use App\Enums\OrderStatus;
 use App\Enums\UserRole;
 use App\Models\Order;
-use App\Services\CourierBalances;
+use App\Services\Couriers\CourierBalances;
 use App\Support\Money;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;

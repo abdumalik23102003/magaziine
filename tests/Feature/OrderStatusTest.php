@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\OrderStatus;
-use App\Services\OrderStateMachine;
+use App\Services\Orders\OrderStateMachine;
 use Illuminate\Support\Facades\Lang;
 use Tests\TestCase;
 

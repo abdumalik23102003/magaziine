@@ -6,7 +6,8 @@ use App\Enums\OrderStatus;
 use App\Filament\Resources\Orders\Actions\CourierAssignActions;
 use App\Filament\Resources\Orders\Actions\EtaActions;
 use App\Filament\Resources\Orders\OrderResource;
-use App\Services\OrderStateMachine;
+use App\Services\Orders\OrderStateMachine;
+use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
@@ -24,7 +25,7 @@ class EditOrder extends EditRecord
             CourierAssignActions::assign()->after($refresh),
             CourierAssignActions::unassign()->after($refresh),
             EtaActions::change(),
-            \Filament\Actions\Action::make('open360')
+            Action::make('open360')
                 ->label('Order 360')
                 ->icon('heroicon-o-eye')
                 ->color('gray')

@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\ApartmentSelection;
-use App\Services\CheckoutApartment;
+use App\Services\Apartments\ApartmentSelection;
+use App\Services\Orders\CheckoutApartment;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 

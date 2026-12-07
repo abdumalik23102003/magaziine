@@ -2,7 +2,7 @@
 
 namespace App\Filament\Widgets\Concerns;
 
-use App\Services\SalesAnalytics;
+use App\Services\Reporting\SalesAnalytics;
 use Filament\Widgets\Concerns\InteractsWithPageFilters;
 
 /** Dashboard sahifasidagi "davr" va "punkt" filtrlarini widgetlarga yetkazadi. */

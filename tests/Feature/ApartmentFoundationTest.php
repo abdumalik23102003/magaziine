@@ -7,7 +7,7 @@ use App\Models\Courier;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
-use App\Services\ApartmentContext;
+use App\Services\Apartments\ApartmentContext;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\MakesCouriers;
 use Tests\TestCase;

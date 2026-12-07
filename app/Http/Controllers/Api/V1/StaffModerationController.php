@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use App\Services\ModerationQueueService;
+use App\Services\Catalog\ModerationQueueService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 

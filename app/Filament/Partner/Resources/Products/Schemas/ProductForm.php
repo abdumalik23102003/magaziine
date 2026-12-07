@@ -3,7 +3,7 @@
 namespace App\Filament\Partner\Resources\Products\Schemas;
 
 use App\Models\Product;
-use App\Services\PartnerService;
+use App\Services\Catalog\PartnerService;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;

@@ -1,7 +1,7 @@
 @php
     $user = auth()->user();
-    $options = $user ? app(\App\Services\ApartmentContext::class)->switchableFor($user) : [];
-    $picked = app(\App\Services\ApartmentContext::class)->pickedId();
+    $options = $user ? app(\App\Services\Apartments\ApartmentContext::class)->switchableFor($user) : [];
+    $picked = app(\App\Services\Apartments\ApartmentContext::class)->pickedId();
 @endphp
 
 @if ($user && count($options) > 0 && ($user->isAdmin() || count($options) > 1))

@@ -6,7 +6,7 @@ use App\Enums\SenderType;
 use App\Http\Requests\PollSupportMessagesRequest;
 use App\Http\Requests\SendSupportMessageRequest;
 use App\Models\SupportConversation;
-use App\Services\SupportChatService;
+use App\Services\Helpdesk\SupportChatService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;

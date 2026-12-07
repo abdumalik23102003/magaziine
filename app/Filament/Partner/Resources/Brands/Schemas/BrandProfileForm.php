@@ -3,7 +3,7 @@
 namespace App\Filament\Partner\Resources\Brands\Schemas;
 
 use App\Models\Brand;
-use App\Services\BrandStoryService;
+use App\Services\Catalog\BrandStoryService;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;

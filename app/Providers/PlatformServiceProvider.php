@@ -11,7 +11,7 @@ use App\Models\User;
 use App\Observers\AuditObserver;
 use App\Observers\ModerationNotificationObserver;
 use App\Observers\NavigationObserver;
-use App\Services\NavigationService;
+use App\Services\Catalog\NavigationService;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 

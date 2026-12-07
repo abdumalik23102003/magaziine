@@ -5,14 +5,15 @@ namespace App\Filament\Pages;
 use App\Enums\OrderStatus;
 use App\Models\Courier;
 use App\Models\Order;
-use App\Services\CashierService;
-use App\Services\CourierOrderService;
-use App\Services\CourierShiftService;
-use App\Services\OrderAssignmentService;
-use App\Services\OrderStateMachine;
+use App\Services\Couriers\CourierOrderService;
+use App\Services\Couriers\CourierShiftService;
+use App\Services\Couriers\OrderAssignmentService;
+use App\Services\Orders\CashierService;
+use App\Services\Orders\OrderStateMachine;
 use App\Support\Qa;
 use App\Support\Staff;
 use Closure;
+use Database\Seeders\QaScenarioSeeder;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
@@ -273,7 +274,7 @@ class QaOrderConsole extends Page
                     $this->guard();
                     abort_unless(app()->environment(['local', 'testing']), 403);
 
-                    app(\Database\Seeders\QaScenarioSeeder::class)->run();
+                    app(QaScenarioSeeder::class)->run();
 
                     $this->orderId = null;
                     unset($this->orders, $this->order, $this->couriers, $this->staffTargets, $this->forceTargets);

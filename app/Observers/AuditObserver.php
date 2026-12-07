@@ -6,7 +6,7 @@ use App\Models\Order;
 use App\Models\Post;
 use App\Models\Product;
 use App\Models\User;
-use App\Services\AuditLogger;
+use App\Services\Reporting\AuditLogger;
 use BackedEnum;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;

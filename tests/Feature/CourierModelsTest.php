@@ -10,7 +10,7 @@ use App\Models\CourierInvite;
 use App\Models\CourierShift;
 use App\Models\Order;
 use App\Models\User;
-use App\Services\AccountMerger;
+use App\Services\Accounts\AccountMerger;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;

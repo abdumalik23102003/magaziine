@@ -6,7 +6,7 @@
 <div class="mx-auto max-w-md py-10">
     <div class="dark-glass-card rounded-3xl p-8">
         <h1 class="font-display font-extrabold text-3xl text-text-crisp">Verify your email</h1>
-        <p class="mt-1 text-sm text-text-muted">We sent a 6-digit code to <span class="font-bold text-text-crisp">{{ $email }}</span>. It expires in {{ \App\Services\LoginCodeService::TTL_MINUTES }} minutes. Your email changes only after you enter it.</p>
+        <p class="mt-1 text-sm text-text-muted">We sent a 6-digit code to <span class="font-bold text-text-crisp">{{ $email }}</span>. It expires in {{ \App\Services\Accounts\LoginCodeService::TTL_MINUTES }} minutes. Your email changes only after you enter it.</p>
 
         @if ($errors->has('email'))
             <p class="mt-4 rounded-xl border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm text-red-300">{{ $errors->first('email') }}</p>

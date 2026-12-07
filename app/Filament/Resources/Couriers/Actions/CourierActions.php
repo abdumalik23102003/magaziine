@@ -4,8 +4,8 @@ namespace App\Filament\Resources\Couriers\Actions;
 
 use App\Enums\CourierVehicle;
 use App\Models\Courier;
-use App\Services\CourierInviteService;
-use App\Services\CourierService;
+use App\Services\Couriers\CourierInviteService;
+use App\Services\Couriers\CourierService;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;

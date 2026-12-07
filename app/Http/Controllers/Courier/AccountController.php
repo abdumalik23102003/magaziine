@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Courier;
 
 use App\Http\Controllers\Controller;
-use App\Services\CourierCustody;
-use App\Services\CourierDaySummary;
-use App\Services\CourierLedger;
+use App\Services\Couriers\CourierCustody;
+use App\Services\Couriers\CourierDaySummary;
+use App\Services\Couriers\CourierLedger;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 

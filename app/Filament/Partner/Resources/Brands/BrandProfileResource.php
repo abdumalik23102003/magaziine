@@ -6,7 +6,7 @@ use App\Filament\Partner\Resources\Brands\Pages\EditBrandProfile;
 use App\Filament\Partner\Resources\Brands\Pages\ListBrandProfiles;
 use App\Filament\Partner\Resources\Brands\Schemas\BrandProfileForm;
 use App\Models\Brand;
-use App\Services\PartnerService;
+use App\Services\Catalog\PartnerService;
 use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Resources\Resource;

@@ -8,7 +8,7 @@ use App\Filament\Resources\Posts\Pages\EditPost;
 use App\Models\Brand;
 use App\Models\Post;
 use App\Models\User;
-use App\Services\PostService;
+use App\Services\Catalog\PostService;
 use DomainException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;

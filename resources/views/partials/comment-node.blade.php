@@ -2,7 +2,7 @@
 @php
     $kids = $children[$comment->id] ?? [];
     $author = $comment->user?->name ?? 'Deleted user';
-    $canDelete = app(\App\Services\CommentService::class)->canDelete(auth()->user(), $comment);
+    $canDelete = app(\App\Services\Catalog\CommentService::class)->canDelete(auth()->user(), $comment);
     $replyActive = (int) old('parent_id') === $comment->id;
     $wrap = match (true) {
         $depth === 0 => '',
@@ -42,7 +42,7 @@
                         @csrf
                         <input type="hidden" name="parent_id" value="{{ $comment->id }}">
                         <label for="reply-{{ $comment->id }}" class="sr-only">Your reply</label>
-                        <textarea id="reply-{{ $comment->id }}" name="body" rows="2" maxlength="{{ \App\Services\CommentService::MAX_LENGTH }}" placeholder="Write a reply..." class="w-full rounded-2xl border border-border-glass bg-surface-carbon px-4 py-3 text-sm text-text-crisp placeholder:text-zinc-500 focus:border-primary focus:outline-none">{{ $replyActive ? old('body') : '' }}</textarea>
+                        <textarea id="reply-{{ $comment->id }}" name="body" rows="2" maxlength="{{ \App\Services\Catalog\CommentService::MAX_LENGTH }}" placeholder="Write a reply..." class="w-full rounded-2xl border border-border-glass bg-surface-carbon px-4 py-3 text-sm text-text-crisp placeholder:text-zinc-500 focus:border-primary focus:outline-none">{{ $replyActive ? old('body') : '' }}</textarea>
                         @if ($replyActive && $errors->any())
                             <p class="mt-2 text-sm font-mono text-red-300" role="alert">{{ $errors->first('body') }}</p>
                         @endif

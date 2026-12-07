@@ -3,7 +3,7 @@
 namespace App\Filament\Partner\Resources\Products\Pages;
 
 use App\Filament\Partner\Resources\Products\ProductResource;
-use App\Services\ProductService;
+use App\Services\Catalog\ProductService;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
 

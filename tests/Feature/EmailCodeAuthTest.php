@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Mail\LoginCodeMail;
 use App\Models\LoginCode;
 use App\Models\User;
-use App\Services\LoginCodeService;
+use App\Services\Accounts\LoginCodeService;
 use App\Support\OneTimeCode;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;

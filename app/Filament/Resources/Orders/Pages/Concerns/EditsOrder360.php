@@ -5,8 +5,8 @@ namespace App\Filament\Resources\Orders\Pages\Concerns;
 use App\Enums\OrderStatus;
 use App\Models\Order;
 use App\Models\ProductVariant;
-use App\Services\OrderEditor;
-use App\Services\OrderStateMachine;
+use App\Services\Orders\OrderEditor;
+use App\Services\Orders\OrderStateMachine;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -133,7 +133,7 @@ trait EditsOrder360
             ->icon('heroicon-o-map-pin')
             ->color('gray')
             ->modalHeading('Manzil va xaritadagi pin')
-            ->modalDescription("Pin (kenglik va uzunlik) ikkalasi birga kiritiladi. Kuryer xaritasi shu nuqtaga olib boradi.")
+            ->modalDescription('Pin (kenglik va uzunlik) ikkalasi birga kiritiladi. Kuryer xaritasi shu nuqtaga olib boradi.')
             ->visible(fn (): bool => $this->canEditOrder())
             ->fillForm(function (): array {
                 $order = $this->getRecord();

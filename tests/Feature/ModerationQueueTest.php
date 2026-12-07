@@ -9,7 +9,7 @@ use App\Models\Brand;
 use App\Models\Post;
 use App\Models\Product;
 use App\Models\User;
-use App\Services\ModerationQueueService;
+use App\Services\Catalog\ModerationQueueService;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;

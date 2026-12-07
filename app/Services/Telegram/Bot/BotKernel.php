@@ -3,13 +3,13 @@
 namespace App\Services\Telegram\Bot;
 
 use App\Models\User;
-use App\Services\CourierInviteService;
-use App\Services\CourierLocationService;
-use App\Services\StaffTelegramService;
+use App\Services\Accounts\StaffTelegramService;
+use App\Services\Accounts\TelegramAuthService;
+use App\Services\Couriers\CourierInviteService;
+use App\Services\Couriers\CourierLocationService;
 use App\Services\Telegram\BotApi;
 use App\Services\Telegram\TelegramNotifier;
 use App\Services\Telegram\TelegramUrls;
-use App\Services\TelegramAuthService;
 use App\Support\BotMode;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;

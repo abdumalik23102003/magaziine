@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Resources\Api\OrderResource;
-use App\Services\CartService;
-use App\Services\CheckoutApartment;
-use App\Services\CheckoutPlacement;
+use App\Services\Orders\CartService;
+use App\Services\Orders\CheckoutApartment;
+use App\Services\Orders\CheckoutPlacement;
 use App\Support\CheckoutRules;
 use App\Support\Money;
 use Illuminate\Http\JsonResponse;

@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Resources\Api\UserResource;
 use App\Models\User;
+use App\Services\Accounts\EmailSignInService;
+use App\Services\Accounts\LoginCodeService;
+use App\Services\Accounts\TelegramAuthService;
 use App\Services\Api\ApiTokenService;
-use App\Services\EmailSignInService;
-use App\Services\LoginCodeService;
-use App\Services\TelegramAuthService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;

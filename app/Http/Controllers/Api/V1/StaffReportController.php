@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use App\Services\SalesAnalytics;
+use App\Services\Reporting\SalesAnalytics;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 

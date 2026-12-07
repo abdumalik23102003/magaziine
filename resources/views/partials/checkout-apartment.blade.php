@@ -1,6 +1,6 @@
 {{-- Checkout: eng yaqin punkt, masofa va vaqt; lokatsiya yo'q bo'lsa qo'lda tanlash (TZ TG.5, TG.7). --}}
 @php
-    $selection = app(\App\Services\ApartmentSelection::class);
+    $selection = app(\App\Services\Apartments\ApartmentSelection::class);
     $apartments = $selection->options();
     $chosen = $selection->chosen();
 @endphp

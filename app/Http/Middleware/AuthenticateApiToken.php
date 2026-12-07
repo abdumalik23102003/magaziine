@@ -2,7 +2,7 @@
 
 namespace App\Http\Middleware;
 
-use App\Services\ApartmentContext;
+use App\Services\Apartments\ApartmentContext;
 use App\Services\Api\ApiTokenService;
 use Closure;
 use Illuminate\Auth\AuthenticationException;

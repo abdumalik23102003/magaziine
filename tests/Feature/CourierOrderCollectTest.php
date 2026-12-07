@@ -6,8 +6,9 @@ use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Models\Courier;
 use App\Models\Order;
+use App\Models\OrderStatusLog;
 use App\Models\User;
-use App\Services\CourierOrderService;
+use App\Services\Couriers\CourierOrderService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
 use Tests\Concerns\MakesCouriers;
@@ -46,7 +47,7 @@ class CourierOrderCollectTest extends TestCase
         $this->assertSame(OrderStatus::Delivered, $order->status);
         $this->assertSame(PaymentStatus::Collected, $order->payment_status);
         $this->assertSame('18.00', (string) $order->collected_amount);
-        $this->assertSame('courier', \App\Models\OrderStatusLog::query()
+        $this->assertSame('courier', OrderStatusLog::query()
             ->where('order_id', $order->id)->where('to_status', 'delivered')->value('actor_type'));
     }
 
@@ -106,7 +107,7 @@ class CourierOrderCollectTest extends TestCase
         $this->assertSame(OrderStatus::Failed, $order->status);
         $this->assertSame('refused', $order->failed_reason);
         $this->assertSame('Eshik ochmadi', $order->courier_note);
-        $this->assertSame('courier', \App\Models\OrderStatusLog::query()
+        $this->assertSame('courier', OrderStatusLog::query()
             ->where('order_id', $order->id)->where('to_status', 'failed')->value('actor_type'));
     }
 

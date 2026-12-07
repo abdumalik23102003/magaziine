@@ -2,7 +2,7 @@
 
 namespace App\Filament\Pages;
 
-use App\Services\CourierReport;
+use App\Services\Couriers\CourierReport;
 use App\Support\LocalDay;
 use App\Support\SimpleXlsx;
 use App\Support\Staff;

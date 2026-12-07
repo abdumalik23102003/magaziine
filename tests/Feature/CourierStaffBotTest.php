@@ -8,7 +8,7 @@ use App\Models\Courier;
 use App\Models\CourierInvite;
 use App\Models\Order;
 use App\Models\User;
-use App\Services\CourierInviteService;
+use App\Services\Couriers\CourierInviteService;
 use App\Services\Telegram\Bot\BotKernel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\QaImpersonation;
+use App\Services\Accounts\QaImpersonation;
 use App\Support\Qa;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

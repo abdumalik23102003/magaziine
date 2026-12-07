@@ -3,7 +3,7 @@
 namespace App\Filament\Pages\Concerns;
 
 use App\Models\Order;
-use App\Services\CashierService;
+use App\Services\Orders\CashierService;
 use Filament\Actions\Action;
 
 /** "Summani tasdiqlash": kuryer "pul olindi" bosgandan keyin kassir tasdiqlaydi. */
@@ -17,7 +17,7 @@ trait ConfirmsCashierPayment
             ->color('success')
             ->requiresConfirmation()
             ->modalHeading('Pul olinganini tasdiqlaysizmi?')
-            ->modalDescription("Buyurtma yakunlanadi, summa kuryer qarziga, yetkazish haqi kuryer hisobiga yoziladi.")
+            ->modalDescription('Buyurtma yakunlanadi, summa kuryer qarziga, yetkazish haqi kuryer hisobiga yoziladi.')
             ->action(function (array $arguments): void {
                 abort_unless($this->canHandle(), 403);
 

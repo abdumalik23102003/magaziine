@@ -6,7 +6,7 @@ use App\Filament\Widgets\AdminOverview;
 use App\Filament\Widgets\ModeratorOverview;
 use App\Filament\Widgets\OperatorOverview;
 use App\Models\User;
-use App\Services\DashboardStatsService;
+use App\Services\Reporting\DashboardStatsService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;

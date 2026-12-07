@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\Couriers\Pages;
 
 use App\Filament\Resources\Couriers\CourierResource;
-use App\Services\CourierService;
+use App\Services\Couriers\CourierService;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
