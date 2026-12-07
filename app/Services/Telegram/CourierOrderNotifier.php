@@ -2,6 +2,7 @@
 
 namespace App\Services\Telegram;
 
+use App\Enums\CourierStatus;
 use App\Enums\OrderStatus;
 use App\Models\Courier;
 use App\Models\Order;
@@ -78,7 +79,7 @@ class CourierOrderNotifier
         }
 
         $couriers = Courier::query()
-            ->where('status', \App\Enums\CourierStatus::Active->value)
+            ->where('status', CourierStatus::Active->value)
             ->where('on_shift', true)
             ->where('on_pause', false)
             ->with('user')

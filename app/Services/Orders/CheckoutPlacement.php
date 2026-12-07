@@ -2,9 +2,9 @@
 
 namespace App\Services\Orders;
 
-use App\Services\Apartments\ApartmentSelection;
 use App\Models\Order;
 use App\Models\User;
+use App\Services\Apartments\ApartmentSelection;
 use App\Support\DeliveryAddress;
 use Illuminate\Validation\ValidationException;
 

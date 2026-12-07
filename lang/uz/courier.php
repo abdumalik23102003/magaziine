@@ -4,7 +4,7 @@ return [
     'app' => [
         'title' => 'Kuryer',
         'hello' => 'Salom, :name!',
-        'intro' => "Smenani boshlang va ochiq buyurtmalardan oling.",
+        'intro' => 'Smenani boshlang va ochiq buyurtmalardan oling.',
     ],
     'nav' => [
         'open' => 'Ochiq',
@@ -35,18 +35,18 @@ return [
         'summary_hand_over' => 'Kassaga topshirishingiz kerak',
     ],
     'error' => [
-        'blocked' => "Kuryerlik profilingiz bloklangan.",
-        'not_on_shift' => "Avval smenani boshlang.",
-        'paused' => "Pauzadasiz: yangi buyurtma ola olmaysiz.",
+        'blocked' => 'Kuryerlik profilingiz bloklangan.',
+        'not_on_shift' => 'Avval smenani boshlang.',
+        'paused' => 'Pauzadasiz: yangi buyurtma ola olmaysiz.',
         'too_many_orders' => "Bir vaqtda ko'pi bilan :max ta faol buyurtma.",
-        'already_taken' => "Bu buyurtma allaqachon olingan.",
-        'not_available' => "Buyurtma hozircha tayyor emas.",
+        'already_taken' => 'Bu buyurtma allaqachon olingan.',
+        'not_available' => 'Buyurtma hozircha tayyor emas.',
         'bad_step' => "Bu qadamni bu holatda bosib bo'lmaydi.",
         'code_mismatch' => "Topshirish kodi noto'g'ri.",
         'bad_reason' => "Sabab noto'g'ri.",
         'own_order' => "O'zingizning buyurtmangizni ola olmaysiz.",
 
-        'blocked' => "Kuryerlik profilingiz bloklangan.",
+        'blocked' => 'Kuryerlik profilingiz bloklangan.',
         'shift_on' => 'Smena allaqachon boshlangan.',
         'not_on_shift' => 'Avval smenani boshlang.',
         'orders_in_hand' => "Qo'lingizda :count ta tugatilmagan buyurtma bor. Avval ularni topshiring yoki qaytaring.",
@@ -72,7 +72,7 @@ return [
     ],
     'step' => [
         'take' => 'Oldim', 'on_the_way' => "Yo'lga chiqdim", 'arrived' => 'Yetib keldim',
-        'delivered' => 'Topshirdim', 'done' => "Holat: :status",
+        'delivered' => 'Topshirdim', 'done' => 'Holat: :status',
     ],
     'order' => ['taken' => ':number buyurtmasi qabul qilindi.'],
     'collect' => [

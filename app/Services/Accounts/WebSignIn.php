@@ -2,10 +2,10 @@
 
 namespace App\Services\Accounts;
 
+use App\Models\User;
 use App\Services\Helpdesk\SupportChatService;
 use App\Services\Orders\CartService;
 use App\Services\Orders\WishlistService;
-use App\Models\User;
 use App\Support\Visitor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;

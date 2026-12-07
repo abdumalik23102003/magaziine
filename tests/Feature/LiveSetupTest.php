@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use App\Support\Live;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Reverb\ReverbServiceProvider;
 use Tests\TestCase;
 
 class LiveSetupTest extends TestCase
@@ -73,7 +74,7 @@ class LiveSetupTest extends TestCase
 
     public function test_broadcast_auth_rejects_guests(): void
     {
-        if (! class_exists(\Laravel\Reverb\ReverbServiceProvider::class)) {
+        if (! class_exists(ReverbServiceProvider::class)) {
             $this->markTestSkipped('laravel/reverb o\'rnatilmagan.');
         }
 

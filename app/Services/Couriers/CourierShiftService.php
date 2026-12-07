@@ -2,11 +2,11 @@
 
 namespace App\Services\Couriers;
 
-use App\Services\Reporting\AuditLogger;
 use App\Models\Courier;
 use App\Models\CourierShift;
 use App\Models\Order;
 use App\Models\User;
+use App\Services\Reporting\AuditLogger;
 use App\Support\CourierState;
 use App\Support\LocalDay;
 use App\Support\Money;

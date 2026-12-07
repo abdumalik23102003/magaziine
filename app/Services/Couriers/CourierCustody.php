@@ -2,7 +2,6 @@
 
 namespace App\Services\Couriers;
 
-use App\Services\Reporting\AuditLogger;
 use App\Enums\CourierTransactionType as Type;
 use App\Enums\OrderStatus;
 use App\Models\Courier;
@@ -10,6 +9,7 @@ use App\Models\CourierShift;
 use App\Models\CourierTransaction;
 use App\Models\Order;
 use App\Models\User;
+use App\Services\Reporting\AuditLogger;
 use App\Support\Money;
 use Illuminate\Support\Facades\DB;
 

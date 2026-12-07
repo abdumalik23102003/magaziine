@@ -2,8 +2,6 @@
 
 namespace App\Services\Orders;
 
-use App\Services\Couriers\CourierLedger;
-use App\Services\Reporting\AuditLogger;
 use App\Enums\CourierTransactionType;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
@@ -11,6 +9,9 @@ use App\Models\Courier;
 use App\Models\CourierShift;
 use App\Models\Order;
 use App\Models\User;
+use App\Services\Couriers\CourierCustody;
+use App\Services\Couriers\CourierLedger;
+use App\Services\Reporting\AuditLogger;
 use App\Support\Money;
 use App\Support\Staff;
 use Illuminate\Support\Facades\DB;
@@ -60,7 +61,7 @@ class CashierService
             if ($courier !== null) {
                 $shift = $this->shiftAt($courier, $locked->collected_at ?? now());
 
-                app(\App\Services\Couriers\CourierCustody::class)->settleCollected($locked, $courier, $actor, $shift);
+                app(CourierCustody::class)->settleCollected($locked, $courier, $actor, $shift);
 
                 if (Money::cents($courier->delivery_rate) > 0) {
                     $this->ledger->record($courier, CourierTransactionType::Earning, (string) $courier->delivery_rate, null, $actor, $locked, $shift);

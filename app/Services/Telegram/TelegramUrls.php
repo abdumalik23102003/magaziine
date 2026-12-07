@@ -36,6 +36,7 @@ class TelegramUrls
     {
         return $this->site().'/courier'.($path === '' ? '' : '/'.ltrim($path, '/'));
     }
+
     /** Telegram tugmalari faqat HTTPS manzilni qabul qiladi. */
     public function isPublic(string $url): bool
     {

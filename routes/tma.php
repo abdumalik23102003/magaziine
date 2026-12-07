@@ -4,6 +4,7 @@ use App\Http\Controllers\Tma\AuthController;
 use App\Http\Controllers\Tma\CheckoutController;
 use App\Http\Controllers\Tma\EmailController;
 use App\Http\Controllers\Tma\FavoriteController;
+use App\Http\Controllers\Tma\ModeController;
 use App\Http\Controllers\Tma\OrderController;
 use App\Http\Controllers\Tma\ProfileController;
 use App\Http\Controllers\Tma\ReviewController;
@@ -29,7 +30,7 @@ Route::prefix('tma')->name('tma.')->group(function () {
         Route::post('orders/{order}/reorder', [OrderController::class, 'reorder'])->name('orders.reorder');
 
         Route::view('support', 'tma.support')->name('support');
-        Route::post('mode', [\App\Http\Controllers\Tma\ModeController::class, 'update'])->name('mode');
+        Route::post('mode', [ModeController::class, 'update'])->name('mode');
 
         Route::get('profile', [ProfileController::class, 'show'])->name('profile');
         Route::post('profile/email', [EmailController::class, 'store'])->middleware('throttle:6,1,profile-email-send')->name('profile.email.store');

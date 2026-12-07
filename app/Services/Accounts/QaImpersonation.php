@@ -2,8 +2,8 @@
 
 namespace App\Services\Accounts;
 
-use App\Services\Reporting\AuditLogger;
 use App\Models\User;
+use App\Services\Reporting\AuditLogger;
 use App\Support\Qa;
 use App\Support\Staff;
 use Illuminate\Support\Facades\Auth;

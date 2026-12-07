@@ -2,12 +2,12 @@
 
 namespace App\Services\Catalog;
 
-use App\Services\Apartments\ApartmentSelection;
 use App\Models\Apartment;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\User;
+use App\Services\Apartments\ApartmentSelection;
 use App\Support\ProductSorting;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;

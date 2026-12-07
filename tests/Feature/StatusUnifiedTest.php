@@ -40,7 +40,7 @@ class StatusUnifiedTest extends TestCase
 
         foreach (['order', '_now', '_order-card'] as $view) {
             $text = (string) file_get_contents(resource_path("views/courier/{$view}.blade.php"));
-            $this->assertStringNotContainsString("courier.status.", $text, $view);
+            $this->assertStringNotContainsString('courier.status.', $text, $view);
         }
     }
 

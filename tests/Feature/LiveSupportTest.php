@@ -9,7 +9,9 @@ use App\Filament\Pages\SupportInbox;
 use App\Models\SupportConversation;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Testing\TestResponse;
+use Laravel\Reverb\ReverbServiceProvider;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -85,7 +87,7 @@ class LiveSupportTest extends TestCase
 
     private function authorizeChannel(?User $user, string $channel): TestResponse
     {
-        if (! class_exists(\Laravel\Reverb\ReverbServiceProvider::class)) {
+        if (! class_exists(ReverbServiceProvider::class)) {
             $this->markTestSkipped('laravel/reverb o\'rnatilmagan.');
         }
 
@@ -101,7 +103,7 @@ class LiveSupportTest extends TestCase
         ]);
 
         // Kanallar ilova yuklanganda "null" drayverga yozilgan: Reverb drayverida qayta ro'yxatdan o'tkazamiz.
-        \Illuminate\Support\Facades\Broadcast::purge('reverb');
+        Broadcast::purge('reverb');
         require base_path('routes/channels.php');
 
         $request = $user ? $this->actingAs($user) : $this;

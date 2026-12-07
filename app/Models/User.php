@@ -10,6 +10,7 @@ use Filament\Panel;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -144,14 +145,14 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
     }
 
     /** Xodim ishlaydigan nuqtalar (apartment_user). */
-    public function apartments(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    public function apartments(): BelongsToMany
     {
-        return $this->belongsToMany(\App\Models\Apartment::class, "apartment_user")->withTimestamps();
+        return $this->belongsToMany(Apartment::class, 'apartment_user')->withTimestamps();
     }
 
     /** Mijozning asosiy nuqtasi (users.apartment_id). */
-    public function apartment(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function apartment(): BelongsTo
     {
-        return $this->belongsTo(\App\Models\Apartment::class);
+        return $this->belongsTo(Apartment::class);
     }
 }

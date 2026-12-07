@@ -10,6 +10,7 @@ use App\Models\Order;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Arr;
+use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 use Tests\Concerns\MakesCouriers;
 use Tests\TestCase;
@@ -32,7 +33,7 @@ class CashierQueueTest extends TestCase
         ] + $extra);
     }
 
-    private function cashier(): \Livewire\Features\SupportTesting\Testable
+    private function cashier(): Testable
     {
         return Livewire::actingAs(User::factory()->admin()->create())->test(Cashier::class);
     }

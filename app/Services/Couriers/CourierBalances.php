@@ -9,6 +9,7 @@ use App\Models\Courier;
 use App\Models\Order;
 use App\Support\LocalDay;
 use App\Support\Money;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /** Kassa oynasi va hisob sahifalari uchun jamlangan raqamlar (so'rovlar soni kuryerlar soniga bog'liq emas). */
@@ -96,7 +97,7 @@ class CourierBalances
     /**
      * @param  list<int>  $ids
      * @param  list<string>|null  $types
-     * @return \Illuminate\Support\Collection<int, object>
+     * @return Collection<int, object>
      */
     private function grouped(array $ids, ?array $types = null, $from = null, $to = null)
     {

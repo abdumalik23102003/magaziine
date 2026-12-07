@@ -7,7 +7,6 @@ use App\Models\Courier;
 use App\Models\Order;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Tests\Concerns\MakesCouriers;
 use Tests\TestCase;

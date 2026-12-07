@@ -41,7 +41,7 @@ return [
     'cancel' => ['heading' => 'Buyurtmani bekor qilasizmi?', 'description' => 'Tovar omborga qaytariladi. Bu amalni qaytarib bo\'lmaydi.'],
     'money' => [
         'stand_title' => 'Kuryerlar',
-        'stand_hint' => "«+ Kassaga» kuryer naqd pul olib kelganda, «Qabul qilish» smenani yopganda bosiladi.",
+        'stand_hint' => '«+ Kassaga» kuryer naqd pul olib kelganda, «Qabul qilish» smenani yopganda bosiladi.',
     ],
     'all' => ['search' => 'Raqam, ism yoki telefon', 'empty' => "Buyurtma yo'q."],
 ];

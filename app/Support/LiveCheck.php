@@ -37,7 +37,7 @@ final class LiveCheck
             }
 
             if (config('live.scheme') !== 'https') {
-                $add('error', "LIVE_WS_SCHEME=https emas: https saytda brauzer faqat wss ga ulanadi.");
+                $add('error', 'LIVE_WS_SCHEME=https emas: https saytda brauzer faqat wss ga ulanadi.');
             }
 
             $host = (string) config('live.host');
@@ -46,7 +46,7 @@ final class LiveCheck
             }
 
             if ((int) config('live.port') !== 443) {
-                $add('warn', 'LIVE_WS_PORT='.(int) config('live.port').": proksi orqali 443 tavsiya etiladi.");
+                $add('warn', 'LIVE_WS_PORT='.(int) config('live.port').': proksi orqali 443 tavsiya etiladi.');
             }
         }
 

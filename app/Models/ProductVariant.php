@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Money;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -49,7 +50,7 @@ class ProductVariant extends Model
             $discount = (int) $this->discount_percentage;
 
             if ($discount > 0) {
-                $price = (float) \App\Support\Money::roundSom($price * (100 - $discount) / 100);
+                $price = (float) Money::roundSom($price * (100 - $discount) / 100);
             }
 
             return number_format($price, 2, '.', '');
