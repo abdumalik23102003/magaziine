@@ -39,7 +39,7 @@ class Category extends Model
     protected function iconUrl(): Attribute
     {
         return Attribute::get(
-            fn () => asset('foodmart/images/'.($this->icon ?: 'icon-vegetables-broccoli.png'))
+            fn () => asset('images/categories/'.($this->icon ?: 'icon-vegetables-broccoli.png'))
         );
     }
 

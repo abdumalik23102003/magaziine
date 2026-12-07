@@ -132,7 +132,7 @@ Seed paytida tashqi ta'sir o'chiriladi: mail `array` drayverida, broadcasting `n
 
 | Bosqich | Ish | Natija |
 | --- | --- | --- |
-| T4.0 | 3.5 papka tozalash va 3.6 L1-L2 (sozlamalar, til manbai) | tuzilma toza, til bitta joydan |
+| T4.0 (**bajarildi**) | 3.5 papka tozalash va 3.6 L1-L2 (sozlamalar, til manbai) | tuzilma toza, til bitta joydan |
 | T4.1 | `BaseSeeder` va `DemoSeeder` ga ajratish. Productionda sinov admini yaratilmaydi. | `db:seed` productionda xavfsiz |
 | T4.2 | `DemoGuard` va uning testlari | rad etish ssenariylari testlangan |
 | T4.3 | `DemoImageFactory` va shrift | bitta rasm 30 KB dan kichik, JPEG |

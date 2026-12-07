@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Services\Apartments\ApartmentContext;
 use App\Services\Api\ApiTokenService;
+use App\Support\Settings;
 use Closure;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Request;
@@ -35,21 +36,16 @@ class AuthenticateApiToken
             $token->forceFill(['last_used_at' => now()])->saveQuietly();
         }
 
-        $this->applyLocale($request, (string) $user->locale);
+        $this->applyLocale($user->locale);
         $this->applyApartment($request, $token->can('staff'));
 
         return $next($request);
     }
 
-    private function applyLocale(Request $request, string $userLocale): void
+    /** Til: foydalanuvchi tili (PATCH /me), bo'lmasa Sozlamalardagi umumiy interfeys tili. Accept-Language e'tiborga olinmaydi. */
+    private function applyLocale(?string $userLocale): void
     {
-        $supported = (array) config('telegram.locales', ['uz', 'ru', 'en']);
-        $preferred = (string) $request->getPreferredLanguage($supported);
-        $locale = in_array($userLocale, $supported, true) ? $userLocale : $preferred;
-
-        if (in_array($locale, $supported, true)) {
-            app()->setLocale($locale);
-        }
+        app()->setLocale(Settings::supported($userLocale) ?? Settings::locale());
     }
 
     private function applyApartment(Request $request, bool $isStaff): void

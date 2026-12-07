@@ -66,7 +66,7 @@ class DatabaseSeeder extends Seeder
         // Demo hamkor birinchi brendni boshqaradi.
         User::query()->where('email', 'partner@magaziine.test')->first()?->brands()->attach($brands['FoodMart Farm']);
 
-        // Asosiy kategoriyalar (icon: public/foodmart/images ichidagi fayl)
+        // Asosiy kategoriyalar (icon: public/images/categories ichidagi fayl)
         $categories = [];
         $roots = [
             'Fruits & Veges' => 'icon-vegetables-broccoli.png',

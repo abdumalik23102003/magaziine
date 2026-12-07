@@ -18,7 +18,7 @@
         'alt' => $product->name,
         'label' => $i === 0 ? 'Main' : 'View '.($i + 1),
     ]);
-    $mainImage = $images->first() ?? ['src' => asset('foodmart/images/singel-product-item.jpg'), 'alt' => $product->name, 'label' => 'Main'];
+    $mainImage = $images->first() ?? ['src' => asset('images/site/product-placeholder.jpg'), 'alt' => $product->name, 'label' => 'Main'];
     $gallery = $images->all();
 
     // Har bir faol variant = bitta "pack" tugmasi.

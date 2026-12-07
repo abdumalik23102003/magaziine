@@ -54,6 +54,9 @@ return [
     'cashier' => [
         'confirm' => "Kuryer topshirgan pulni qabul qilganingizni tasdiqlaydi va buyurtmani yopadi. Qaytarib bo'lmaydi.",
     ],
+    'settings' => [
+        'locale' => "Butun sayt, admin panel, Mini App, bot va API uchun standart til. Foydalanuvchi o'zi boshqa til tanlagan bo'lsa, uniki ishlatiladi.",
+    ],
     'link' => [
         'merge' => "Ikki hisobni bittaga birlashtiradi: buyurtma, savat, sevimlilar va chatlar bittasiga o'tadi. Bu qaytmaydi.",
     ],

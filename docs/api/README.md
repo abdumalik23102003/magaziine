@@ -3,8 +3,8 @@
 Frontend dasturchi uchun to'liq qo'llanma. Tayyor fayllar: `openapi.json` (OpenAPI 3.0.3) va `postman_collection.json`
 (Postman/Insomnia'ga import qilinadi). Ikkalasi marshrutlardan yasaladi: `php artisan api:docs` (testlar ularning yangiligini tekshiradi).
 
-Asosiy manzil: `{APP_URL}/api/v1`. Hamma so'rov `Accept: application/json`. Matn tili: tokenli so'rovda foydalanuvchi tili (`locale`),
-aks holda `Accept-Language` (uz, ru, en).
+Asosiy manzil: `{APP_URL}/api/v1`. Hamma so'rov `Accept: application/json`. Matn tili: foydalanuvchi tili (`PATCH /me` `locale`: uz, ru, en),
+bo'lmasa admin panel Sozlamalaridagi umumiy interfeys tili. `Accept-Language` e'tiborga olinmaydi.
 
 ## Javob shakli
 

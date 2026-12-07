@@ -4,7 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\AdminNavigation;
 use App\Filament\Pages\Dashboard;
-use App\Http\Middleware\SetAdminLocale;
+use App\Http\Middleware\SetLocale;
 use Filament\Actions\Action;
 use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
@@ -76,7 +76,7 @@ class AdminPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
-            ->middleware([SetAdminLocale::class], isPersistent: true)
+            ->middleware([SetLocale::class], isPersistent: true)
             ->authMiddleware([
                 Authenticate::class,
             ]);

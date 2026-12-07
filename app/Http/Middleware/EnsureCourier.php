@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Qa;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -17,7 +18,7 @@ class EnsureCourier
     {
         $user = $request->user();
 
-        if ($user?->telegram_id === null && ! \App\Support\Qa::active($request)) {
+        if ($user?->telegram_id === null && ! Qa::active($request)) {
             if ($request->expectsJson()) {
                 return response()->json(['message' => 'Open the courier app from Telegram.'], 401);
             }
@@ -29,9 +30,8 @@ class EnsureCourier
             return redirect()->route('tma.login');
         }
 
-        // Kuryer ilovasi foydalanuvchi tilida (bot bilan bir xil locale).
-        $locale = (string) $user->locale;
-        app()->setLocale(in_array($locale, (array) config('telegram.locales'), true) ? $locale : (string) config('telegram.default_locale'));
+        // Kuryer ilovasi: foydalanuvchi tili, bo'lmasa umumiy interfeys tili.
+        app()->setLocale(SetLocale::resolve($user->locale));
 
         // Har bir HTTP so'rovida kuryer holatini bazadan yangidan o'qiymiz.
         // Aks holda testlarda yoki qayta ishlatilgan User obyektida eski relation qolishi mumkin.

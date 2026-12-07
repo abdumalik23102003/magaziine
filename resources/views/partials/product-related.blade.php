@@ -22,7 +22,7 @@
                     :kicker="$r->brand->name"
                     :meta="$rv->name"
                     :price="$rv->final_price"
-                    :img="$r->mainImage?->url ?? asset('foodmart/images/singel-product-item.jpg')"
+                    :img="$r->mainImage?->url ?? asset('images/site/product-placeholder.jpg')"
                     :alt="$r->name"
                 />
             @endforeach

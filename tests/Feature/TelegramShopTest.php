@@ -23,7 +23,7 @@ class TelegramShopTest extends TestCase
 
         config(['geocoding.require_pin' => false]);
 
-        $this->user = User::factory()->create(['name' => 'Telegram Buyer']);
+        $this->user = User::factory()->create(['name' => 'Telegram Buyer', 'locale' => 'en']);
         $this->user->forceFill(['telegram_id' => 555])->save();
     }
 

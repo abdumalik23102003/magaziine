@@ -82,7 +82,11 @@ return [
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
-    'admin_locale' => env('ADMIN_LOCALE', 'uz'),
+    /* Interfeysda tanlanadigan tillar; standart til Sozlamalar sahifasidan o'zgaradi (App\Support\Settings). */
+    'locales' => ['uz', 'ru', 'en'],
+
+    /* Sozlamalarda til tanlanmagan bo'lsa ishlatiladigan interfeys tili (app.locale ish vaqtida o'zgaradi, shuning uchun alohida kalit). */
+    'default_locale' => env('APP_DEFAULT_LOCALE', 'uz'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 

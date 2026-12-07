@@ -58,7 +58,7 @@
                    hover:shadow-[0_0_10px_rgba(16,185,129,0.5),0_0_25px_rgba(16,185,129,0.25)]"
                     >
                         <img
-                            src="{{ asset('foodmart/images/' . $store['image']) }}"
+                            src="{{ asset('images/site/' . $store['image']) }}"
                             alt="{{ $store['name'] }}"
                             class="h-12 w-auto rounded-lg object-contain"
                             loading="lazy"
@@ -73,7 +73,7 @@
             <div class="absolute h-56 w-56 rounded-full bg-emerald-500/10 blur-3xl sm:h-72 sm:w-72"></div>
 
             <img
-                src="{{ asset('foodmart/images/phone.png') }}"
+                src="{{ asset('images/site/phone.png') }}"
                 alt="Foodmart mobile app"
                 class="relative z-10 w-full max-w-[200px] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.35)] transition-transform duration-500 hover:-translate-y-2 sm:max-w-[240px] lg:max-w-[270px]"
                 loading="lazy"
