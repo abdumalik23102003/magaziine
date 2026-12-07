@@ -3,18 +3,24 @@
 namespace App\Providers;
 
 use App\Models\Category;
+use App\Models\Courier;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
 use App\Models\SupportMessage;
+use App\Models\User;
+use App\Observers\CourierBotObserver;
+use App\Observers\CourierOrderObserver;
+use App\Observers\CourierShiftLiveObserver;
+use App\Observers\OrderCustodyObserver;
 use App\Observers\OrderEditedObserver;
 use App\Observers\OrderEditLiveObserver;
-use App\Observers\OrderLiveObserver;
 use App\Observers\OrderEtaObserver;
+use App\Observers\OrderLiveObserver;
 use App\Observers\OrderStatusLogObserver;
-use App\Observers\CourierOrderObserver;
 use App\Observers\PartnerChangeObserver;
+use App\Observers\StaffApartmentObserver;
 use App\Observers\TelegramOrderObserver;
 use App\Observers\TelegramSupportObserver;
 use App\Services\BrandStoryService;
@@ -64,14 +70,15 @@ class AppServiceProvider extends ServiceProvider
 
         // Telegram xabarnomalari (buyurtma holati, support javobi).
         // Holatlar tarixi (xabardan oldin yoziladi).
-        \App\Models\User::observe(\App\Observers\StaffApartmentObserver::class);
+        User::observe(StaffApartmentObserver::class);
         Order::observe(OrderEtaObserver::class);
         Order::observe(OrderStatusLogObserver::class);
         Order::observe(TelegramOrderObserver::class);
         Order::observe(CourierOrderObserver::class);
-        Order::observe(\App\Observers\OrderCustodyObserver::class);
+        Order::observe(OrderCustodyObserver::class);
         Order::observe(OrderLiveObserver::class);
-        \App\Models\Courier::observe(\App\Observers\CourierBotObserver::class);
+        Courier::observe(CourierBotObserver::class);
+        Courier::observe(CourierShiftLiveObserver::class);
 
         // Tahrir jurnali (T3.2) bo'lsa, biriktirilgan kuryerga "buyurtma o'zgardi" xabari ketadi.
         foreach (['App\\Models\\OrderEditLog', 'App\\Models\\OrderEdit'] as $editLog) {

@@ -27,6 +27,7 @@ abstract class OrderLiveEvent implements ShouldBroadcast, ShouldDispatchAfterCom
         public array $payload,
         public ?int $previousCourierId = null,
         public bool $toPool = false,
+        public ?int $apartmentId = null,
     ) {}
 
     /** @param array<string, mixed> $extra */
@@ -39,6 +40,7 @@ abstract class OrderLiveEvent implements ShouldBroadcast, ShouldDispatchAfterCom
             OrderLivePayload::of($order, $extra),
             $previousCourierId,
             $toPool,
+            $order->apartment_id === null ? null : (int) $order->apartment_id,
         );
     }
 
@@ -46,6 +48,10 @@ abstract class OrderLiveEvent implements ShouldBroadcast, ShouldDispatchAfterCom
     public function broadcastOn(): array
     {
         $channels = [new PrivateChannel('orders.staff')];
+
+        if ($this->apartmentId !== null) {
+            $channels[] = new PrivateChannel('apartment.'.$this->apartmentId.'.orders');
+        }
 
         if ($this->customerId !== null) {
             $channels[] = new PrivateChannel('customer.'.$this->customerId);

@@ -7,6 +7,7 @@ use App\Filament\Pages\CourierAccounts;
 use App\Filament\Pages\CourierReports;
 use App\Filament\Pages\Dashboard;
 use App\Filament\Pages\ModerationQueue;
+use App\Filament\Pages\OperationsBoard;
 use App\Filament\Pages\QaCenter;
 use App\Filament\Pages\QaOrderConsole;
 use App\Filament\Pages\StaffTelegram;
@@ -42,6 +43,7 @@ final class AdminNavigation
         return [
             'Buyurtmalar' => [false, [
                 Cashier::class,
+                OperationsBoard::class,
                 OrderResource::class,
             ]],
             'Kuryerlar' => [false, [

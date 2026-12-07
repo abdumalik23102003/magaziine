@@ -12,8 +12,10 @@ use App\Models\Order;
 use App\Models\OrderEditLog;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Testing\TestResponse;
+use Laravel\Reverb\ReverbServiceProvider;
 use Tests\TestCase;
 
 class LiveEventsTest extends TestCase
@@ -43,6 +45,8 @@ class LiveEventsTest extends TestCase
     private function channelsOf(object $event): array
     {
         $names = array_map(fn ($channel) => $channel->name, $event->broadcastOn());
+        // Punkt kanali (apartment.{id}.orders) OperationsBoardTest da tekshiriladi.
+        $names = array_values(array_filter($names, fn (string $name): bool => ! str_starts_with($name, 'private-apartment.')));
         sort($names);
 
         return $names;
@@ -157,7 +161,7 @@ class LiveEventsTest extends TestCase
 
     private function authorizeChannel(?User $user, string $channel): TestResponse
     {
-        if (! class_exists(\Laravel\Reverb\ReverbServiceProvider::class)) {
+        if (! class_exists(ReverbServiceProvider::class)) {
             $this->markTestSkipped('laravel/reverb o\'rnatilmagan.');
         }
 
@@ -173,7 +177,7 @@ class LiveEventsTest extends TestCase
         ]);
 
         // Kanallar ilova yuklanganda "null" drayverga yozilgan: Reverb drayverida qayta ro'yxatdan o'tkazamiz.
-        \Illuminate\Support\Facades\Broadcast::purge('reverb');
+        Broadcast::purge('reverb');
         require base_path('routes/channels.php');
 
         $request = $user ? $this->actingAs($user) : $this;

@@ -3,9 +3,11 @@
 namespace App\Observers;
 
 use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
 use App\Events\Live\OrderCourierChanged;
 use App\Events\Live\OrderPlaced;
 use App\Events\Live\OrderStatusChanged;
+use App\Events\Live\PaymentCollected;
 use App\Models\Order;
 use App\Support\Live;
 use BackedEnum;
@@ -29,6 +31,10 @@ class OrderLiveObserver
             $pool = $order->courier_id === null && ($from === $ready || $to === $ready);
 
             $this->emit(fn () => OrderStatusChanged::snapshot($order, ['from' => $from], null, $pool));
+        }
+
+        if ($order->wasChanged('payment_status') && $order->payment_status === PaymentStatus::Collected) {
+            $this->emit(fn () => PaymentCollected::snapshot($order, ['collected_amount' => (int) round((float) $order->collected_amount)]));
         }
 
         if ($order->wasChanged('courier_id')) {

@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\SupportConversation;
 use App\Models\User;
+use App\Services\ApartmentContext;
 use Illuminate\Support\Facades\Broadcast;
 
 /*
@@ -10,6 +12,15 @@ use Illuminate\Support\Facades\Broadcast;
 
 // Xodimlar (admin, moderator, operator): barcha buyurtma hodisalari.
 Broadcast::channel('orders.staff', fn (User $user): bool => (bool) $user->is_active && $user->isStaff());
+
+// Punkt bo'yicha buyurtmalar: admin hamma punkt, boshqa xodim faqat o'zi biriktirilgan punkt.
+Broadcast::channel('apartment.{id}.orders', function (User $user, string $id): bool {
+    if (! $user->is_active || ! $user->isStaff()) {
+        return false;
+    }
+
+    return $user->isAdmin() || in_array((int) $id, app(ApartmentContext::class)->staffApartmentIds($user), true);
+});
 
 // Faol kuryerlar: ochiq (kuryersiz, tayyor) buyurtmalar ro'yxati.
 Broadcast::channel('couriers.open', fn (User $user): bool => (bool) $user->is_active && $user->isCourier());
@@ -34,5 +45,5 @@ Broadcast::channel('support.conversation.{id}', function (User $user, string $id
     }
 
     return $user->isStaff()
-        || \App\Models\SupportConversation::query()->whereKey((int) $id)->where('user_id', $user->id)->exists();
+        || SupportConversation::query()->whereKey((int) $id)->where('user_id', $user->id)->exists();
 });
