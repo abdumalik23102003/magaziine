@@ -17,6 +17,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
@@ -50,15 +51,22 @@ class ApartmentResource extends Resource
             TextInput::make('slug')->label('ID (slug)')->required()->maxLength(255)->alphaDash()->unique(ignoreRecord: true),
             TextInput::make('address')->label('Manzil')->maxLength(255),
             TextInput::make('phone')->label('Telefon')->tel()->maxLength(32),
-            TextInput::make('lat')->label('Kenglik (lat)')->required()->numeric()->minValue(-90)->maxValue(90)
-                ->helperText('Xaritadan (Google/Yandex) nuqtani bosib koordinatani nusxalang.'),
-            TextInput::make('lng')->label('Uzunlik (lng)')->required()->numeric()
+            View::make('filament.forms.apartment-map')->columnSpanFull(),
+            TextInput::make('lat')->label('Kenglik (lat)')->numeric()->minValue(-90)->maxValue(90)->live(onBlur: true)
+                ->requiredWith('lng')->validationMessages(['required_with' => 'Joylashuv uchun kenglik va uzunlik birga kerak.'])
+                ->helperText('Ixtiyoriy: xaritadan belgilang yoki koordinatani yozing. Bo\'sh qoldirsa ham bo\'ladi.'),
+            TextInput::make('lng')->label('Uzunlik (lng)')->numeric()->minValue(-180)->maxValue(180)->live(onBlur: true)
+                ->requiredWith('lat')->validationMessages(['required_with' => 'Joylashuv uchun kenglik va uzunlik birga kerak.'])
                 ->rules([fn (Get $get, ?Apartment $record) => function (string $attribute, $value, \Closure $fail) use ($get, $record) { /* apartment_location: bir joyda ikki punkt bo'lmaydi */
+                    if ($value === null || $value === '' || $get('lat') === null || $get('lat') === '') {
+                        return;
+                    }
+
                     $exists = Apartment::query()->where('lat', $get('lat'))->where('lng', $value)->when($record, fn ($q) => $q->whereKeyNot($record->id))->exists();
                     if ($exists) {
                         $fail('Bu lokatsiyada boshqa punkt bor.');
                     }
-                }])->minValue(-180)->maxValue(180),
+                }]),
             TextInput::make('radius_km')->label('Radius (km)')->numeric()->minValue(0.1)->maxValue(500)->default(10)->required(),
             TextInput::make('timezone')->label('Vaqt zonasi')->default('Asia/Tashkent')->required()->maxLength(64),
             Toggle::make('is_active')->label('Faol')->default(true),
