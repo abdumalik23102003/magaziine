@@ -38,6 +38,30 @@ services:
             - sail
         depends_on:
             - laravel.test
+    queue:
+        image: 'sail-8.5/app'
+        command: 'php artisan queue:work --tries=3 --max-time=3600'
+        environment:
+            WWWUSER: '${WWWUSER}'
+            LARAVEL_SAIL: 1
+        volumes:
+            - '.:/var/www/html'
+        networks:
+            - sail
+        depends_on:
+            - mysql
+    scheduler:
+        image: 'sail-8.5/app'
+        command: 'php artisan schedule:work'
+        environment:
+            WWWUSER: '${WWWUSER}'
+            LARAVEL_SAIL: 1
+        volumes:
+            - '.:/var/www/html'
+        networks:
+            - sail
+        depends_on:
+            - mysql
     mailpit:
         image: 'axllent/mailpit:latest'
         ports:

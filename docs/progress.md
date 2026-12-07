@@ -4,7 +4,7 @@ Hujjat: `Magaziine Test rejimi, Apartments, API va servislarga ajratish (TZ v2).
 1-guruh S -> F1 -> B -> U -> F0; 2-guruh M -> F3 -> G + F4 -> F2 -> L; 3-guruh D -> R -> F5 -> F6 -> F7.
 Har sessiya: umumiy qoidalar (1-bo'lim) + kerakli faza/topshirish yozuvi. Kod `cat`/idempotent `.sh` ko'rinishida.
 
-## Holat (oxirgi yangilanish: FAZA B tugadi)
+## Holat (oxirgi yangilanish: barcha fazalar tugadi)
 
 | Faza | Holat | Izoh |
 | --- | --- | --- |
@@ -14,9 +14,12 @@ Har sessiya: umumiy qoidalar (1-bo'lim) + kerakli faza/topshirish yozuvi. Kod `c
 | **U (kassa/kuryer UX)** | **tayyor** | TU.1-TU.5 skriptlari yozilgan, tafsilot pastda: "FAZA U: holat" |
 | **F0 (xarita, demo)** | **tayyor (hujjat)** | `f0-hujjatlar.sh`: `docs/FEATURES.md`, `docs/ROLES.md`, `docs/DEMO.md` |
 | **M (qarz va ish haqi)** | **tayyor (kod)** | `m-tm1-qoida.sh`, tafsilot pastda: "FAZA M natijasi" |
-| F3, G, F4, L | boshlanmagan | |
-| F2 (jonli panel) | qisman | T2.1, T2.3, T2.6 tayyor; T2.2 da `OrderPlaced`, `OrderStatusChanged` bor, `CourierShiftChanged` va `PaymentCollected` yo'q; T2.4 kanban va T2.5 kuryerlar ro'yxati yo'q. F2 qoldig'i F3 va G dan keyin |
-| D, R, F5, F6, F7 | boshlanmagan | |
+| F3, G, F4, L | tayyor | apartment izolyatsiyasi, nuqta tanlash, kuryer joylashuvi va tozalash |
+| F2 (jonli panel) | tayyor | `OperationsBoard`, `PaymentCollected`, `CourierShiftChanged`, punkt kanallari |
+| D, R | tayyor | analitika dashboardi, javob shablonlari tillari |
+| F5 | tayyor | API v1 (79 endpoint), o'z token auth, `docs/api/` (OpenAPI, Postman) |
+| F6 | tayyor | servislar modul papkalarida, `docs/ARCHITECTURE.md`, `ArchitectureTest`, queue/scheduler konteynerlari |
+| F7 | tayyor | `docs/FRONTEND.md` |
 
 TZ dan tashqari bajarilgan: jonli support chat (`f2-d`), production tayyorgarligi, `php artisan live:check`, `docs/live.md`.
 
@@ -62,7 +65,6 @@ Skriptlar yozilgan, lekin muallif testlarni yurgizib tasdiqlamaguncha "tayyor" f
 
 ## FAZA 3 — Apartments poydevori (bajarildi, testlarni ishga tushirish kerak)
 - T3.1 migratsiyalar + data-migratsiya (Asosiy apartment), T3.2 modellar/factory, T3.3 ApartmentContext + ApartmentScope (Order, Courier) + BelongsToApartment, T3.4 Filament ApartmentResource (xodim/kuryer/mahsulot relation manager), T3.5 ApartmentPolicy + docs/permissions.md, T3.6 tests/Feature/ApartmentFoundationTest.php.
-- Qoldi: FAZA G (geo, eng yaqin punkt) + FAZA F4 (mahsulot/mijoz scope, nuqta tanlash UI, savat bitta nuqtada), keyin F2 qoldig'i, L, D, R, F5-F7.
 
 ## FAZA G, 1-qism (geo yadro) — bajarildi, testlarni ishga tushirish kerak
 - TG.1 RoutingService + OsrmDriver (kesh, timeout, xatoda zaxira) + HaversineDriver, config/routing.php (.env: ROUTING_DRIVER=osrm, OSRM_URL), GeoServiceProvider.
