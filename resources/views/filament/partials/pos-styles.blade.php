@@ -42,11 +42,12 @@
 
     .pos-search { min-width: 15rem; padding: .5rem .85rem; border-radius: .75rem; border: 1px solid var(--pos-line); background: transparent; color: inherit; }
 
-    .pos-courier { display: flex; align-items: center; gap: .85rem; padding: .75rem 0; border-top: 1px solid var(--pos-line); }
+    .pos-courier { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem .85rem; padding: .75rem 0; border-top: 1px solid var(--pos-line); }
     .pos-courier:first-of-type { border-top: 0; }
     .pos-avatar { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgba(99, 102, 241, .2); font-weight: 800; }
-    .pos-courier-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-    .pos-courier-debt { text-align: right; }
+    .pos-courier-info { flex: 1 1 11rem; min-width: 11rem; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+    .pos-courier-actions { flex: 1 1 16rem; }
+    .pos-courier-debt { flex: none; min-width: 6.5rem; text-align: right; white-space: nowrap; }
     .pos-courier-debt small { display: block; font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
 
     .pos-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .9rem; }
