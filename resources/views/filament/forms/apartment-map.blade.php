@@ -1,5 +1,5 @@
 @php($map = config('geocoding.map'))
-<div class="space-y-2"
+<div style="display:grid;gap:.5rem"
      wire:ignore
      x-data="apartmentMap({
         centerLat: {{ (float) $map['center_lat'] }}, centerLng: {{ (float) $map['center_lng'] }}, zoom: {{ (int) $map['zoom'] }},
@@ -9,20 +9,30 @@
      })"
      x-init="init()">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-    <div class="flex flex-wrap gap-2">
-        <input type="search" x-model="query" x-on:keydown.enter.prevent="search()" maxlength="120" placeholder="Manzil qidirish, so'ng Enter"
-               class="fi-input min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-white/10 dark:bg-white/5">
-        <button type="button" x-on:click="search()" class="rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-white/10">Qidirish</button>
-        <button type="button" x-on:click="locate()" class="rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-white/10">Mening joylashuvim</button>
-        <button type="button" x-on:click="clear()" class="rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-white/10">Pinni olib tashlash</button>
+    <style>
+        .apt-map-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .apt-map-input { flex: 1 1 14rem; min-width: 0; padding: .5rem .75rem; font-size: .875rem; border: 1px solid rgb(156 163 175 / .6); border-radius: .5rem; background: transparent; color: inherit; }
+        .apt-map-btn { padding: .5rem .75rem; font-size: .875rem; border: 1px solid rgb(156 163 175 / .6); border-radius: .5rem; background: transparent; color: inherit; cursor: pointer; }
+        .apt-map-btn:hover { background: rgb(156 163 175 / .15); }
+        .apt-map-results { list-style: none; margin: 0; padding: 0; border: 1px solid rgb(156 163 175 / .6); border-radius: .5rem; font-size: .875rem; }
+        .apt-map-results button { display: block; width: 100%; padding: .5rem .75rem; text-align: left; background: transparent; color: inherit; border: 0; cursor: pointer; }
+        .apt-map-results button:hover { background: rgb(156 163 175 / .15); }
+        .apt-map-canvas { height: 400px; width: 100%; border: 1px solid rgb(156 163 175 / .6); border-radius: .5rem; overflow: hidden; position: relative; z-index: 0; }
+        .apt-map-status { font-size: .75rem; opacity: .7; margin: 0; }
+    </style>
+    <div class="apt-map-row">
+        <input type="search" class="apt-map-input" x-model="query" x-on:keydown.enter.prevent="search()" maxlength="120" placeholder="Manzil qidirish, so'ng Enter">
+        <button type="button" class="apt-map-btn" x-on:click="search()">Qidirish</button>
+        <button type="button" class="apt-map-btn" x-on:click="locate()">Mening joylashuvim</button>
+        <button type="button" class="apt-map-btn" x-on:click="clear()">Pinni olib tashlash</button>
     </div>
-    <ul x-show="results.length" x-cloak class="divide-y divide-gray-200 rounded-lg border border-gray-300 text-sm dark:divide-white/10 dark:border-white/10">
+    <ul x-show="results.length" x-cloak class="apt-map-results">
         <template x-for="r in results" :key="r.lat + ',' + r.lng">
-            <li><button type="button" class="w-full px-3 py-2 text-left hover:bg-gray-50 dark:hover:bg-white/5" x-on:click="pick(r)" x-text="r.display_name || r.label || (r.lat + ', ' + r.lng)"></button></li>
+            <li><button type="button" x-on:click="pick(r)" x-text="r.display_name || (r.lat + ', ' + r.lng)"></button></li>
         </template>
     </ul>
-    <div x-ref="map" class="h-80 w-full overflow-hidden rounded-lg border border-gray-300 dark:border-white/10" style="z-index:0"></div>
-    <p class="text-xs text-gray-500" x-text="status"></p>
+    <div x-ref="map" class="apt-map-canvas"></div>
+    <p class="apt-map-status" x-text="status"></p>
 </div>
 
 @once
@@ -40,7 +50,7 @@
                         this.map.on('click', (e) => this.set(e.latlng.lat, e.latlng.lng, true));
                         this.map.on('focus', () => this.map.scrollWheelZoom.enable());
                         if (has) { this.place(lat, lng); }
-                        setTimeout(() => this.map.invalidateSize(), 250);
+                        setTimeout(() => this.map.invalidateSize(), 250); setTimeout(() => this.map.invalidateSize(), 1000);
                         this.$watch('$wire.data.lat', () => this.sync());
                         this.$watch('$wire.data.lng', () => this.sync());
                     };
