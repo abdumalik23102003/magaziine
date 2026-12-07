@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'cash_section' => 'Naqd pul',
+    'pay_section' => 'Ish haqi',
+    'balance_hint' => 'Kassadan olasiz',
+    'today_hint' => 'Bugun yopilgan buyurtmalar uchun',
     'title' => 'Hisob',
     'debt' => 'Kassaga qarz',
     'debt_hint' => 'Kassaga topshirishingiz kerak',
@@ -25,7 +29,7 @@ return [
         'not_confirmable' => "Buyurtma tasdiqlashga tayyor emas: u topshirilgan va puli olingan bo'lishi kerak.",
         'shift_open' => 'Smena hali yopilmagan.',
         'shift_settled' => 'Bu smena allaqachon qabul qilingan.',
-        'difference_note' => "Summa mos kelmayapti: farq sababini yozing.",
+        'difference_note' => 'Summa mos kelmayapti: farq sababini yozing.',
         'amount_negative' => "Summa manfiy bo'lmasligi kerak.",
     ],
 ];

@@ -85,7 +85,7 @@ class CourierNowCardTest extends TestCase
         $this->actingAs($user)->get('/courier/mine')
             ->assertOk()
             ->assertSee('tel:+998901234567', false)
-            ->assertSee('openstreetmap.org', false)
+            ->assertSee('yandex.uz/maps', false)
             ->assertSee(__('ux_courier.next'))
             ->assertSee(__('courier.step.arrived'))
             ->assertSee(route('courier.orders.advance', $current->id), false)

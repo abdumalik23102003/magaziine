@@ -43,6 +43,8 @@
 
             @include('partials.checkout-map')
 
+            @include('partials.checkout-apartment')
+
             <section class="dark-glass-card rounded-3xl p-6">
                 <h2 class="font-display font-bold text-xl text-text-crisp mb-1">Delivery address</h2>
                 <p class="mb-5 text-xs text-text-muted leading-relaxed">Filled in from the map where possible. Check it and correct anything that is not exact.</p>

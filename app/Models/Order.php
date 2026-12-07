@@ -4,6 +4,8 @@ namespace App\Models;
 
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
+use App\Models\Concerns\BelongsToApartment;
+use App\Support\MapLink;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,7 +14,7 @@ use Illuminate\Support\Facades\DB;
 
 class Order extends Model
 {
-    use \App\Models\Concerns\BelongsToApartment;
+    use BelongsToApartment;
 
     /** Tuzilmali yetkazish maydonlari (OrderService::place faqat shularni qabul qiladi). */
     public const DELIVERY_FIELDS = [
@@ -46,6 +48,10 @@ class Order extends Model
         'delivery_code',
         'failed_reason',
         'courier_note',
+        'apartment_id',
+        'route_distance_m',
+        'route_duration_s',
+        'route_source',
         ...self::DELIVERY_FIELDS,
     ];
 
@@ -75,7 +81,7 @@ class Order extends Model
     }
 
     /** Buyurtmani yetkazadigan kuryer (biriktirilmaguncha null). */
-    public function courierTransactions(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function courierTransactions(): HasMany
     {
         return $this->hasMany(CourierTransaction::class);
     }
@@ -119,12 +125,10 @@ class Order extends Model
         return $this->delivery_lat !== null && $this->delivery_lng !== null;
     }
 
-    /** Kuryer/operator uchun OpenStreetMap havolasi. */
+    /** Kuryer/operator/mijoz uchun Yandex Xarita havolasi (pin). */
     protected function mapUrl(): Attribute
     {
-        return Attribute::get(fn (): ?string => $this->hasLocation()
-            ? sprintf('https://www.openstreetmap.org/?mlat=%1$s&mlon=%2$s#map=17/%1$s/%2$s', $this->delivery_lat, $this->delivery_lng)
-            : null);
+        return Attribute::get(fn (): ?string => MapLink::point($this->delivery_lat, $this->delivery_lng));
     }
 
     public function isCancellableByCustomer(): bool

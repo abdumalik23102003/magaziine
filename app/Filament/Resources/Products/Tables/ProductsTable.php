@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Products\Tables;
 use App\Enums\ApprovalStatus;
 use App\Filament\Resources\Products\Actions\ProductActions;
 use App\Models\Product;
+use App\Support\Money;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -24,25 +25,43 @@ class ProductsTable
         return $table
             ->columns([
                 ImageColumn::make('mainImage.url')
-                    ->label('Image')
+                    ->label('Rasm')
                     ->square(),
                 TextColumn::make('name')
+                    ->label('Nomi')
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('category.name')
-                    ->label('Category')
+                    ->label('Kategoriya')
                     ->sortable(),
                 TextColumn::make('brand.name')
-                    ->label('Brand')
+                    ->label('Brend')
                     ->sortable(),
                 TextColumn::make('variants_count')
                     ->counts('variants')
-                    ->label('Variants'),
+                    ->label('Variantlar'),
+                TextColumn::make('variants_min_price')
+                    ->label('Narx (dan)')
+                    ->min('variants', 'price')
+                    ->formatStateUsing(fn ($state): string => Money::display($state))
+                    ->placeholder('—')
+                    ->sortable(),
+                TextColumn::make('variants_sum_stock')
+                    ->label('Qoldiq')
+                    ->sum('variants', 'stock')
+                    ->numeric(decimalPlaces: 0)
+                    ->badge()
+                    ->color(fn ($state): string => match (true) {
+                        (float) $state < 1 => 'danger',
+                        (float) $state < 5 => 'warning',
+                        default => 'success',
+                    })
+                    ->sortable(),
                 IconColumn::make('is_active')
-                    ->label('Active')
+                    ->label('Faol')
                     ->boolean(),
                 TextColumn::make('approval_status')
-                    ->label('Moderation')
+                    ->label('Moderatsiya')
                     ->badge()
                     ->tooltip(fn (Product $record): ?string => $record->rejection_reason),
             ])
@@ -50,11 +69,13 @@ class ProductsTable
 
             ->filters([
                 SelectFilter::make('category')
+                    ->label('Kategoriya')
                     ->relationship('category', 'name'),
                 SelectFilter::make('brand')
+                    ->label('Brend')
                     ->relationship('brand', 'name'),
                 SelectFilter::make('approval_status')
-                    ->label('Moderation')
+                    ->label('Moderatsiya')
                     ->options(ApprovalStatus::class),
                 TrashedFilter::make(),
             ])

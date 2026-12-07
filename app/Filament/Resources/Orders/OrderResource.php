@@ -19,6 +19,12 @@ class OrderResource extends Resource
 {
     protected static ?string $model = Order::class;
 
+    protected static ?string $navigationLabel = 'Buyurtmalar';
+
+    protected static ?string $modelLabel = 'buyurtma';
+
+    protected static ?string $pluralModelLabel = 'Buyurtmalar';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShoppingBag;
 
     public static function form(Schema $schema): Schema

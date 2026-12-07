@@ -59,7 +59,7 @@ class CourierStatusMessageTest extends TestCase
         $this->assertStringContainsString('+998901112233', $message['text']);
         $this->assertStringContainsString('Estimated arrival', $message['text']);
         $this->assertStringContainsString('🕒', $message['text']);
-        $this->assertStringContainsString('openstreetmap.org', json_encode($message['reply_markup'], JSON_UNESCAPED_SLASHES));
+        $this->assertStringContainsString('yandex.uz/maps', json_encode($message['reply_markup'], JSON_UNESCAPED_SLASHES));
     }
 
     public function test_delivered_message_hides_courier_details(): void

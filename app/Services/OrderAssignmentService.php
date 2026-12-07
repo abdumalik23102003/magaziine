@@ -9,13 +9,13 @@ use App\Models\Order;
 use App\Models\User;
 use App\Services\Telegram\CourierOrderNotifier;
 use App\Services\Telegram\TelegramNotifier;
+use App\Support\AfterResponse;
 use App\Support\CourierState;
+use App\Support\Qa;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use Throwable;
 
 /**
  * Xodim tomonidan kuryer biriktirish, almashtirish va olib tashlash (panel, kassa va Order 360 shu orqali).
@@ -80,7 +80,7 @@ class OrderAssignmentService
                 $this->fail('reason', 'Kuryerni almashtirish sababini yozing.');
             }
 
-            if ((int) $locked->user_id === (int) $target->user_id) {
+            if ((int) $locked->user_id === (int) $target->user_id && ! Qa::allowsOwnOrders()) {
                 $this->fail('courier', "Kuryer o'z buyurtmasiga biriktirilmaydi.");
             }
 
@@ -191,7 +191,7 @@ class OrderAssignmentService
             $this->fail('courier', 'Kuryer pauzada.');
         }
 
-        if ((int) $courier->user_id === (int) $order->user_id) {
+        if ((int) $courier->user_id === (int) $order->user_id && ! Qa::allowsOwnOrders()) {
             $this->fail('courier', "Kuryer o'z buyurtmasini yetkaza olmaydi.");
         }
 
@@ -226,14 +226,10 @@ class OrderAssignmentService
         return $reason === '' ? null : $reason;
     }
 
-    /** Xabar yuborilmasa ham biriktirish bekor bo'lmaydi. */
+    /** Xabar javobdan keyin yuboriladi; yuborilmasa ham biriktirish bekor bo'lmaydi. */
     private function quietly(callable $send): void
     {
-        try {
-            $send();
-        } catch (Throwable $e) {
-            Log::warning('Courier assignment notice failed: '.$e::class);
-        }
+        AfterResponse::run($send, 'Courier assignment notice');
     }
 
     private function fail(string $key, string $message): never

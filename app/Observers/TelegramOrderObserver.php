@@ -4,34 +4,30 @@ namespace App\Observers;
 
 use App\Models\Order;
 use App\Services\Telegram\TelegramNotifier;
+use App\Support\AfterResponse;
 use Illuminate\Contracts\Events\ShouldHandleEventsAfterCommit;
-use Illuminate\Support\Facades\Log;
-use Throwable;
 
-/** Buyurtma qayerdan yaratilsa yoki o'zgarsa ham (sayt, bot, Mini App, admin) mijozga xabar boradi. */
+/**
+ * Buyurtma qayerdan yaratilsa yoki o'zgarsa ham (sayt, bot, Mini App, admin) mijozga xabar boradi.
+ * Xabar javobdan keyin yuboriladi; holat nusxasi olinadi, chunki bir so'rovda buyurtma yana o'zgarishi mumkin.
+ */
 class TelegramOrderObserver implements ShouldHandleEventsAfterCommit
 {
     public function __construct(private TelegramNotifier $notifier) {}
 
     public function created(Order $order): void
     {
-        $this->quietly(fn () => $this->notifier->orderPlaced($order->load(['items', 'user'])));
+        $snapshot = clone $order->load(['items', 'user']);
+
+        AfterResponse::run(fn () => $this->notifier->orderPlaced($snapshot), 'Telegram order notification');
     }
 
     public function updated(Order $order): void
     {
         if ($order->wasChanged('status')) {
-            $this->quietly(fn () => $this->notifier->orderStatusChanged($order->load('user')));
-        }
-    }
+            $snapshot = clone $order->load('user');
 
-    /** Xabar yuborilmasa ham buyurtma jarayoni to'xtamaydi. */
-    private function quietly(callable $send): void
-    {
-        try {
-            $send();
-        } catch (Throwable $e) {
-            Log::warning('Telegram order notification failed: '.$e::class);
+            AfterResponse::run(fn () => $this->notifier->orderStatusChanged($snapshot), 'Telegram order notification');
         }
     }
 }

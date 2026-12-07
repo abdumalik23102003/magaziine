@@ -5,13 +5,12 @@ namespace App\Observers;
 use App\Enums\OrderStatus;
 use App\Models\Order;
 use App\Services\Telegram\CourierOrderNotifier;
+use App\Support\AfterResponse;
 use Illuminate\Contracts\Events\ShouldHandleEventsAfterCommit;
-use Illuminate\Support\Facades\Log;
-use Throwable;
 
 /**
  * Kuryerga bot xabarlari: yangi tayyor buyurtma (smenadagi barcha kuryerlarga)
- * va kuryer qo'lidagi buyurtma bekor qilindi.
+ * va kuryer qo'lidagi buyurtma bekor qilindi. Xabarlar javobdan keyin yuboriladi.
  */
 class CourierOrderObserver implements ShouldHandleEventsAfterCommit
 {
@@ -23,16 +22,14 @@ class CourierOrderObserver implements ShouldHandleEventsAfterCommit
             return;
         }
 
-        try {
-            if ($order->status === OrderStatus::Ready && $order->courier_id === null) {
-                $this->notifier->orderAvailable($order);
-            }
+        $snapshot = clone $order;
 
-            if ($order->status === OrderStatus::Cancelled && $order->courier_id !== null) {
-                $this->notifier->orderCancelled($order);
-            }
-        } catch (Throwable $e) {
-            Log::warning('Courier order notification failed: '.$e::class);
+        if ($snapshot->status === OrderStatus::Ready && $snapshot->courier_id === null) {
+            AfterResponse::run(fn () => $this->notifier->orderAvailable($snapshot), 'Courier order notification');
+        }
+
+        if ($snapshot->status === OrderStatus::Cancelled && $snapshot->courier_id !== null) {
+            AfterResponse::run(fn () => $this->notifier->orderCancelled($snapshot), 'Courier order notification');
         }
     }
 }

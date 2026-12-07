@@ -11,6 +11,7 @@ use App\Filament\Pages\QaOrderConsole;
 use App\Filament\Pages\StaffTelegram;
 use App\Filament\Pages\SupportInbox;
 use App\Filament\Resources\Activities\ActivityResource;
+use App\Filament\Resources\Apartments\ApartmentResource;
 use App\Filament\Resources\Brands\BrandResource;
 use App\Filament\Resources\CannedReplies\CannedReplyResource;
 use App\Filament\Resources\Categories\CategoryResource;
@@ -30,17 +31,27 @@ use Filament\Pages\Dashboard;
  */
 final class AdminNavigation
 {
-    /** Guruh nomi => [boshida yopiqmi, sinflar]. @return array<string, array{0: bool, 1: list<class-string>}> */
+    /**
+     * Guruh nomi => [boshida yopiqmi, sinflar]. Kundalik ish (buyurtma, kuryer, mijoz) tepada ochiq,
+     * kam ishlatiladiganlar pastda yopiq.
+     *
+     * @return array<string, array{0: bool, 1: list<class-string>}>
+     */
     public static function layout(): array
     {
         return [
-            'Operatsion faoliyat' => [false, [
+            'Buyurtmalar' => [false, [
                 Cashier::class,
                 OrderResource::class,
+            ]],
+            'Kuryerlar' => [false, [
                 CourierResource::class,
                 CourierAccounts::class,
                 CourierReports::class,
+            ]],
+            'Mijozlar bilan ishlash' => [false, [
                 SupportInbox::class,
+                CannedReplyResource::class,
                 ModerationQueue::class,
             ]],
             'Katalog' => [true, [
@@ -51,16 +62,19 @@ final class AdminNavigation
             ]],
             'Kontent' => [true, [
                 PostResource::class,
-                CannedReplyResource::class,
             ]],
             'Sozlamalar' => [true, [
+                ApartmentResource::class,
                 StaffTelegram::class,
-                QaCenter::class,
-                QaOrderConsole::class,
             ]],
-            'Kirish boshqaruvi' => [false, [
+            'Kirish boshqaruvi' => [true, [
                 UserResource::class,
                 ActivityResource::class,
+            ]],
+            // QA sahifalari faqat test rejimi yoqilganda ko'rinadi (Qa::enabled), ishlab chiqarishda guruh chiqmaydi.
+            'Test rejimi (QA)' => [true, [
+                QaCenter::class,
+                QaOrderConsole::class,
             ]],
         ];
     }

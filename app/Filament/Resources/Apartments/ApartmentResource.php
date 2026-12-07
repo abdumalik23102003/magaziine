@@ -9,12 +9,14 @@ use App\Filament\Resources\Apartments\RelationManagers\CouriersRelationManager;
 use App\Filament\Resources\Apartments\RelationManagers\ProductsRelationManager;
 use App\Filament\Resources\Apartments\RelationManagers\StaffRelationManager;
 use App\Models\Apartment;
+use App\Support\MapLink;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
@@ -51,9 +53,11 @@ class ApartmentResource extends Resource
             TextInput::make('lat')->label('Kenglik (lat)')->required()->numeric()->minValue(-90)->maxValue(90)
                 ->helperText('Xaritadan (Google/Yandex) nuqtani bosib koordinatani nusxalang.'),
             TextInput::make('lng')->label('Uzunlik (lng)')->required()->numeric()
-                ->rules([fn (\Filament\Schemas\Components\Utilities\Get $get, ?Apartment $record) => function (string $attribute, $value, \Closure $fail) use ($get, $record) { /* apartment_location: bir joyda ikki punkt bo'lmaydi */
-                    $exists = Apartment::query()->where("lat", $get("lat"))->where("lng", $value)->when($record, fn ($q) => $q->whereKeyNot($record->id))->exists();
-                    if ($exists) { $fail("Bu lokatsiyada boshqa punkt bor."); }
+                ->rules([fn (Get $get, ?Apartment $record) => function (string $attribute, $value, \Closure $fail) use ($get, $record) { /* apartment_location: bir joyda ikki punkt bo'lmaydi */
+                    $exists = Apartment::query()->where('lat', $get('lat'))->where('lng', $value)->when($record, fn ($q) => $q->whereKeyNot($record->id))->exists();
+                    if ($exists) {
+                        $fail('Bu lokatsiyada boshqa punkt bor.');
+                    }
                 }])->minValue(-180)->maxValue(180),
             TextInput::make('radius_km')->label('Radius (km)')->numeric()->minValue(0.1)->maxValue(500)->default(10)->required(),
             TextInput::make('timezone')->label('Vaqt zonasi')->default('Asia/Tashkent')->required()->maxLength(64),
@@ -67,7 +71,8 @@ class ApartmentResource extends Resource
             ->columns([
                 TextColumn::make('name')->label('Nomi')->searchable()->sortable(),
                 TextColumn::make('slug')->label('ID')->searchable(),
-                TextColumn::make('address')->label('Manzil')->limit(40)->placeholder('-'),
+                TextColumn::make('address')->label('Manzil')->limit(40)->placeholder('-')
+                    ->url(fn (Apartment $record): ?string => MapLink::point($record->lat, $record->lng) ?? MapLink::search($record->address), shouldOpenInNewTab: true),
                 TextColumn::make('radius_km')->label('Radius')->suffix(' km'),
                 TextColumn::make('staff_count')->counts('staff')->label('Xodim'),
                 TextColumn::make('couriers_count')->counts('couriers')->label('Kuryer'),

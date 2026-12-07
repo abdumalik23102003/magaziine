@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Apartments\RelationManagers;
 
+use App\Support\MapLink;
 use Filament\Actions\AssociateAction;
 use Filament\Actions\DissociateAction;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -23,7 +24,7 @@ class CouriersRelationManager extends RelationManager
             ->recordTitleAttribute('phone')
             ->columns([
                 TextColumn::make('user.name')->label('Ism'),
-                TextColumn::make('phone')->label('Telefon')->searchable(),
+                TextColumn::make('phone')->label('Telefon')->searchable()->url(fn (?string $state): ?string => MapLink::tel($state)),
                 TextColumn::make('status')->label('Holat')->badge(),
             ])
             ->headerActions([

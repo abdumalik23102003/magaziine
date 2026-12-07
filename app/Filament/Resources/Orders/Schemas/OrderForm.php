@@ -4,6 +4,9 @@ namespace App\Filament\Resources\Orders\Schemas;
 
 use App\Enums\OrderStatus;
 use App\Models\Order;
+use App\Support\MapLink;
+use App\Support\Money;
+use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -21,19 +24,25 @@ class OrderForm
                     ->disabled(fn (?Order $record): bool => $record?->status?->isFinal() === true)
                     ->helperText('Bekor qilinsa, mahsulotlar ombor qoldig\'iga qaytadi. Bekor qilingan yoki yakunlangan buyurtmani qayta ochib bo\'lmaydi.'),
                 TextInput::make('customer_name')->disabled(),
-                TextInput::make('phone')->disabled(),
+                TextInput::make('phone')->disabled()
+                    ->suffixAction(Action::make('call')->label('Qo\'ng\'iroq qilish')->icon('heroicon-o-phone')
+                        ->url(fn (?Order $record): ?string => MapLink::tel($record?->phone))
+                        ->visible(fn (?Order $record): bool => MapLink::tel($record?->phone) !== null)),
                 TextInput::make('delivery_method')->disabled(),
                 TextInput::make('payment_method')->disabled(),
-                TextInput::make('address')->disabled()->columnSpanFull(),
+                TextInput::make('address')->disabled()->columnSpanFull()
+                    ->suffixAction(Action::make('map')->label('Yandex Xaritada ochish')->icon('heroicon-o-map-pin')
+                        ->url(fn (?Order $record): ?string => $record?->map_url ?? MapLink::search($record?->address), shouldOpenInNewTab: true)
+                        ->visible(fn (?Order $record): bool => ($record?->map_url ?? MapLink::search($record?->address)) !== null)),
                 TextInput::make('delivery_lat')->label('Latitude')->disabled(),
                 TextInput::make('delivery_lng')->label('Longitude')->disabled(),
                 TextInput::make('delivery_entrance')->label('Entrance')->disabled(),
                 TextInput::make('delivery_floor')->label('Floor')->disabled(),
                 Textarea::make('note')->disabled()->columnSpanFull(),
-                TextInput::make('subtotal')->suffix(\App\Support\Money::suffix())->disabled(),
-                TextInput::make('tax')->suffix(\App\Support\Money::suffix())->disabled(),
-                TextInput::make('delivery_fee')->suffix(\App\Support\Money::suffix())->disabled(),
-                TextInput::make('total_price')->suffix(\App\Support\Money::suffix())->disabled(),
+                TextInput::make('subtotal')->suffix(Money::suffix())->disabled(),
+                TextInput::make('tax')->suffix(Money::suffix())->disabled(),
+                TextInput::make('delivery_fee')->suffix(Money::suffix())->disabled(),
+                TextInput::make('total_price')->suffix(Money::suffix())->disabled(),
             ]);
     }
 }

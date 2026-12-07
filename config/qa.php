@@ -14,4 +14,7 @@ return [
     /* Bir martalik kirish havolasi umri (soniya). */
     'link_ttl' => (int) env('QA_LINK_TTL', 300),
 
+    /* Test uchun: kuryer o'zi bergan buyurtmani ola oladi / unga biriktiriladi. Productionda hech qachon ishlamaydi. */
+    'allow_own_orders' => (bool) env('QA_ALLOW_OWN_ORDERS', false),
+
 ];

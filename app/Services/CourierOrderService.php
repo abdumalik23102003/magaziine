@@ -8,6 +8,7 @@ use App\Models\Courier;
 use App\Models\Order;
 use App\Models\User;
 use App\Support\CourierState;
+use App\Support\Qa;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -106,7 +107,7 @@ class CourierOrderService
             if ($order->status !== OrderStatus::Ready) {
                 $this->throwError('not_available');
             }
-            if ((int) $order->user_id === (int) $locked->user_id) {
+            if ((int) $order->user_id === (int) $locked->user_id && ! Qa::allowsOwnOrders()) {
                 $this->throwError('own_order');
             }
 

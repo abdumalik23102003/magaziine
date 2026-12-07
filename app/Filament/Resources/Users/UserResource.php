@@ -19,9 +19,11 @@ class UserResource extends Resource
 {
     protected static ?string $model = User::class;
 
-    protected static ?string $navigationLabel = 'Users';
+    protected static ?string $navigationLabel = 'Foydalanuvchilar';
 
-    protected static ?string $pluralModelLabel = 'Users';
+    protected static ?string $modelLabel = 'foydalanuvchi';
+
+    protected static ?string $pluralModelLabel = 'Foydalanuvchilar';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
 

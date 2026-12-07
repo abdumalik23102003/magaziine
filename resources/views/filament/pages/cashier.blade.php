@@ -172,7 +172,7 @@
                         <div class="pos-courier-info">
                             <b>{{ $courier->user?->name ?? '#'.$courier->id }}</b>
                             <span class="pos-muted">
-                                {{ $courier->phone }}
+                                @if ($courier->phone)<a href="{{ \App\Support\MapLink::tel($courier->phone) }}" class="pos-muted">{{ $courier->phone }}</a>@endif
                                 @if ($row['shift']) · yig'ilgan {{ $money($row['shift']->cash_collected) }} @endif
                             </span>
                         </div>

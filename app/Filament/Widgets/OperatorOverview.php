@@ -20,9 +20,9 @@ class OperatorOverview extends StatsOverviewWidget
         $avg = $s['avg_first_response_minutes'];
 
         return [
-            Stat::make('Open conversations', $s['open_conversations']),
-            Stat::make('Unassigned', $s['unassigned']),
-            Stat::make('Avg first response', $avg === null ? '-' : $avg.' min'),
+            Stat::make('Ochiq murojaatlar', $s['open_conversations']),
+            Stat::make('Biriktirilmagan', $s['unassigned']),
+            Stat::make("O'rtacha birinchi javob", $avg === null ? '-' : $avg.' daq'),
         ];
     }
 }

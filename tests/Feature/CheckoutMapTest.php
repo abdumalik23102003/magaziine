@@ -93,7 +93,7 @@ class CheckoutMapTest extends TestCase
         $this->assertSame('10', $order->delivery_house_number);
         $this->assertSame('Amir Temur 10, 12, entrance 2, floor 3, Mirzo Ulugbek, Tashkent', $order->address);
         $this->assertTrue($order->hasLocation());
-        $this->assertStringContainsString('openstreetmap.org', $order->map_url);
+        $this->assertStringContainsString('yandex.uz/maps', $order->map_url);
 
         $this->actingAs($user)->get(route('orders.show', $order))->assertOk()->assertSee('View on map');
     }

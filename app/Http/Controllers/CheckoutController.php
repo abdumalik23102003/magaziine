@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\ApartmentSelection;
 use App\Services\CartService;
+use App\Services\CheckoutApartment;
 use App\Services\OrderService;
 use App\Support\DeliveryAddress;
 use App\Support\Money;
@@ -11,6 +13,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class CheckoutController extends Controller
 {
@@ -63,6 +66,7 @@ class CheckoutController extends Controller
             'delivery_method' => ['required', Rule::in(array_keys(config('shop.delivery_methods')))],
             'payment_method' => ['required', Rule::in(array_keys(config('shop.payment_methods')))],
             'note' => ['nullable', 'string', 'max:1000'],
+            'apartment_id' => ['nullable', 'integer', 'exists:apartments,id'],
             'country' => ['nullable', 'string', 'max:80'],
             'country_code' => ['nullable', 'string', 'regex:/^[A-Za-z]{2}$/'],
             'region' => ['nullable', 'string', 'max:80'],
@@ -85,7 +89,28 @@ class CheckoutController extends Controller
 
         $hasPin = isset($data['delivery_lat'], $data['delivery_lng']);
 
+        $geo = app(CheckoutApartment::class);
+        $found = $geo->resolve(
+            $hasPin ? (float) $data['delivery_lat'] : null,
+            $hasPin ? (float) $data['delivery_lng'] : null,
+            trim(($data['address'] ?? '').' '.($data['city'] ?? '')),
+            ! empty($data['apartment_id']) ? (int) $data['apartment_id'] : null,
+        );
+        $resolution = $found['resolution'];
+
+        if (! $resolution->ok() && config('routing.enforce')
+            && in_array($resolution->error, ['out_of_radius', 'no_apartment_has_all', 'no_location'], true)) {
+            throw ValidationException::withMessages([
+                $resolution->error === 'no_apartment_has_all' ? 'cart' : 'apartment_id' => $geo->message($resolution),
+            ]);
+        }
+
+        if ($hasPin) {
+            app(ApartmentSelection::class)->rememberPin((float) $data['delivery_lat'], (float) $data['delivery_lng']);
+        }
+
         $order = $this->orders->place($request->user(), [
+            'apartment' => $resolution,
             'name' => $data['name'],
             'phone' => $data['phone'],
             'address' => DeliveryAddress::format($data),

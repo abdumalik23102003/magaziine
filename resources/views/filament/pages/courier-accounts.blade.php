@@ -19,7 +19,7 @@
                     <div class="pos-courier-info">
                         <b>{{ $courier->user?->name ?? '#'.$courier->id }}</b>
                         <span class="pos-muted">
-                            {{ $courier->phone }}
+                            @if ($courier->phone)<a href="{{ \App\Support\MapLink::tel($courier->phone) }}" class="pos-muted">{{ $courier->phone }}</a>@endif
                             @if ($courier->on_shift) · <span class="pos-green">smenada</span> @endif
                             @if ($courier->status->value === 'blocked') · <span class="pos-red">bloklangan</span> @endif
                         </span>

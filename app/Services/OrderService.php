@@ -33,6 +33,8 @@ class OrderService
             }
 
             $subtotal = $summary['subtotal_cents'];
+            $resolution = ($data['apartment'] ?? null) instanceof ApartmentResolution ? $data['apartment'] : null;
+            $apartmentId = $resolution?->ok() ? $resolution->apartment->id : null;
             ['tax' => $tax, 'fee' => $fee] = OrderTotals::for($subtotal, $data['delivery_method']);
 
             $order = Order::query()->create([
@@ -51,7 +53,7 @@ class OrderService
                 'phone' => $data['phone'],
                 'address' => $data['address'],
                 'note' => $data['note'] ?? null,
-            ] + Arr::only($data['delivery'] ?? [], Order::DELIVERY_FIELDS));
+            ] + Arr::only($data['delivery'] ?? [], Order::DELIVERY_FIELDS) + $this->apartmentFields($resolution));
 
             foreach ($summary['items'] as $line) {
                 $updated = ProductVariant::query()
@@ -64,6 +66,8 @@ class OrderService
                         'cart' => "Sorry, \"{$line['name']}\" just ran out of stock. Please review your cart.",
                     ]);
                 }
+
+                $this->takeApartmentStock($apartmentId, (int) $line['id'], $line['qty'], (string) $line['name']);
 
                 $order->items()->create([
                     'product_variant_id' => $line['id'],
@@ -78,6 +82,52 @@ class OrderService
 
             return $order;
         });
+    }
+
+    /**
+     * Aniqlangan punkt va yo'l ma'lumoti (TZ TG.5). Punkt aniqlanmagan bo'lsa bo'sh: apartment_id odatdagi (joriy/Asosiy) bo'ladi.
+     *
+     * @return array<string, mixed>
+     */
+    private function apartmentFields(?ApartmentResolution $resolution): array
+    {
+        if ($resolution === null || ! $resolution->ok()) {
+            return [];
+        }
+
+        return [
+            'apartment_id' => $resolution->apartment->id,
+            'route_distance_m' => $resolution->route?->distanceM,
+            'route_duration_s' => $resolution->route?->durationS,
+            'route_source' => $resolution->route?->source,
+        ];
+    }
+
+    /** Punktdagi qoldiqni (apartment_product.stock, null bo'lmasa) kamaytiradi; yetmasa buyurtma bekor bo'ladi. */
+    private function takeApartmentStock(?int $apartmentId, int $variantId, int|float|string $qty, string $name): void
+    {
+        if ($apartmentId === null) {
+            return;
+        }
+
+        $productId = ProductVariant::query()->whereKey($variantId)->value('product_id');
+
+        if (! $productId) {
+            return;
+        }
+
+        $row = DB::table('apartment_product')->where('apartment_id', $apartmentId)->where('product_id', $productId);
+        $pivot = (clone $row)->lockForUpdate()->first();
+
+        if ($pivot === null || $pivot->stock === null) {
+            return;
+        }
+
+        if ((clone $row)->where('stock', '>=', $qty)->decrement('stock', $qty) === 0) {
+            throw ValidationException::withMessages([
+                'cart' => "Sorry, \"{$name}\" just ran out of stock at this point. Please review your cart.",
+            ]);
+        }
     }
 
     /** Eski buyurtmadagi mahsulotlarni yana savatga qo'shadi; qo'shilgan qatorlar soni qaytadi. */

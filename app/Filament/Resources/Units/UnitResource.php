@@ -18,6 +18,12 @@ class UnitResource extends Resource
 {
     protected static ?string $model = Unit::class;
 
+    protected static ?string $navigationLabel = 'O\'lchov birliklari';
+
+    protected static ?string $modelLabel = 'o\'lchov birligi';
+
+    protected static ?string $pluralModelLabel = 'O\'lchov birliklari';
+
     protected static ?string $recordTitleAttribute = 'name';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;

@@ -44,7 +44,7 @@ class PartnerPanelProvider extends PanelProvider
             ])
             ->userMenuItems([
                 Action::make('site-settings')
-                    ->label('Settings & profile photo')
+                    ->label('Sozlamalar va profil rasmi')
                     ->icon('heroicon-o-paint-brush')
                     ->url('/settings'),
                 Action::make('admin-panel')

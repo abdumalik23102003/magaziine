@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'cash_section' => 'Cash',
+    'pay_section' => 'Pay',
+    'balance_hint' => 'Collect it from the cashier',
+    'today_hint' => 'For orders closed today',
     'title' => 'Account',
     'debt' => 'Owed to the cashier',
     'debt_hint' => 'Cash you still have to hand over',

@@ -5,6 +5,7 @@ namespace App\Observers;
 use App\Models\Courier;
 use App\Models\User;
 use App\Services\Telegram\BotChatSync;
+use App\Support\AfterResponse;
 use App\Support\BotMode;
 use Illuminate\Contracts\Events\ShouldHandleEventsAfterCommit;
 use Illuminate\Support\Facades\Log;
@@ -46,7 +47,7 @@ class CourierBotObserver implements ShouldHandleEventsAfterCommit
             $user = User::query()->find($courier->user_id);
 
             if ($user !== null) {
-                $this->sync->apply($user);
+                AfterResponse::run(fn () => $this->sync->apply($user), 'Courier bot sync');
             }
         } catch (Throwable $e) {
             Log::warning('Courier bot sync failed: '.$e::class);

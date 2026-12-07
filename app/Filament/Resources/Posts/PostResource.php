@@ -21,6 +21,12 @@ class PostResource extends Resource
 {
     protected static ?string $model = Post::class;
 
+    protected static ?string $navigationLabel = 'Postlar';
+
+    protected static ?string $modelLabel = 'post';
+
+    protected static ?string $pluralModelLabel = 'Postlar';
+
     protected static ?string $recordTitleAttribute = 'title';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedNewspaper;

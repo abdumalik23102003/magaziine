@@ -21,11 +21,11 @@ class ActivityResource extends Resource
 
     protected static ?string $slug = 'activity-log';
 
-    protected static ?string $navigationLabel = 'Activity log';
+    protected static ?string $navigationLabel = 'Faoliyat jurnali';
 
-    protected static ?string $modelLabel = 'activity';
+    protected static ?string $modelLabel = 'faoliyat';
 
-    protected static ?string $pluralModelLabel = 'activity log';
+    protected static ?string $pluralModelLabel = 'Faoliyat jurnali';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
 

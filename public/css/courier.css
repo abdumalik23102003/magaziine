@@ -45,3 +45,14 @@
 .status-arrived { color: #e07b00; }
 .status-delivered, .status-completed { color: #2fb36b; }
 .status-failed, .status-cancelled { color: #e5484d; }
+
+/* Bosh ekran: kassaga topshiriladigan summa, bugungi raqamlar */
+.ch-hero { text-align: center; }
+.ch-big { display: block; margin: .25rem 0; font: 800 2.1rem/1.15 var(--font-display); }
+.ch-big.owe { color: var(--danger); }
+.ch-split { display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .35rem; font-size: .8125rem; color: var(--muted); }
+.ch-counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.ch-counts .panel { margin-bottom: 0; padding: .7rem .4rem; text-align: center; }
+.ch-counts b { display: block; font: 800 1.4rem/1.2 var(--font-display); }
+.ch-money { margin-top: .75rem; }
+.ch-money .row { display: flex; justify-content: space-between; gap: .75rem; padding: .45rem 0; }

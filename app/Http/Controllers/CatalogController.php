@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
+use App\Services\ApartmentSelection;
 use App\Support\ProductSorting;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
@@ -61,6 +62,16 @@ class CatalogController extends Controller
 
         if ($discounted) {
             $query->whereHas('activeVariants', fn (Builder $variants) => $variants->where('discount_percentage', '>', 0));
+        }
+
+        $selection = app(ApartmentSelection::class);
+
+        if ($request->query->has('punkt')) {
+            $selection->choose($request->query('punkt'));
+        }
+
+        if ($apartment = $selection->current($request->user())) {
+            $query->atApartment($apartment);
         }
 
         ProductSorting::apply($query, $sort);

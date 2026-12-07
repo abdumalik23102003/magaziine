@@ -8,6 +8,7 @@ use App\Models\AuditLog;
 use App\Models\Order;
 use App\Models\Post;
 use App\Models\Product;
+use App\Models\ProductVariant;
 use App\Models\User;
 use Carbon\Carbon;
 use Closure;
@@ -25,7 +26,9 @@ class DashboardStatsService
         return $this->cached('admin', fn () => [
             'users' => User::query()->count(),
             'orders' => Order::query()->count(),
+            'pending_orders' => Order::query()->where('status', OrderStatus::Pending->value)->count(),
             'sales' => (float) Order::query()->where('status', '!=', OrderStatus::Cancelled->value)->sum('total_price'),
+            'out_of_stock' => ProductVariant::query()->where('is_active', true)->where('stock', '<', 1)->count(),
             'queue' => $this->pendingProducts() + $this->pendingPosts(),
             'open_conversations' => $this->openConversations(),
         ]);

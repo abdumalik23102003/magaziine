@@ -18,9 +18,9 @@ class SupportInbox extends Page
 {
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-chat-bubble-left-right';
 
-    protected static ?string $navigationLabel = 'Support Inbox';
+    protected static ?string $navigationLabel = 'Murojaatlar';
 
-    protected static ?string $title = 'Support Inbox';
+    protected static ?string $title = 'Murojaatlar';
 
     protected static ?int $navigationSort = 5;
 

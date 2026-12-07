@@ -7,8 +7,12 @@
     };
 @endphp
 @if ($next !== null)
-    <form method="POST" action="{{ route('courier.orders.advance', $order->id) }}" data-once>
+    <form method="POST" action="{{ route('courier.orders.advance', $order->id) }}" data-once @if ($next === 'on_the_way') data-geo @endif>
         @csrf
+        @if ($next === 'on_the_way')
+            <input type="hidden" name="lat">
+            <input type="hidden" name="lng">
+        @endif
         <span class="muted small cr-next">{{ __('ux_courier.next') }}</span>
         <button type="submit" class="btn cr-step">{{ __('courier.step.'.$next) }}</button>
     </form>

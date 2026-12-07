@@ -24,7 +24,9 @@ class AdminPanelNavigationTest extends TestCase
     {
         $this->actingAs(User::factory()->admin()->create())->get('/admin')
             ->assertOk()
-            ->assertSee('Operatsion faoliyat')
+            ->assertSee('Buyurtmalar')
+            ->assertSee('Kuryerlar')
+            ->assertSee('Mijozlar bilan ishlash')
             ->assertSee('Kassa terminali')
             ->assertSee('Kuryer hisobi')
             ->assertSee('Kirish boshqaruvi');

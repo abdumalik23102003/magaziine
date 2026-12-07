@@ -26,6 +26,12 @@ return [
         'morning' => ['minutes' => 60, 'on_the_way' => 40, 'slot' => '09:00', 'day' => 1],
     ],
 
+    /* Yo'l bo'yicha ETA (buyurtmada route_duration_s bo'lsa): tayyorlash vaqti + yo'l vaqti; kuryer joyi shu daqiqadan yangi bo'lsa kuryer -> mijoz yo'li. */
+    'route_eta' => [
+        'prep_minutes' => (int) env('ETA_PREP_MINUTES', 10),
+        'location_fresh_minutes' => 10,
+    ],
+
     /* Pul ko'rinishi: so'mga o'tilganda faqat shu ikki qiymat o'zgaradi (masalan prefiks '' va suffiks ' so\'m'). */
     'currency_prefix' => env('COURIER_CURRENCY_PREFIX', ''),
     'currency_suffix' => env('COURIER_CURRENCY_SUFFIX', ''),

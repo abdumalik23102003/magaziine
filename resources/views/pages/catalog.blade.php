@@ -36,6 +36,8 @@
                 <input id="q" type="search" name="q" value="{{ $search }}" maxlength="100" placeholder="Search products..." class="{{ $field }}">
             </div>
 
+            @include('partials.apartment-picker', ['field' => $field, 'label' => $label])
+
             <div>
                 <label for="brand" class="{{ $label }}">Brand</label>
                 <select id="brand" name="brand" class="{{ $field }}" onchange="this.form.submit()">

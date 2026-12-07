@@ -16,6 +16,12 @@ final class Qa
         return ! app()->isProduction() || (bool) config('qa.allow_production');
     }
 
+    /** Kuryer o'z buyurtmasini olishi mumkinmi (faqat test uchun, productionda doim yo'q). */
+    public static function allowsOwnOrders(): bool
+    {
+        return (bool) config('qa.allow_own_orders') && ! app()->isProduction();
+    }
+
     /** Sessiyada QA kirishi bor va joriy foydalanuvchi aynan shu odam. */
     public static function active(Request $request): bool
     {

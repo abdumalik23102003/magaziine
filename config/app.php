@@ -82,6 +82,8 @@ return [
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
+    'admin_locale' => env('ADMIN_LOCALE', 'uz'),
+
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
     /*

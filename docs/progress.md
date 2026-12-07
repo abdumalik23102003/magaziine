@@ -70,3 +70,11 @@ Skriptlar yozilgan, lekin muallif testlarni yurgizib tasdiqlamaguncha "tayyor" f
 - TG.3 ApartmentResolver::forCart(lat, lng, items[variant_id, quantity]) -> ApartmentResolution (apartment, route, error, missingVariantIds).
 - TG.8 tests/Feature/GeoRoutingTest.php.
 - Qoldi G: TG.4 katalog filtri (punkt tanlash), TG.5 checkout ko'rsatish + orders.route_distance_m/route_duration_s, TG.6 EtaService, TG.7 geokodlash/qo'lda tanlash. Keyin F4 (T4.3-T4.7: qoldiq kamayishi apartment_product bo'yicha, kuryer ochiq ro'yxati, filtrlar, vaqt zonasi, QA/seeder).
+
+## FAZA G, 2-qism (katalog filtri, checkout, ETA) — bajarildi, testlarni ishga tushirish kerak
+- TG.4 `ApartmentSelection` (sessiya: `?punkt=auto|id`), `Product::atApartment()` (pivot qoldig'i 0 bo'lsa yashirin), katalog filtri `partials/apartment-picker` (sayt), Mini App katalogida ham filtr (tanlash tugmasi F4 T4.5 da). Lokatsiyali punkt yo'q bo'lsa filtr umuman ishlamaydi.
+- TG.5 `CheckoutApartment` + `POST /checkout/apartment` (JSON qator: "Eng yaqin punkt: X, ~2.4 km, ~25 daqiqa"), `partials/checkout-apartment` + `public/js/pages/checkout-apartment.js`. `orders.route_distance_m/route_duration_s/route_source` (yangi migratsiya), `OrderService::place` punktni saqlaydi va `apartment_product.stock` ni kamaytiradi (null bo'lsa tegmaydi).
+- TG.6 `EtaService`: buyurtmada yo'l bo'lsa ETA = tayyorlash (`ETA_PREP_MINUTES`, 10) + yo'l vaqti; yo'lda: kuryerning yangi joyi bo'lsa kuryer -> mijoz yo'li. Yo'li yo'q buyurtmalarda eski me'yor.
+- TG.7 Pin yo'q bo'lsa: manzildan geokodlash, bo'lmasa mijoz qo'lda punkt tanlaydi.
+- `ROUTING_ENFORCE` (default false): false bo'lsa punkt topilmasa buyurtma Asosiy punktga tushadi; true bo'lsa radiusdan tashqari, tovar yetmasligi va joy noma'lumligi buyurtmani rad etadi.
+- Qoldi: F4 (T4.3-T4.7: kuryer ochiq ro'yxati, kassa/hisobot filtri, Mini App va bot UI, vaqt zonasi, QA/seeder).

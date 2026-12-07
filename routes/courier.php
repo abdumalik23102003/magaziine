@@ -1,12 +1,16 @@
 <?php
 
+use App\Http\Controllers\Courier\AccountController;
+use App\Http\Controllers\Courier\HomeController;
+use App\Http\Controllers\Courier\LocationController;
+use App\Http\Controllers\Courier\ModeController;
 use App\Http\Controllers\Courier\OrderController;
 use App\Http\Controllers\Courier\ShiftController;
 use App\Http\Middleware\EnsureCourier;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('courier')->name('courier.')->middleware(EnsureCourier::class)->group(function () {
-    Route::view('/', 'courier.home')->name('home');
+    Route::get('/', [HomeController::class, 'show'])->name('home');
 
     Route::post('shift/start', [ShiftController::class, 'start'])->name('shift.start');
     Route::post('shift/pause', [ShiftController::class, 'pause'])->name('shift.pause');
@@ -28,11 +32,13 @@ Route::prefix('courier')->name('courier.')->middleware(EnsureCourier::class)->gr
     Route::post('orders/{order}/items/{item}/available', [OrderController::class, 'clearUnavailable'])
         ->whereNumber('order')->whereNumber('item')->name('orders.items.available');
 
-    Route::get('account', [\App\Http\Controllers\Courier\AccountController::class, 'show'])->name('account');
+    Route::get('account', [AccountController::class, 'show'])->name('account');
 
-    Route::post('mode', [\App\Http\Controllers\Courier\ModeController::class, 'update'])->name('mode');
+    Route::post('mode', [ModeController::class, 'update'])->name('mode');
 
     Route::post('orders/{order}/location', [OrderController::class, 'sendLocation'])->whereNumber('order')->name('orders.location');
+
+    Route::post('location', [LocationController::class, 'store'])->middleware('throttle:30,1')->name('location');
 
     // [courier-routes] keyingi skriptlar marshrutni shu belgidan oldin qo'shadi.
 });

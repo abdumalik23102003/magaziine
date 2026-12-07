@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers\Courier;
 
+use App\Enums\OrderStatus;
 use App\Http\Controllers\Controller;
+use App\Services\CourierLocationService;
 use App\Services\CourierOrderService;
+use App\Services\Telegram\CourierLocationSender;
+use App\Support\AfterResponse;
 use App\Support\CourierText;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -52,17 +56,32 @@ class OrderController extends Controller
     /** Mijoz lokatsiyasini kuryerning Telegram botiga yuboradi. */
     public function sendLocation(Request $request, int $order): RedirectResponse
     {
-        $courier = $request->attributes->get("courier");
+        $courier = $request->attributes->get('courier');
         $found = $this->orders->findForCourier($courier, $order);
 
-        $ok = app(\App\Services\Telegram\CourierLocationSender::class)->send($found, $courier);
+        $ok = app(CourierLocationSender::class)->send($found, $courier);
 
-        return back()->with("status", $ok ? __("ux_courier.location_sent") : __("ux_courier.location_failed"));
+        return back()->with('status', $ok ? __('ux_courier.location_sent') : __('ux_courier.location_failed'));
     }
 
-    public function advance(Request $request, int $order): RedirectResponse
+    /** Qadam tugmasi telefon nuqtasini ham olib keladi: mijoz "yo'lda" xabarida kuryerni darhol xaritada ko'radi. */
+    public function advance(Request $request, int $order, CourierLocationService $locations): RedirectResponse
     {
-        $updated = $this->orders->advance($request->attributes->get('courier'), $order);
+        $data = $request->validate([
+            'lat' => ['nullable', 'numeric', 'between:-90,90'],
+            'lng' => ['nullable', 'numeric', 'between:-180,180'],
+        ]);
+        $courier = $request->attributes->get('courier');
+
+        if (isset($data['lat'], $data['lng'])) {
+            $locations->record($courier, $data['lat'], $data['lng']);
+        }
+
+        $updated = $this->orders->advance($courier, $order);
+
+        if ($updated->status === OrderStatus::OnTheWay) {
+            AfterResponse::run(fn () => $locations->askForLiveLocation($courier), 'Courier live-location ask');
+        }
 
         return back()->with('status', __('courier.step.done', [
             'status' => $updated->status->label(),

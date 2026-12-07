@@ -5,6 +5,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\CheckoutApartmentController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CheckoutGeocodeController;
 use App\Http\Controllers\HomeController;
@@ -13,6 +14,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\TrackOrderController;
 use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,6 +26,12 @@ Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name
 
 Route::get('/brands', [BrandController::class, 'index'])->name('brands.index');
 Route::get('/brands/{brand:slug}', [BrandController::class, 'show'])->name('brands.show');
+
+// Mijoz kuryerni kuzatadi: Telegram xabaridagi imzolangan havola.
+Route::middleware('signed:relative')->group(function () {
+    Route::get('/track/{order}', [TrackOrderController::class, 'show'])->whereNumber('order')->name('track.show');
+    Route::get('/track/{order}/position', [TrackOrderController::class, 'position'])->whereNumber('order')->middleware('throttle:60,1')->name('track.position');
+});
 
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{post:slug}', [BlogController::class, 'show'])->name('blog.show');
@@ -67,6 +75,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::post('/checkout/geocode/reverse', [CheckoutGeocodeController::class, 'reverse'])->middleware('throttle:30,1')->name('checkout.geocode.reverse');
     Route::post('/checkout/geocode/search', [CheckoutGeocodeController::class, 'search'])->middleware('throttle:12,1')->name('checkout.geocode.search');
+    Route::post('/checkout/apartment', [CheckoutApartmentController::class, 'preview'])->middleware('throttle:60,1')->name('checkout.apartment');
 
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
     Route::put('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');

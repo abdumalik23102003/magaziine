@@ -16,9 +16,9 @@ class ModerationQueue extends Page
 {
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-clipboard-document-check';
 
-    protected static ?string $navigationLabel = 'Moderation Queue';
+    protected static ?string $navigationLabel = 'Moderatsiya navbati';
 
-    protected static ?string $title = 'Moderation Queue';
+    protected static ?string $title = 'Moderatsiya navbati';
 
     protected static ?int $navigationSort = 7;
 

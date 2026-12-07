@@ -4,11 +4,16 @@ namespace App\Filament\Widgets;
 
 use App\Enums\UserRole;
 use App\Services\DashboardStatsService;
+use App\Support\Money;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
+/** Admin dashboardi: bitta qator ko'rsatkich (avval ShopStats bilan takrorlanardi). */
 class AdminOverview extends StatsOverviewWidget
 {
+    /** Umumiy raqamlar tez o'zgarmaydi: har 5 soniyada (Filament odatiy) so'rov yubormaslik uchun. */
+    protected ?string $pollingInterval = '60s';
+
     public static function canView(): bool
     {
         return (bool) auth()->user()?->hasRole(UserRole::Admin);
@@ -19,11 +24,12 @@ class AdminOverview extends StatsOverviewWidget
         $s = app(DashboardStatsService::class)->admin();
 
         return [
-            Stat::make('Users', $s['users']),
-            Stat::make('Orders', $s['orders']),
-            Stat::make('Sales', \App\Support\Money::display($s['sales']))->description('Without cancelled orders'),
-            Stat::make('Moderation queue', $s['queue']),
-            Stat::make('Open conversations', $s['open_conversations']),
+            Stat::make('Buyurtmalar', $s['orders'])->description('Kutilayotgan: '.($s['pending_orders'] ?? 0)),
+            Stat::make('Tushum', Money::display($s['sales']))->description('Bekor qilinganlarsiz'),
+            Stat::make('Tugagan variantlar', $s['out_of_stock'] ?? 0)->color(($s['out_of_stock'] ?? 0) > 0 ? 'danger' : 'gray'),
+            Stat::make('Foydalanuvchilar', $s['users']),
+            Stat::make('Moderatsiya navbati', $s['queue']),
+            Stat::make('Ochiq murojaatlar', $s['open_conversations']),
         ];
     }
 }

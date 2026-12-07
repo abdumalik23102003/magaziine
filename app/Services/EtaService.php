@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\OrderStatus;
 use App\Models\Order;
 use App\Models\User;
+use App\Services\Routing\RoutingService;
 use App\Services\Telegram\TelegramNotifier;
 use App\Support\CourierState;
 use Carbon\CarbonInterface;
@@ -27,12 +28,8 @@ class EtaService
         $rule = $rules[(string) $order->delivery_method] ?? $rules['default'] ?? [];
 
         return match ($order->status) {
-            OrderStatus::Assigned => $this->notBeforeSlot(
-                ($order->assigned_at ?? now())->copy()->addMinutes((int) ($rule['minutes'] ?? 60)),
-                $order,
-                $rule,
-            ),
-            OrderStatus::OnTheWay => $this->notBeforeSlot(now()->addMinutes((int) ($rule['on_the_way'] ?? 40)), $order, $rule),
+            OrderStatus::Assigned => $this->notBeforeSlot($this->assignedEta($order, $rule), $order, $rule),
+            OrderStatus::OnTheWay => $this->notBeforeSlot($this->onTheWayEta($order, $rule), $order, $rule),
             OrderStatus::Arrived => now(),
             default => null,
         };
@@ -103,6 +100,60 @@ class EtaService
         }
 
         return $order;
+    }
+
+    /**
+     * Kuryer biriktirilganda: yo'l ma'lumoti bo'lsa tayyorlash + punkt -> mijoz yo'li, bo'lmasa eski me'yor.
+     *
+     * @param  array<string, mixed>  $rule
+     */
+    private function assignedEta(Order $order, array $rule): CarbonInterface
+    {
+        $base = ($order->assigned_at ?? now())->copy();
+        $route = (int) $order->route_duration_s;
+
+        if ($route > 0) {
+            return $base->addMinutes((int) config('courier.route_eta.prep_minutes', 10) + (int) ceil($route / 60));
+        }
+
+        return $base->addMinutes((int) ($rule['minutes'] ?? 60));
+    }
+
+    /**
+     * Yo'lga chiqqanda: kuryerning yangi joyi bo'lsa kuryer -> mijoz yo'li, bo'lmasa buyurtmadagi yo'l vaqti, bo'lmasa eski me'yor.
+     * Yo'l ma'lumoti bo'lmagan (geo orqali kelmagan) buyurtmalarda eski me'yor saqlanadi.
+     *
+     * @param  array<string, mixed>  $rule
+     */
+    private function onTheWayEta(Order $order, array $rule): CarbonInterface
+    {
+        $route = (int) $order->route_duration_s;
+
+        if ($route <= 0) {
+            return now()->addMinutes((int) ($rule['on_the_way'] ?? 40));
+        }
+
+        $courier = $order->courier;
+        $fresh = (int) config('courier.route_eta.location_fresh_minutes', 10);
+
+        if ($courier !== null && $order->hasLocation()
+            && $courier->last_lat !== null && $courier->last_lng !== null
+            && $courier->location_at !== null && $courier->location_at->gte(now()->subMinutes($fresh))) {
+            try {
+                $result = app(RoutingService::class)->route(
+                    (float) $courier->last_lat,
+                    (float) $courier->last_lng,
+                    (float) $order->delivery_lat,
+                    (float) $order->delivery_lng,
+                );
+
+                return now()->addMinutes($result->minutes());
+            } catch (Throwable) {
+                // zaxira: buyurtmadagi yo'l vaqti
+            }
+        }
+
+        return now()->addMinutes((int) ceil($route / 60));
     }
 
     /**

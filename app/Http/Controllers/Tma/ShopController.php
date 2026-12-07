@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\WishlistItem;
+use App\Services\ApartmentSelection;
 use App\Services\CartService;
 use App\Services\CommentService;
 use Illuminate\Contracts\View\View;
@@ -27,6 +28,16 @@ class ShopController extends Controller
         $category = $categories->firstWhere('slug', $request->query('category'));
 
         $query = Product::query()->active()->forCard()->has('activeVariants')->latest('id');
+
+        $selection = app(ApartmentSelection::class);
+
+        if ($request->query->has('punkt')) {
+            $selection->choose($request->query('punkt'));
+        }
+
+        if ($apartment = $selection->current($request->user())) {
+            $query->atApartment($apartment);
+        }
 
         if ($category) {
             $query->whereIn('category_id', $category->branchIds());

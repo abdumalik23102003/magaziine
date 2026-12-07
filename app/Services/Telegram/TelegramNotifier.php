@@ -5,7 +5,10 @@ namespace App\Services\Telegram;
 use App\Models\Order;
 use App\Models\SupportMessage;
 use App\Models\User;
+use App\Services\CourierLocationService;
+use App\Support\Money;
 use App\Support\OrderTimeline;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Lang;
 
 /** Foydalanuvchiga botdan xabar: buyurtma qabul qilindi, holati o'zgardi, operator javob berdi. */
@@ -28,7 +31,7 @@ class TelegramNotifier
         $this->send($user, __('notify.order_placed', [
             'number' => $order->number,
             'items' => $lines,
-            'total' => \App\Support\Money::display($order->total_price),
+            'total' => Money::display($order->total_price),
             'address' => e((string) $order->address),
         ], $locale), $this->orderButtons($order, $locale));
     }
@@ -52,11 +55,13 @@ class TelegramNotifier
 
         if ($timeline['location_url']) {
             $markup['inline_keyboard'][] = [['text' => __('timeline.where', [], $locale), 'url' => $timeline['location_url']]];
+            // Kuzatuv havolasi shu xabarda bor: alohida "kuryer joylashuvini ulashmoqda" xabari kerak emas.
+            Cache::add(CourierLocationService::TOLD_KEY.$order->id, true, now()->addDay());
         }
 
         $this->send($user, __('notify.status.'.$order->status->value, [
             'number' => $order->number,
-            'total' => \App\Support\Money::display($order->total_price),
+            'total' => Money::display($order->total_price),
         ], $locale).$this->statusDetails($timeline, $locale), $markup);
     }
 

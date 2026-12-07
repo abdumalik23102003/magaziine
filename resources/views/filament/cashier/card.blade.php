@@ -16,7 +16,7 @@
 
     <div class="pos-order-line">
         <span>{{ $order->customer_name }}</span>
-        @if ($order->phone) <a href="tel:{{ $order->phone }}" class="pos-muted">{{ $order->phone }}</a> @endif
+        @if ($order->phone) <a href="{{ \App\Support\MapLink::tel($order->phone) }}" class="pos-muted">{{ $order->phone }}</a> @endif
     </div>
 
     <div class="pos-order-line pos-muted">

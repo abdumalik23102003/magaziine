@@ -22,6 +22,12 @@ class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
 
+    protected static ?string $navigationLabel = 'Mahsulotlar';
+
+    protected static ?string $modelLabel = 'mahsulot';
+
+    protected static ?string $pluralModelLabel = 'Mahsulotlar';
+
     protected static ?string $recordTitleAttribute = 'name';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;

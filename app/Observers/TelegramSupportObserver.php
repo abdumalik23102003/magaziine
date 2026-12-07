@@ -5,9 +5,8 @@ namespace App\Observers;
 use App\Enums\SenderType;
 use App\Models\SupportMessage;
 use App\Services\Telegram\TelegramNotifier;
+use App\Support\AfterResponse;
 use Illuminate\Contracts\Events\ShouldHandleEventsAfterCommit;
-use Illuminate\Support\Facades\Log;
-use Throwable;
 
 class TelegramSupportObserver implements ShouldHandleEventsAfterCommit
 {
@@ -19,10 +18,6 @@ class TelegramSupportObserver implements ShouldHandleEventsAfterCommit
             return;
         }
 
-        try {
-            $this->notifier->supportReply($message);
-        } catch (Throwable $e) {
-            Log::warning('Telegram support notification failed: '.$e::class);
-        }
+        AfterResponse::run(fn () => $this->notifier->supportReply($message), 'Telegram support notification');
     }
 }

@@ -45,7 +45,7 @@
                     <tbody>
                         @forelse ($report['rows'] as $row)
                             <tr style="text-align: right; border-top: 1px solid var(--pos-line)" wire:key="rep-{{ $loop->index }}">
-                                <td style="text-align: left; padding: .5rem"><b>{{ $row['name'] }}</b><br><span class="pos-muted">{{ $row['phone'] }}</span></td>
+                                <td style="text-align: left; padding: .5rem"><b>{{ $row['name'] }}</b><br>@if ($row['phone'])<a href="{{ \App\Support\MapLink::tel($row['phone']) }}" class="pos-muted">{{ $row['phone'] }}</a>@endif</td>
                                 <td style="padding: .5rem">{{ $row['orders'] }}</td>
                                 <td style="padding: .5rem">{{ $money($row['collected']) }}</td>
                                 <td style="padding: .5rem">{{ $money($row['handed']) }}</td>

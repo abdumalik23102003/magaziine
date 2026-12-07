@@ -8,8 +8,10 @@ use App\Models\Order;
 use App\Services\CashierService;
 use App\Services\OrderAssignmentService;
 use App\Services\OrderStateMachine;
+use App\Support\MapLink;
 use Filament\Actions\Action;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Livewire\Attributes\Computed;
 
 /**
@@ -29,7 +31,7 @@ trait BuildsCashierQueue
     /**
      * Har bo'lim: eng uzoq kutganlari tepada, ko'pi bilan 30 ta; total hammasining soni.
      *
-     * @return array<string, array{rows: \Illuminate\Database\Eloquent\Collection<int, Order>, total: int}>
+     * @return array<string, array{rows: Collection<int, Order>, total: int}>
      */
     #[Computed]
     public function queue(): array
@@ -176,9 +178,7 @@ trait BuildsCashierQueue
     /** "tel:+998..." havolasi yoki null. */
     protected function telHref(?string $phone): ?string
     {
-        $clean = preg_replace('/[^\d+]/', '', (string) $phone) ?? '';
-
-        return $clean === '' ? null : 'tel:'.$clean;
+        return MapLink::tel($phone);
     }
 
     /**

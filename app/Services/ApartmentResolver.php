@@ -6,7 +6,6 @@ use App\Models\Apartment;
 use App\Models\ProductVariant;
 use App\Services\Routing\RoutingService;
 use App\Support\GeoMath;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -71,6 +70,48 @@ class ApartmentResolver
         }
 
         return new ApartmentResolution($best, $bestRoute);
+    }
+
+    /** Hech bo'lmaganda bitta faol, lokatsiyali punkt bormi (yo'q bo'lsa geo tekshiruvlari o'tkazib yuboriladi). */
+    public function hasLocated(): bool
+    {
+        return Apartment::query()->where('is_active', true)->whereNotNull('lat')->whereNotNull('lng')->exists();
+    }
+
+    /** Faqat to'g'ri chiziq bo'yicha eng yaqin faol punkt (radius ichida). Katalog uchun: OSRM chaqirilmaydi. */
+    public function nearest(float $lat, float $lng): ?Apartment
+    {
+        return Apartment::query()->where('is_active', true)->whereNotNull('lat')->whereNotNull('lng')->get()
+            ->map(function (Apartment $a) use ($lat, $lng) {
+                $a->setAttribute('straight_m', GeoMath::haversineM((float) $a->lat, (float) $a->lng, $lat, $lng));
+
+                return $a;
+            })
+            ->filter(fn (Apartment $a): bool => $a->straight_m <= (float) $a->radius_km * 1000)
+            ->sortBy('straight_m')
+            ->first();
+    }
+
+    /**
+     * Mijoz punktni o'zi tanlagan holat: faqat tovar yetishi tekshiriladi (radius tekshirilmaydi).
+     * Koordinata bo'lsa yo'l hisoblanadi, bo'lmasa route null.
+     *
+     * @param  list<array{variant_id: int, quantity: int|float|string}>  $items
+     */
+    public function forApartment(Apartment $apartment, ?float $lat, ?float $lng, array $items): ApartmentResolution
+    {
+        $missing = $this->missing($apartment, $this->needs($items));
+
+        if ($missing !== []) {
+            return new ApartmentResolution(null, null, 'no_apartment_has_all', $missing);
+        }
+
+        $route = null;
+        if ($lat !== null && $lng !== null && $apartment->lat !== null && $apartment->lng !== null) {
+            $route = $this->routing->route((float) $apartment->lat, (float) $apartment->lng, $lat, $lng);
+        }
+
+        return new ApartmentResolution($apartment, $route);
     }
 
     /** variant_id => jami miqdor. @param list<array{variant_id: int, quantity: int|float|string}> $items @return array<int, float> */

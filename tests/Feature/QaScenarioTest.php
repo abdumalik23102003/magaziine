@@ -10,6 +10,7 @@ use App\Models\QaMessage;
 use App\Models\User;
 use App\Services\CourierOrderService;
 use App\Services\OrderAssignmentService;
+use App\Support\Qa;
 use Database\Seeders\QaScenarioSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
@@ -65,6 +66,26 @@ class QaScenarioTest extends TestCase
         } finally {
             $this->assertNull($order->refresh()->courier_id);
         }
+    }
+
+    public function test_qa_flag_lets_a_courier_take_their_own_order_outside_production(): void
+    {
+        config(['qa.allow_own_orders' => true]);
+        $user = $this->makeCourier(onShift: true);
+        $courier = Courier::query()->where('user_id', $user->id)->firstOrFail();
+        $order = $this->ownReadyOrder($user);
+
+        app(CourierOrderService::class)->take($courier, $order->id);
+
+        $this->assertSame($courier->id, $order->refresh()->courier_id);
+    }
+
+    public function test_qa_own_order_flag_is_ignored_in_production(): void
+    {
+        config(['qa.allow_own_orders' => true]);
+        $this->app->detectEnvironment(fn (): string => 'production');
+
+        $this->assertFalse(Qa::allowsOwnOrders());
     }
 
     public function test_own_order_message_exists_in_all_languages(): void

@@ -278,12 +278,12 @@ class CourierCustodyTest extends TestCase
 
         $this->actingAs($user)->get('/courier/account')
             ->assertOk()
-            ->assertSee('In hand')
+            ->assertSee('In undelivered orders')
             ->assertSee('Pending (not closed)');
 
         $this->actingAs(User::factory()->admin()->create())->get('/admin/courier-accounts')
             ->assertOk()
-            ->assertSee('To hand over')
-            ->assertSee('Earnings (closed)');
+            ->assertSee(__('custody.to_hand_over', [], 'uz'))
+            ->assertSee(__('custody.earned', [], 'uz'));
     }
 }

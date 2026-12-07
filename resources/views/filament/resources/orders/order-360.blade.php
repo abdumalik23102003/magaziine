@@ -54,7 +54,7 @@
             <section class="pos-panel">
                 <h2 class="pos-h2">Mijoz</h2>
                 <div class="o360-row"><span>Qabul qiluvchi</span><span>{{ $order->customer_name ?: '—' }}</span></div>
-                <div class="o360-row"><span>Telefon</span><span>@if ($order->phone)<a href="tel:{{ $order->phone }}">{{ $order->phone }}</a>@else — @endif</span></div>
+                <div class="o360-row"><span>Telefon</span><span>@if ($order->phone)<a href="{{ \App\Support\MapLink::tel($order->phone) }}">{{ $order->phone }}</a>@else — @endif</span></div>
                 <div class="o360-row"><span>Hisob</span><span>{{ $order->user?->email ?? $order->user?->name ?? '—' }}</span></div>
                 <div class="o360-row"><span>Yetkazish usuli</span><span>{{ $order->delivery_method ?: '—' }}</span></div>
                 <div class="o360-row"><span>To'lov usuli</span><span>{{ $order->payment_method ?: '—' }}</span></div>
@@ -66,14 +66,13 @@
 
             <section class="pos-panel">
                 <h2 class="pos-h2">Manzil</h2>
-                <div class="o360-row"><span>Manzil</span><span>{{ $order->address ?: '—' }}</span></div>
+                <div class="o360-row"><span>Manzil</span><span>@if ($addressMap = $order->map_url ?? \App\Support\MapLink::search($order->address))<a href="{{ $addressMap }}" target="_blank" rel="noopener">{{ $order->address ?: '—' }}</a>@else — @endif</span></div>
                 <div class="o360-row"><span>Kvartira / kirish / qavat</span><span>{{ collect([$order->delivery_apartment, $order->delivery_entrance, $order->delivery_floor])->map(fn ($v) => $v ?: '—')->implode(' / ') }}</span></div>
                 <div class="o360-row">
                     <span>Pin</span>
                     <span>
                         @if ($order->hasLocation())
-                            {{ $order->delivery_lat }}, {{ $order->delivery_lng }}
-                            · <a href="{{ $order->map_url }}" target="_blank" rel="noopener">xarita</a>
+                            <a href="{{ $order->map_url }}" target="_blank" rel="noopener">{{ $order->delivery_lat }}, {{ $order->delivery_lng }} · Yandex Xaritada ochish</a>
                         @else
                             yo'q
                         @endif
@@ -87,7 +86,7 @@
             <section class="pos-panel">
                 <h2 class="pos-h2">Kuryer va pul</h2>
                 <div class="o360-row"><span>Kuryer</span><span>{{ $courier?->user?->name ?? "biriktirilmagan" }}</span></div>
-                <div class="o360-row"><span>Kuryer telefoni</span><span>@if ($courier?->phone)<a href="tel:{{ $courier->phone }}">{{ $courier->phone }}</a>@else — @endif</span></div>
+                <div class="o360-row"><span>Kuryer telefoni</span><span>@if ($courier?->phone)<a href="{{ \App\Support\MapLink::tel($courier->phone) }}">{{ $courier->phone }}</a>@else — @endif</span></div>
                 <div class="o360-row"><span>Biriktirilgan</span><span>{{ $at($order->assigned_at) }}</span></div>
                 <div class="o360-row"><span>ETA</span><span>{{ $at($order->eta_at) }}</span></div>
                 <div class="o360-row"><span>Olinadigan summa</span><span>{{ $money($order->cash_due) }}</span></div>

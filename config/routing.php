@@ -15,6 +15,9 @@ return [
     'default_vehicle' => env('ROUTING_VEHICLE', 'car'),
     'detour_factor' => (float) env('ROUTING_DETOUR', 1.3),
 
+    /* true bo'lsa: punkt topilmasa (radiusdan tashqari, tovar yetmaydi, joy noma'lum) buyurtma qabul qilinmaydi. false: Asosiy punktga tushadi. */
+    'enforce' => (bool) env('ROUTING_ENFORCE', false),
+
     /* Eng yaqin punkt: Haversine bilan nechtasi OSRM ga yuboriladi. */
     'candidates' => 3,
 

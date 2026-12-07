@@ -18,6 +18,12 @@ class BrandResource extends Resource
 {
     protected static ?string $model = Brand::class;
 
+    protected static ?string $navigationLabel = 'Brendlar';
+
+    protected static ?string $modelLabel = 'brend';
+
+    protected static ?string $pluralModelLabel = 'Brendlar';
+
     protected static ?string $recordTitleAttribute = 'name';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;

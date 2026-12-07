@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -111,9 +112,17 @@ class Product extends Model
             ->first();
     }
 
-    /** Mahsulot mavjud nuqtalar (qoldiq va ixtiyoriy narx pivotda). */
-    public function apartments(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    /** Faqat shu punktda bor tovarlar (pivot qoldig'i 0 bo'lsa ko'rinmaydi; null = umumiy qoldiq). */
+    public function scopeAtApartment(Builder $query, Apartment $apartment): void
     {
-        return $this->belongsToMany(\App\Models\Apartment::class, "apartment_product")->withPivot(["stock", "price"])->withTimestamps();
+        $query->whereHas('apartments', fn (Builder $point) => $point
+            ->where('apartments.id', $apartment->id)
+            ->where(fn (Builder $stock) => $stock->whereNull('apartment_product.stock')->orWhere('apartment_product.stock', '>', 0)));
+    }
+
+    /** Mahsulot mavjud nuqtalar (qoldiq va ixtiyoriy narx pivotda). */
+    public function apartments(): BelongsToMany
+    {
+        return $this->belongsToMany(Apartment::class, 'apartment_product')->withPivot(['stock', 'price'])->withTimestamps();
     }
 }

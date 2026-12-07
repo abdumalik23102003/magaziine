@@ -44,7 +44,7 @@ class FirstRunGuideTest extends TestCase
 
         $this->actingAs(User::factory()->admin()->create())->get('/admin/cashier')
             ->assertOk()
-            ->assertSee('Watch the queue')
+            ->assertSee('Navbatga qarang')
             ->assertSee('fm_guide_cashier_', false);
     }
 

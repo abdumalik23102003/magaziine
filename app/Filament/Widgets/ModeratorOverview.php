@@ -19,10 +19,10 @@ class ModeratorOverview extends StatsOverviewWidget
         $s = app(DashboardStatsService::class)->moderator();
 
         return [
-            Stat::make('Pending products', $s['pending_products']),
-            Stat::make('Pending posts', $s['pending_posts']),
-            Stat::make('Approved, last 7 days', $s['approved_7d']),
-            Stat::make('Rejected, last 7 days', $s['rejected_7d']),
+            Stat::make('Tekshiruvdagi mahsulotlar', $s['pending_products']),
+            Stat::make('Tekshiruvdagi postlar', $s['pending_posts']),
+            Stat::make('Tasdiqlangan, 7 kun', $s['approved_7d']),
+            Stat::make('Rad etilgan, 7 kun', $s['rejected_7d']),
         ];
     }
 }

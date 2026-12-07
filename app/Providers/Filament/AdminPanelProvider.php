@@ -2,17 +2,21 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\AdminNavigation;
+use App\Http\Middleware\SetAdminLocale;
 use Filament\Actions\Action;
+use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationBuilder;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -29,20 +33,21 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->brandName('Magaziine')
             ->databaseNotifications()
-            ->defaultThemeMode(\Filament\Enums\ThemeMode::Dark)
+            ->defaultThemeMode(ThemeMode::Dark)
             ->sidebarCollapsibleOnDesktop()
             ->maxContentWidth('full')
-            ->navigation(fn (\Filament\Navigation\NavigationBuilder $builder): \Filament\Navigation\NavigationBuilder => \App\Filament\AdminNavigation::build($builder))
-            ->renderHook(\Filament\View\PanelsRenderHook::HEAD_END, fn () => view('filament.partials.panel-theme'))
-            ->renderHook(\Filament\View\PanelsRenderHook::BODY_END, fn () => view('partials.live'))
+            ->navigation(fn (NavigationBuilder $builder): NavigationBuilder => AdminNavigation::build($builder))
+            ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.partials.panel-theme'))
+            ->renderHook(PanelsRenderHook::BODY_END, fn () => view('partials.live'))
             ->userMenuItems([
                 Action::make('site-settings')
-                    ->label('Settings & profile photo')
+                    ->label('Sozlamalar va profil rasmi')
                     ->icon('heroicon-o-paint-brush')
                     ->url('/settings'),
                 Action::make('partner-panel')
-                    ->label('Partner panel')
+                    ->label('Hamkor paneli')
                     ->icon('heroicon-o-building-storefront')
                     ->url('/partner')
                     ->visible(fn (): bool => (bool) auth()->user()?->isAdmin()),
@@ -58,7 +63,6 @@ class AdminPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
                 AccountWidget::class,
-                FilamentInfoWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,
@@ -71,6 +75,7 @@ class AdminPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
+            ->middleware([SetAdminLocale::class], isPersistent: true)
             ->authMiddleware([
                 Authenticate::class,
             ]);
