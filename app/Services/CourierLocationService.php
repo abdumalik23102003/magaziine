@@ -110,7 +110,7 @@ class CourierLocationService
                 'at' => $courier->location_at->toIso8601String(),
             ],
             'destination' => $order->hasLocation() ? ['lat' => (float) $order->delivery_lat, 'lng' => (float) $order->delivery_lng] : null,
-            'eta' => $order->eta_at?->copy()->timezone(LocalDay::timezone())->format('H:i'),
+            'eta' => $order->eta_at?->copy()->timezone(LocalDay::timezoneFor($order->apartment_id))->format('H:i'),
         ];
     }
 

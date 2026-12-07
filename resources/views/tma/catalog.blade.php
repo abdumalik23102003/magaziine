@@ -37,6 +37,23 @@
     <button type="submit" class="btn btn-icon" aria-label="Search" style="width: 3rem; height: auto"><i class="bi bi-search"></i></button>
 </form>
 
+@php($pointSelection = app(\App\Services\ApartmentSelection::class))
+@php($points = $pointSelection->options())
+@php($chosenPoint = $pointSelection->chosen())
+@if ($points->count() > 1)
+    <form method="GET" action="{{ route('tma.home') }}" class="search" style="margin-top:.5rem">
+        @if ($category)<input type="hidden" name="category" value="{{ $category->slug }}">@endif
+        @if ($search !== '')<input type="hidden" name="q" value="{{ $search }}">@endif
+        @if ($discounted)<input type="hidden" name="discounted" value="1">@endif
+        <select name="punkt" aria-label="{{ __('geo.label') }}" onchange="this.form.submit()" style="flex:1">
+            <option value="auto" @selected((string) $chosenPoint === 'auto')>{{ __('geo.label') }}: {{ __('geo.auto') }}</option>
+            @foreach ($points as $point)
+                <option value="{{ $point->id }}" @selected((string) $chosenPoint === (string) $point->id)>{{ $point->name }}</option>
+            @endforeach
+        </select>
+    </form>
+@endif
+
 <div class="chips">
     <a href="{{ route('tma.home') }}" class="{{ ! $category && ! $discounted ? 'on' : '' }}">All</a>
     <a href="{{ route('tma.home', ['discounted' => 1]) }}" class="{{ $discounted ? 'on' : '' }}">Deals %</a>

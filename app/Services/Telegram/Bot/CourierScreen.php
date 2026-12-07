@@ -3,10 +3,13 @@
 namespace App\Services\Telegram\Bot;
 
 use App\Models\Courier;
+use App\Models\Order;
 use App\Services\CourierShiftService;
 use App\Services\Telegram\BotChatSync;
+use App\Services\Telegram\CourierLocationSender;
 use App\Support\BotMode;
 use App\Support\CourierText;
+use App\Support\LocalDay;
 use Illuminate\Validation\ValidationException;
 
 /** Kuryer rejimi ekranlari: bosh panel, smena, ilovaga havolalar va rejim almashtirish. */
@@ -35,7 +38,7 @@ class CourierScreen
 
         $since = '';
         if ($courier->on_shift && $courier->shift_started_at !== null) {
-            $time = $courier->shift_started_at->copy()->setTimezone((string) config('support.hours.timezone', 'Asia/Tashkent'))->format('H:i');
+            $time = $courier->shift_started_at->copy()->setTimezone(LocalDay::timezoneFor($courier->apartment_id))->format('H:i');
             $since = ' · '.__('courier.shift.since', ['time' => $time]);
         }
 
@@ -175,17 +178,17 @@ class CourierScreen
     public function sendLocation(BotContext $c, int $orderId): void
     {
         $courier = $this->courier($c);
-        $order = $courier ? \App\Models\Order::query()->where("courier_id", $courier->id)->whereKey($orderId)->first() : null;
+        $order = $courier ? Order::query()->where('courier_id', $courier->id)->whereKey($orderId)->first() : null;
 
         if ($courier === null || $order === null || ! $order->hasLocation()) {
-            $c->toast($c->t("courier.location_none"), true);
+            $c->toast($c->t('courier.location_none'), true);
 
             return;
         }
 
-        app(\App\Services\Telegram\CourierLocationSender::class)->send($order, $courier)
-            ? $c->toast($c->t("courier.location_sent"))
-            : $c->toast($c->t("courier.location_none"), true);
+        app(CourierLocationSender::class)->send($order, $courier)
+            ? $c->toast($c->t('courier.location_sent'))
+            : $c->toast($c->t('courier.location_none'), true);
     }
 
     private function courier(BotContext $c): ?Courier

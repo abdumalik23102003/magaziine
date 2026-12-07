@@ -6,6 +6,7 @@ namespace Tests\Feature\TelegramBot;
 
 use App\Enums\OrderStatus;
 use App\Enums\SenderType;
+use App\Models\Apartment;
 use App\Models\CartItem;
 use App\Models\Order;
 use App\Models\Product;
@@ -219,5 +220,30 @@ class ShopFlowTest extends TestCase
 
         Http::assertSent(fn (Request $r) => str_ends_with($r->url(), '/setMyDescription'));
         Http::assertSent(fn (Request $r) => str_ends_with($r->url(), '/getUpdates'));
+    }
+
+    public function test_customer_picks_a_point_and_the_catalog_shows_only_its_products(): void
+    {
+        $here = Apartment::factory()->create(['name' => 'Chilonzor', 'lat' => 41.27, 'lng' => 69.20]);
+        $there = Apartment::factory()->create(['name' => 'Yunusobod', 'lat' => 41.36, 'lng' => 69.29]);
+        $variant = $this->variant();
+        $variant->product->apartments()->attach($there->id, ['stock' => 5]);
+
+        $this->say('/punkt');
+        $this->assertReplied('Which point');
+
+        $this->press('ap:'.$here->id);
+        $this->assertSame($here->id, $this->user->refresh()->apartment_id);
+
+        $this->say('/catalog');
+        $this->press('c:a:1');
+        Http::assertNotSent(fn (Request $r) => str_contains(json_encode($r->data()), 'Green apple'));
+
+        $this->press('ap:'.$there->id);
+        $this->press('c:a:1');
+        Http::assertSent(fn (Request $r) => str_contains(json_encode($r->data()), 'Green apple'));
+
+        $this->press('ap:auto');
+        $this->assertNull($this->user->refresh()->apartment_id);
     }
 }

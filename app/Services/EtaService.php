@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Services\Routing\RoutingService;
 use App\Services\Telegram\TelegramNotifier;
 use App\Support\CourierState;
+use App\Support\LocalDay;
 use Carbon\CarbonInterface;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
@@ -168,7 +169,7 @@ class EtaService
         }
 
         $slot = ($order->created_at ?? now())->copy()
-            ->setTimezone((string) config('support.hours.timezone', 'Asia/Tashkent'))
+            ->setTimezone(LocalDay::timezoneFor($order->apartment_id))
             ->addDays((int) ($rule['day'] ?? 0))
             ->setTimeFromTimeString((string) $rule['slot'])
             ->setTimezone((string) config('app.timezone'));

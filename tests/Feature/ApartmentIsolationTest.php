@@ -9,6 +9,7 @@ use App\Models\Order;
 use App\Models\User;
 use App\Services\CourierOrderService;
 use App\Services\OrderAssignmentService;
+use App\Support\LocalDay;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Validation\ValidationException;
@@ -123,5 +124,16 @@ class ApartmentIsolationTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->post(route('staff.apartment.select'), ['apartment' => 'all'])
             ->assertForbidden();
+    }
+
+    public function test_apartment_timezone_is_used_and_falls_back_to_the_shop_zone(): void
+    {
+        LocalDay::forgetApartmentZones();
+        $dubai = Apartment::factory()->create(['lat' => 25.2, 'lng' => 55.3, 'timezone' => 'Asia/Dubai']);
+        $broken = Apartment::factory()->create(['lat' => 1.1, 'lng' => 2.2, 'timezone' => 'Mars/Olympus']);
+
+        $this->assertSame('Asia/Dubai', LocalDay::timezoneFor($dubai->id));
+        $this->assertSame(LocalDay::timezone(), LocalDay::timezoneFor($broken->id));
+        $this->assertSame(LocalDay::timezone(), LocalDay::timezoneFor(null));
     }
 }

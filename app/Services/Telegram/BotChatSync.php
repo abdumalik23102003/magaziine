@@ -15,7 +15,7 @@ use Throwable;
 class BotChatSync
 {
     /** Umumiy buyruqlar (TelegramBotCommand::COMMANDS bilan bir xil). */
-    private const BASE_COMMANDS = ['start', 'catalog', 'search', 'cart', 'favorites', 'orders', 'profile', 'settings', 'support', 'website', 'help', 'cancel'];
+    private const BASE_COMMANDS = ['start', 'catalog', 'search', 'cart', 'favorites', 'orders', 'profile', 'settings', 'support', 'punkt', 'website', 'help', 'cancel'];
 
     public function __construct(
         private BotApi $api,

@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\Apartment;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
 
@@ -15,6 +16,29 @@ final class LocalDay
     public static function timezone(): string
     {
         return (string) config('courier.timezone', config('support.hours.timezone', 'Asia/Tashkent'));
+    }
+
+    /** @var array<int, string> */
+    private static array $apartmentZones = [];
+
+    /**
+     * Punktning vaqt mintaqasi (apartments.timezone). Punkt yo'q, topilmasa yoki noto'g'ri bo'lsa umumiy do'kon mintaqasi.
+     */
+    public static function timezoneFor(?int $apartmentId): string
+    {
+        if ($apartmentId === null) {
+            return self::timezone();
+        }
+
+        $zone = self::$apartmentZones[$apartmentId] ??= (string) Apartment::query()->whereKey($apartmentId)->value('timezone');
+
+        return in_array($zone, timezone_identifiers_list(), true) ? $zone : self::timezone();
+    }
+
+    /** Testlar va o'zgarishdan keyin keshni tozalash. */
+    public static function forgetApartmentZones(): void
+    {
+        self::$apartmentZones = [];
     }
 
     /**

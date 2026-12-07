@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
+use App\Models\Apartment;
 use App\Models\Courier;
 use App\Models\Order;
 use App\Models\QaMessage;
@@ -93,9 +94,28 @@ class QaScenarioSeeder extends Seeder
             ['own-ready', OrderStatus::Ready, null, PaymentStatus::Unpaid, $ali->user],
         ];
 
+        $main = Apartment::main();
+
         foreach ($rows as [$key, $status, $courier, $payment, $owner]) {
-            $this->order($owner, $key, $status, $courier, $payment);
+            $this->order($owner, $key, $status, $courier, $payment, $main);
         }
+
+        $this->secondApartment($client);
+    }
+
+    /** Ikkinchi punkt: kuryer, ochiq va kutilayotgan buyurtma. Punktlar aralashmasligini qo'lda sinash uchun. */
+    private function secondApartment(User $client): void
+    {
+        $south = Apartment::query()->updateOrCreate(
+            ['slug' => 'qa-janub'],
+            ['name' => 'QA Janub punkti', 'address' => 'Chilonzor, Toshkent', 'lat' => 41.2750, 'lng' => 69.2040, 'radius_km' => 8, 'is_active' => true, 'timezone' => 'Asia/Tashkent'],
+        );
+
+        $courier = $this->courier('courier3@magaziine.test');
+        $courier->forceFill(['apartment_id' => $south->id])->save();
+
+        $this->order($client, 'south-ready', OrderStatus::Ready, null, PaymentStatus::Unpaid, $south);
+        $this->order($client, 'south-pending', OrderStatus::Pending, null, PaymentStatus::Unpaid, $south);
     }
 
     private function courier(string $email): Courier
@@ -107,9 +127,9 @@ class QaScenarioSeeder extends Seeder
     }
 
     /** Hodisalarsiz yoziladi (xabar va jurnal chiqmasin); mahsulot varianti bog'lanmaydi. */
-    private function order(User $owner, string $key, OrderStatus $status, ?Courier $courier, PaymentStatus $payment): void
+    private function order(User $owner, string $key, OrderStatus $status, ?Courier $courier, PaymentStatus $payment, ?Apartment $apartment = null): void
     {
-        Order::withoutEvents(function () use ($owner, $key, $status, $courier, $payment): void {
+        Order::withoutEvents(function () use ($owner, $key, $status, $courier, $payment, $apartment): void {
             $order = Order::query()->firstOrNew(['user_id' => $owner->id, 'note' => self::NOTE.$key]);
 
             $paid = $payment !== PaymentStatus::Unpaid;
@@ -128,6 +148,7 @@ class QaScenarioSeeder extends Seeder
                 'cash_due' => '170000',
                 'payment_status' => $payment,
                 'courier_id' => $courier?->id,
+                'apartment_id' => $apartment?->id,
                 'assigned_at' => $courier ? now() : null,
                 'eta_at' => null,
                 'collected_amount' => $paid ? '170000' : null,

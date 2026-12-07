@@ -12,7 +12,7 @@ use Throwable;
 
 final class TelegramBotCommand extends Command
 {
-    private const COMMANDS = ['start', 'catalog', 'search', 'cart', 'favorites', 'orders', 'profile', 'settings', 'support', 'website', 'help', 'cancel'];
+    private const COMMANDS = ['start', 'catalog', 'search', 'cart', 'favorites', 'orders', 'profile', 'settings', 'support', 'punkt', 'website', 'help', 'cancel'];
 
     protected $signature = 'telegram:bot
         {action : set|info|delete|commands|poll}

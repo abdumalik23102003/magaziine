@@ -2,6 +2,7 @@
 
 namespace App\Services\Telegram\Bot;
 
+use App\Models\Apartment;
 use App\Models\Category;
 use App\Models\Comment;
 use App\Models\Product;
@@ -9,6 +10,7 @@ use App\Models\WishlistItem;
 use App\Services\CartService;
 use App\Services\CommentService;
 use App\Services\WishlistService;
+use App\Support\Money;
 use DomainException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Storage;
@@ -48,6 +50,10 @@ class CatalogScreen
         $query = Product::query()->active()->forCard()->has('activeVariants')->latest('id');
         $title = $c->t('all_products');
 
+        if ($c->user->apartment_id && ($point = Apartment::query()->find($c->user->apartment_id))) {
+            $query->atApartment($point);
+        }
+
         if ($filter === 'd') {
             $query->whereHas('activeVariants', fn (Builder $q) => $q->where('discount_percentage', '>', 0));
             $title = $c->t('deals');
@@ -85,7 +91,7 @@ class CatalogScreen
             ->map(function (Product $product) use ($c) {
                 $variant = $product->cardVariant();
 
-                return [$c->button($product->name.' — '.\App\Support\Money::display($variant->final_price).($variant->has_discount ? ' 🔥' : ''), 'p:'.$product->id)];
+                return [$c->button($product->name.' — '.Money::display($variant->final_price).($variant->has_discount ? ' 🔥' : ''), 'p:'.$product->id)];
             })
             ->all();
 
@@ -134,8 +140,8 @@ class CatalogScreen
         }
         $lines[] = '';
         foreach ($product->activeVariants->sortBy(fn ($v) => (float) $v->final_price) as $variant) {
-            $lines[] = e($variant->name).' — <b>'.\App\Support\Money::display($variant->final_price).'</b>'
-                .($variant->has_discount ? ' <s>'.\App\Support\Money::display($variant->price).'</s>' : '');
+            $lines[] = e($variant->name).' — <b>'.Money::display($variant->final_price).'</b>'
+                .($variant->has_discount ? ' <s>'.Money::display($variant->price).'</s>' : '');
         }
 
         $text = implode("\n", $lines);
@@ -285,7 +291,7 @@ class CatalogScreen
         $rows = $product->activeVariants
             ->sortBy(fn ($v) => (float) $v->final_price)
             ->map(fn ($v) => [(float) $v->stock >= 1
-                ? $c->button('➕ '.$v->name.' — '.\App\Support\Money::display($v->final_price), 'add:'.$v->id)
+                ? $c->button('➕ '.$v->name.' — '.Money::display($v->final_price), 'add:'.$v->id)
                 : $c->button("⛔ {$v->name} — ".$c->t('product.sold_out'), 'soldout')])
             ->values()
             ->all();

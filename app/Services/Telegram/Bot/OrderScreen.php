@@ -6,6 +6,8 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Services\OrderItemChanges;
 use App\Services\OrderService;
+use App\Support\LocalDay;
+use App\Support\Money;
 use App\Support\OrderTimeline;
 use Illuminate\Validation\ValidationException;
 
@@ -33,7 +35,7 @@ class OrderScreen
 
         $rows = $c->user->orders()->latest('id')->skip(($page - 1) * self::PER_PAGE)->take(self::PER_PAGE)->get()
             ->map(fn (Order $order) => [$c->button(
-                "{$order->number} · ".\App\Support\Money::display($order->total_price).' · '.$order->status->icon().' '.$order->status->label(),
+                "{$order->number} · ".Money::display($order->total_price).' · '.$order->status->icon().' '.$order->status->label(),
                 'o:'.$order->id,
             )])
             ->all();
@@ -62,18 +64,18 @@ class OrderScreen
 
         $lines = [
             "<b>{$order->number}</b> — ".$order->status->icon().' '.$order->status->label(),
-            $order->created_at->setTimezone((string) config('support.hours.timezone', 'Asia/Tashkent'))->format('d.m.Y H:i'),
+            $order->created_at->setTimezone(LocalDay::timezoneFor($order->apartment_id))->format('d.m.Y H:i'),
             '',
         ];
         array_push($lines, ...OrderTimeline::botLines($order));
         foreach ($order->items()->get() as $item) {
             $lines[] = '• '.e($item->product_name).' ('.e((string) $item->variant_name).') × '.(int) $item->quantity
-                .' = '.\App\Support\Money::display((float) $item->price * (float) $item->quantity);
+                .' = '.Money::display((float) $item->price * (float) $item->quantity);
         }
         $lines[] = '';
-        $lines[] = $c->t('cart.subtotal', ['amount' => \App\Support\Money::display($order->subtotal)]);
-        $lines[] = $c->t('orders.fee', ['amount' => \App\Support\Money::display($order->delivery_fee)]);
-        $lines[] = $c->t('cart.total', ['amount' => \App\Support\Money::display($order->total_price)]);
+        $lines[] = $c->t('cart.subtotal', ['amount' => Money::display($order->subtotal)]);
+        $lines[] = $c->t('orders.fee', ['amount' => Money::display($order->delivery_fee)]);
+        $lines[] = $c->t('cart.total', ['amount' => Money::display($order->total_price)]);
         $lines[] = '';
         $lines[] = '👤 '.e((string) $order->customer_name);
         $lines[] = '📱 '.e((string) $order->phone);
@@ -235,7 +237,7 @@ class OrderScreen
             ];
         }
 
-        $lines[] = "\n".$c->t('cart.total', ['amount' => \App\Support\Money::display($order->total_price)]);
+        $lines[] = "\n".$c->t('cart.total', ['amount' => Money::display($order->total_price)]);
         $rows[] = [$c->button($c->t('back'), 'o:'.$order->id)];
 
         $c->show(implode("\n", $lines), $rows);

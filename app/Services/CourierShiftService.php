@@ -7,6 +7,7 @@ use App\Models\CourierShift;
 use App\Models\Order;
 use App\Models\User;
 use App\Support\CourierState;
+use App\Support\LocalDay;
 use App\Support\Money;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -153,8 +154,8 @@ class CourierShiftService
                 'collected' => Money::format($collected),
                 'to_hand_over' => Money::format($collected),
                 'debt' => app(CourierLedger::class)->cashDebt($locked),
-                'started_at' => $startedAt->copy()->timezone((string) config('support.hours.timezone', 'Asia/Tashkent'))->format('H:i'),
-                'ended_at' => $endedAt->copy()->timezone((string) config('support.hours.timezone', 'Asia/Tashkent'))->format('H:i'),
+                'started_at' => $startedAt->copy()->timezone(LocalDay::timezoneFor($locked->apartment_id))->format('H:i'),
+                'ended_at' => $endedAt->copy()->timezone(LocalDay::timezoneFor($locked->apartment_id))->format('H:i'),
             ];
         });
     }

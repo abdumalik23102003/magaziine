@@ -9,8 +9,8 @@ use App\Services\StaffTelegramService;
 use App\Services\Telegram\BotApi;
 use App\Services\Telegram\TelegramNotifier;
 use App\Services\Telegram\TelegramUrls;
-use App\Support\BotMode;
 use App\Services\TelegramAuthService;
+use App\Support\BotMode;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\ValidationException;
@@ -36,6 +36,7 @@ class BotKernel
         private SupportScreen $support,
         private CourierJoinScreen $courierJoin,
         private StaffScreen $staffScreen,
+        private PointScreen $points,
         private StaffTelegramService $staffLinks,
         private CourierLocationService $locations,
     ) {}
@@ -215,18 +216,21 @@ class BotKernel
         if ($this->isTranslation($text, 'menu.to_courier')) {
             $c->clearState();
             $this->switchCourierMode($c, BotMode::COURIER);
+
             return;
         }
 
         if ($this->isTranslation($text, 'menu.to_customer')) {
             $c->clearState();
             $this->switchCourierMode($c, BotMode::CUSTOMER);
+
             return;
         }
 
         if ($this->isTranslation($text, 'menu.courier_shift')) {
             $c->clearState();
             $this->courierScreen->shift($c);
+
             return;
         }
 
@@ -234,6 +238,7 @@ class BotKernel
             if ($this->isTranslation($text, 'menu.'.$key)) {
                 $c->clearState();
                 $this->open($c, $key);
+
                 return;
             }
         }
@@ -276,6 +281,7 @@ class BotKernel
             $command === 'mode' => $this->courierScreen->mode($c),
             $command === 'search' && $argument !== '' => $this->catalog->search($c, $argument),
             in_array($command, self::MENU, true) => $this->open($c, $command),
+            $command === 'punkt' => $this->points->open($c),
             $command === 'website' => $this->account->website($c),
             default => $this->menu->help($c),
         };
@@ -306,6 +312,7 @@ class BotKernel
 
         if ($result === BotMode::COURIER) {
             $this->courierScreen->panel($c, $c->t('courier.mode_courier'));
+
             return;
         }
 
@@ -323,6 +330,7 @@ class BotKernel
 
         match ($action) {
             'menu' => $this->menu->start($c),
+            'ap' => $this->points->choose($c, $arg),
             'cm' => $this->switchCourierMode($c, $arg),
             'cs' => $this->courierScreen->shiftAction($c, $arg),
             'cl' => $this->courierScreen->sendLocation($c, $id),
