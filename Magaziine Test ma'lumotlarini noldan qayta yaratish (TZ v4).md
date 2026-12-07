@@ -7,7 +7,7 @@ Oldingi TZ: v2 (apartments, API, modullar), v3 (biriktirish, Excel, yordam).
 
 - Demo ma'lumot bir necha joyda, bir-biriga bog'liq emas: `DatabaseSeeder` (brend, kategoriya, mahsulot, ~670 qator seederlar), `PartnerSeeder`, `PostSeeder`, `CourierSeeder`, `CannedReplySeeder`, `QaScenarioSeeder`.
 - Bazada vaqt o'tishi bilan qo'lda va testda yaratilgan yozuvlar yig'ilgan; qaysi biri "test", qaysi biri "haqiqiy" ekanini ajratib bo'lmaydi (modellarda `is_test` kabi belgi yo'q).
-- Rasmlar: `storage/app/public` ~25 MB, shundan `brands` ~24 MB (og'ir logo/cover). Mahsulot rasmlari `public/foodmart/images` (49 fayl) dan olinadi, ya'ni bir xil rasm ko'p mahsulotga takrorlanadi.
+- Rasmlar: `storage/app/public` ~25 MB, shundan ~23 MB `brands/videos` (brend videolari), `brands/covers` ~0.3 MB, mahsulot rasmlari ~0.5 MB. Mahsulot rasmlari `public/foodmart/images` (49 fayl) dan olinadi, ya'ni bir xil rasm ko'p mahsulotga takrorlanadi.
 - Reyting, izoh (`Comment`), kichik kategoriya (daraxt) va bir nechta apartment uchun tayyor, izchil demo to'plam yo'q.
 - Test rejimi (`QA_MODE`) faqat taqlid qilish (impersonation) va soxta Telegram uchun; ma'lumot yaratmaydi. `QaScenarioSeeder` faqat local/testing da qo'lda ishga tushadi.
 
@@ -74,13 +74,13 @@ Oldingi TZ: v2 (apartments, API, modullar), v3 (biriktirish, Excel, yordam).
 
 **Tarkib**
 - Q7. Til: nomlar va izohlar faqat o'zbekchami, yoki uz/ru/en? Mahsulot nomlari haqiqiy do'kon assortimentiga (oziq-ovqat) o'xshashmi yoki umumiy?
-- Q8. Reyting `Comment` ichidami yoki alohida? (Hozir `Comment` modelida `rating` maydoni yo'q, tekshirish va kerak bo'lsa alohida jadval.)
-- Q9. Kategoriya chuqurligi: faqat 2 daraja (kategoriya, kichik kategoriya) yoki cheksiz? Hozirgi `Category` daraxt qo'llaydimi, tekshirish kerak.
+- Q8. Reyting hozir `Comment.rating` ustunida (izoh bilan birga, `CommentService` belgilaydi). Shu tuzilma qoladimi, va reytingli izoh bilan reytingsiz javoblar nisbati qanday bo'lsin?
+- Q9. `Category` da `parent_id` bor (daraxt). Demo uchun faqat 2 daraja (kategoriya, kichik kategoriya) yetadimi, mahsulot kichik kategoriyaga bog'lanadimi?
 - Q10. Foydalanuvchilar sonini va rollarini tasdiqlang; parol `password` qoladimi (faqat staging uchun xavfsiz)?
 
 **Rasmlar**
 - Q11. Rasm manbasi: o'zimiz generatsiya qilgan placeholderlarmi (tarmoqsiz, yengil) yoki haqiqiy mahsulot fotosuratlari (sizda litsenziyali rasmlar bormi)? Hajm chegarasi va format (WebP) mosmi?
-- Q12. Mavjud 24 MB `brands` va `foodmart/images` ni to'liq o'chirish mumkinmi? Sayt dizaynida (landing, hero, blog) ishlatiladigan rasmlar ajratilsinmi (ularni tegmaslik kerak)?
+- Q12. Brend videolari (`brands/videos`, ~23 MB) saqlansinmi yoki demo uchun videosiz bo'lsinmi? `public/foodmart/images` (49 fayl) ni to'liq almashtirish mumkinmi? Sayt dizaynida (landing, hero, blog) ishlatiladigan rasmlar ajratilsinmi (ularni tegmaslik kerak)?
 
 **Texnik**
 - Q13. Testlar (`phpunit`) hozirgi factory/seederlarga tayanadi (903 test); yangi to'plam ularni buzmasligi uchun test uchun alohida minimal to'plam, demo uchun alohida to'plam qilinsinmi? (tavsiya: ha)
