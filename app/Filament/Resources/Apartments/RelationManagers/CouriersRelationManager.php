@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Apartments\RelationManagers;
 
+use App\Support\Help;
 use App\Support\MapLink;
 use Filament\Actions\AssociateAction;
 use Filament\Actions\DissociateAction;
@@ -28,12 +29,14 @@ class CouriersRelationManager extends RelationManager
                 TextColumn::make('status')->label('Holat')->badge(),
             ])
             ->headerActions([
-                AssociateAction::make()
+                Help::action(AssociateAction::make()
+                    ->label('Kuryer biriktirish')
+                    ->multiple()
                     ->preloadRecordSelect()
-                    ->recordSelectSearchColumns(['phone']),
+                    ->recordSelectSearchColumns(['phone']), 'couriers.attach'),
             ])
             ->recordActions([
-                DissociateAction::make(),
+                Help::action(DissociateAction::make(), 'couriers.detach'),
             ]);
     }
 }

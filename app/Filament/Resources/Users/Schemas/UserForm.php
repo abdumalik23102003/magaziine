@@ -4,11 +4,13 @@ namespace App\Filament\Resources\Users\Schemas;
 
 use App\Enums\UserRole;
 use App\Models\User;
+use App\Support\Help;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 
 class UserForm
 {
@@ -31,6 +33,7 @@ class UserForm
                     ->dehydrated(fn (?string $state): bool => filled($state))
                     ->helperText('Tahrirlashda bo\'sh qoldirilsa parol o\'zgarmaydi.'),
                 Select::make('role')
+                    ->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('user.role'))
                     ->options(UserRole::class)
                     ->default(UserRole::Customer->value)
                     ->required()
@@ -44,6 +47,7 @@ class UserForm
                     ->visible(fn (Get $get): bool => in_array($get('role'), [UserRole::Partner, UserRole::Partner->value], true))
                     ->helperText('Hamkor faqat shu brendlarni boshqaradi.'),
                 Toggle::make('is_active')
+                    ->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('user.active'))
                     ->label('Active')
                     ->default(true)
                     ->disabled($isSelf)

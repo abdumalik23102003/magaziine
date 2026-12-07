@@ -6,9 +6,11 @@ use App\Filament\Resources\Orders\Actions\CourierAssignActions;
 use App\Models\Courier;
 use App\Models\Order;
 use App\Services\Couriers\OrderAssignmentService;
+use App\Support\Help;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Support\Icons\Heroicon;
 
 /** Karta tugmalari: kuryer biriktirish (smenadagi kuryerlar orasidan). */
 trait HandlesCashierActions
@@ -16,6 +18,7 @@ trait HandlesCashierActions
     public function assignAction(): Action
     {
         return Action::make('assign')
+            ->tooltip(Help::tip('order.assign'))
             ->label('Kuryer biriktirish')
             ->icon('heroicon-o-truck')
             ->color('primary')
@@ -27,7 +30,7 @@ trait HandlesCashierActions
                         Order::query()->whereKey((int) ($arguments['order'] ?? 0))->value('apartment_id'),
                     ))
                     ->required(),
-                TextInput::make('reason')->label('Sabab (almashtirishda majburiy)')->maxLength(200),
+                TextInput::make('reason')->label('Sabab (almashtirishda majburiy)')->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('order.reassign_reason'))->maxLength(200),
             ])
             ->action(function (array $arguments, array $data): void {
                 abort_unless(auth()->user()?->can('assignCourier', Order::class), 403);

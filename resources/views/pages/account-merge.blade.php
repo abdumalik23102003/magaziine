@@ -5,10 +5,11 @@
 @section('content')
 <div class="mx-auto max-w-lg py-10">
     <div class="dark-glass-card rounded-3xl p-8">
+@include('partials.link-steps', ['current' => 2])
         <h1 class="font-display font-extrabold text-3xl text-text-crisp">Merge your accounts?</h1>
         <p class="mt-1 text-sm text-text-muted">
             The code proved that you own <span class="font-bold text-text-crisp">{{ $email }}</span>, and this email already belongs to another account.
-            Merging keeps <b>one</b> account and moves everything into it: orders, cart, favorites, reviews and support chats. This cannot be undone.
+            Step 2 of 3: check which account is kept. Merging keeps <b>one</b> account and moves everything into it: orders, cart, favorites, reviews and support chats. This cannot be undone.
         </p>
 
         <div class="mt-6 grid gap-4 sm:grid-cols-2">

@@ -6,10 +6,12 @@ use App\Models\Courier;
 use App\Models\Order;
 use App\Services\Couriers\OrderAssignmentService;
 use App\Support\CourierState;
+use App\Support\Help;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Validation\ValidationException;
 
 /** Buyurtmaga kuryer biriktirish tugmalari. Ko'rinish ham, bajarish ham OrderPolicy orqali. */
@@ -18,6 +20,7 @@ class CourierAssignActions
     public static function assign(): Action
     {
         return Action::make('assignCourier')
+            ->tooltip(Help::tip('order.assign'))
             ->label(fn (?Order $record): string => $record?->courier_id ? 'Kuryerni almashtirish' : 'Kuryer biriktirish')
             ->icon('heroicon-o-truck')
             ->color('primary')
@@ -27,9 +30,11 @@ class CourierAssignActions
                     ->label('Smenadagi kuryer')
                     ->options(fn (?Order $record): array => self::courierOptions($record?->apartment_id))
                     ->helperText("Faqat smenada va pauzada bo'lmagan faol kuryerlar. Qavsda qo'lidagi buyurtmalar soni.")
+                    ->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('order.assign'))
                     ->required(),
                 TextInput::make('reason')
                     ->label('Sabab')
+                    ->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('order.reassign_reason'))
                     ->helperText('Almashtirishda majburiy.')
                     ->maxLength(200),
             ])
@@ -49,12 +54,13 @@ class CourierAssignActions
     public static function unassign(): Action
     {
         return Action::make('unassignCourier')
+            ->tooltip(Help::tip('order.unassign'))
             ->label('Kuryerni olib tashlash')
             ->icon('heroicon-o-x-mark')
             ->color('gray')
             ->modalDescription('Buyurtma «Ready» holatiga qaytadi va kuryerga xabar boradi.')
             ->schema([
-                TextInput::make('reason')->label('Sabab')->required()->maxLength(200),
+                TextInput::make('reason')->label('Sabab')->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('order.unassign_reason'))->required()->maxLength(200),
             ])
             ->visible(fn (?Order $record): bool => $record !== null && self::allowed() && app(OrderAssignmentService::class)->canUnassign($record))
             ->action(function (Order $record, array $data): void {

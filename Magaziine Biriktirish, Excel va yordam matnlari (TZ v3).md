@@ -1,6 +1,6 @@
 # TZ v3: biriktirish/bog'lash, Excel import, yordam matnlari
 
-Holat: yozildi, bajarilmoqda (progress: `docs/progress.md`). Oldingi TZ: v2.
+Holat: bajarildi (V1-V4). Progress: `docs/progress.md`. Oldingi TZ: v2.
 
 ## Muammo
 

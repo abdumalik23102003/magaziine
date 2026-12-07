@@ -6,10 +6,12 @@ use App\Enums\CourierVehicle;
 use App\Models\Courier;
 use App\Services\Couriers\CourierInviteService;
 use App\Services\Couriers\CourierService;
+use App\Support\Help;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Validation\ValidationException;
 
 /** Kuryer tugmalari. Ko'rinish ham, bajarish ham CourierPolicy orqali. */
@@ -18,6 +20,7 @@ class CourierActions
     public static function addByPhone(): Action
     {
         return Action::make('addByPhone')
+            ->tooltip(Help::tip('courier.add_by_phone'))
             ->label("Telefon bo'yicha qo'shish")
             ->icon('heroicon-o-phone')
             ->color('primary')
@@ -25,6 +28,7 @@ class CourierActions
             ->schema([
                 TextInput::make('phone')
                     ->label('Mijoz telefoni')
+                    ->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('courier.add_by_phone'))
                     ->helperText("Mijoz saytda yoki botda ro'yxatdan o'tgan va telefonini profiliga yozgan bo'lishi kerak.")
                     ->required()
                     ->minLength(7)
@@ -32,11 +36,13 @@ class CourierActions
                     ->regex('/^[0-9+()\-\s]+$/'),
                 Select::make('vehicle')
                     ->label('Transport')
+                    ->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('courier.vehicle'))
                     ->options(CourierVehicle::class)
                     ->default(CourierVehicle::None->value)
                     ->required(),
                 TextInput::make('delivery_rate')
                     ->label('Har yetkazish uchun haq (so\'m)')
+                    ->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('courier.rate'))
                     ->numeric()
                     ->minValue(0)
                     ->default(0)
@@ -66,6 +72,7 @@ class CourierActions
     public static function invite(): Action
     {
         return Action::make('invite')
+            ->tooltip(Help::tip('courier.invite'))
             ->label('Taklif havolasi')
             ->icon('heroicon-o-link')
             ->color('gray')
@@ -91,6 +98,7 @@ class CourierActions
     public static function block(): Action
     {
         return Action::make('block')
+            ->tooltip(Help::tip('courier.block'))
             ->label('Bloklash')
             ->icon('heroicon-o-no-symbol')
             ->color('danger')
@@ -106,6 +114,7 @@ class CourierActions
     public static function unblock(): Action
     {
         return Action::make('unblock')
+            ->tooltip(Help::tip('courier.unblock'))
             ->label('Blokdan chiqarish')
             ->icon('heroicon-o-lock-open')
             ->color('success')
@@ -120,6 +129,7 @@ class CourierActions
     public static function remove(): Action
     {
         return Action::make('remove')
+            ->tooltip(Help::tip('courier.remove'))
             ->label('Olib tashlash')
             ->icon('heroicon-o-trash')
             ->color('gray')

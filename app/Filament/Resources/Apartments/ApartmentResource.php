@@ -9,6 +9,7 @@ use App\Filament\Resources\Apartments\RelationManagers\CouriersRelationManager;
 use App\Filament\Resources\Apartments\RelationManagers\ProductsRelationManager;
 use App\Filament\Resources\Apartments\RelationManagers\StaffRelationManager;
 use App\Models\Apartment;
+use App\Support\Help;
 use App\Support\MapLink;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
@@ -45,17 +46,17 @@ class ApartmentResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('name')->label('Nomi')->required()->maxLength(255)
+            Help::field(TextInput::make('name')->label('Nomi')->required()->maxLength(255)
                 ->live(onBlur: true)
-                ->afterStateUpdated(fn ($state, callable $set, ?Apartment $record) => $record ? null : $set('slug', Str::slug((string) $state))),
-            TextInput::make('slug')->label('ID (slug)')->required()->maxLength(255)->alphaDash()->unique(ignoreRecord: true),
-            TextInput::make('address')->label('Manzil')->maxLength(255),
-            TextInput::make('phone')->label('Telefon')->tel()->maxLength(32),
+                ->afterStateUpdated(fn ($state, callable $set, ?Apartment $record) => $record ? null : $set('slug', Str::slug((string) $state))), 'apartment.name'),
+            Help::field(TextInput::make('slug')->label('ID (slug)')->required()->maxLength(255)->alphaDash()->unique(ignoreRecord: true), 'apartment.slug'),
+            Help::field(TextInput::make('address')->label('Manzil')->maxLength(255), 'apartment.address'),
+            Help::field(TextInput::make('phone')->label('Telefon')->tel()->maxLength(32), 'apartment.phone'),
             View::make('filament.forms.apartment-map')->columnSpanFull(),
-            TextInput::make('lat')->label('Kenglik (lat)')->numeric()->minValue(-90)->maxValue(90)->live(onBlur: true)
+            Help::field(TextInput::make('lat')->label('Kenglik (lat)')->numeric()->minValue(-90)->maxValue(90)->live(onBlur: true)
                 ->requiredWith('lng')->validationMessages(['required_with' => 'Joylashuv uchun kenglik va uzunlik birga kerak.'])
-                ->helperText('Ixtiyoriy: xaritadan belgilang yoki koordinatani yozing. Bo\'sh qoldirsa ham bo\'ladi.'),
-            TextInput::make('lng')->label('Uzunlik (lng)')->numeric()->minValue(-180)->maxValue(180)->live(onBlur: true)
+                ->helperText('Ixtiyoriy: xaritadan belgilang yoki koordinatani yozing. Bo\'sh qoldirsa ham bo\'ladi.'), 'apartment.lat'),
+            Help::field(TextInput::make('lng')->label('Uzunlik (lng)')->numeric()->minValue(-180)->maxValue(180)->live(onBlur: true)
                 ->requiredWith('lat')->validationMessages(['required_with' => 'Joylashuv uchun kenglik va uzunlik birga kerak.'])
                 ->rules([fn (Get $get, ?Apartment $record) => function (string $attribute, $value, \Closure $fail) use ($get, $record) { /* apartment_location: bir joyda ikki punkt bo'lmaydi */
                     if ($value === null || $value === '' || $get('lat') === null || $get('lat') === '') {
@@ -66,10 +67,10 @@ class ApartmentResource extends Resource
                     if ($exists) {
                         $fail('Bu lokatsiyada boshqa punkt bor.');
                     }
-                }]),
-            TextInput::make('radius_km')->label('Radius (km)')->numeric()->minValue(0.1)->maxValue(500)->default(10)->required(),
-            TextInput::make('timezone')->label('Vaqt zonasi')->default('Asia/Tashkent')->required()->maxLength(64),
-            Toggle::make('is_active')->label('Faol')->default(true),
+                }]), 'apartment.lng'),
+            Help::field(TextInput::make('radius_km')->label('Radius (km)')->numeric()->minValue(0.1)->maxValue(500)->default(10)->required(), 'apartment.radius'),
+            Help::field(TextInput::make('timezone')->label('Vaqt zonasi')->default('Asia/Tashkent')->required()->maxLength(64), 'apartment.timezone'),
+            Help::field(Toggle::make('is_active')->label('Faol')->default(true), 'apartment.active'),
         ])->columns(2);
     }
 

@@ -20,6 +20,7 @@ Har sessiya: umumiy qoidalar (1-bo'lim) + kerakli faza/topshirish yozuvi. Kod `c
 | F5 | tayyor | API v1 (79 endpoint), o'z token auth, `docs/api/` (OpenAPI, Postman) |
 | F6 | tayyor | servislar modul papkalarida, `docs/ARCHITECTURE.md`, `ArchitectureTest`, queue/scheduler konteynerlari |
 | F7 | tayyor | `docs/FRONTEND.md` |
+| TZ v3 | tayyor | "?" yordam matnlari (`lang/uz/help.php`, `Help`), ko'p biriktirish, ommaviy qoldiq/narx, Excel/CSV import (`SpreadsheetReader`, `ApartmentProductImporter`), hisob bog'lash qadamlari |
 
 TZ dan tashqari bajarilgan: jonli support chat (`f2-d`), production tayyorgarligi, `php artisan live:check`, `docs/live.md`.
 

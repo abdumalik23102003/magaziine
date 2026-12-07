@@ -4,6 +4,7 @@
 @section('back', $cancel)
 
 @section('content')
+@include('partials.link-steps', ['current' => 2])
 <h1>Merge your accounts?</h1>
 <p class="muted">The code proved that you own <b>{{ $email }}</b>, and this email already belongs to another account. Merging keeps one account and moves everything into it: orders, cart, favorites, reviews and chats. This cannot be undone.</p>
 

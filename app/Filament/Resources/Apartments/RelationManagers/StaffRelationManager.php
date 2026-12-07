@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Apartments\RelationManagers;
 
+use App\Support\Help;
 use Filament\Actions\AttachAction;
 use Filament\Actions\DetachAction;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -28,13 +29,15 @@ class StaffRelationManager extends RelationManager
                 TextColumn::make('role')->label('Rol')->badge(),
             ])
             ->headerActions([
-                AttachAction::make()
+                Help::action(AttachAction::make()
+                    ->label('Xodim biriktirish')
+                    ->multiple()
                     ->preloadRecordSelect()
                     ->recordSelectSearchColumns(['name', 'email'])
-                    ->recordSelectOptionsQuery(fn (Builder $query) => $query->whereIn('role', ['admin', 'moderator', 'operator'])->where('is_active', true)),
+                    ->recordSelectOptionsQuery(fn (Builder $query) => $query->whereIn('role', ['admin', 'moderator', 'operator'])->where('is_active', true)), 'staff.attach'),
             ])
             ->recordActions([
-                DetachAction::make(),
+                Help::action(DetachAction::make(), 'staff.detach'),
             ]);
     }
 }

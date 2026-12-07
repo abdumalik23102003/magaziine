@@ -4,6 +4,7 @@ namespace App\Filament\Pages\Concerns;
 
 use App\Models\Order;
 use App\Services\Orders\CashierService;
+use App\Support\Help;
 use Filament\Actions\Action;
 
 /** "Summani tasdiqlash": kuryer "pul olindi" bosgandan keyin kassir tasdiqlaydi. */
@@ -12,6 +13,7 @@ trait ConfirmsCashierPayment
     public function confirmAction(): Action
     {
         return Action::make('confirm')
+            ->tooltip(Help::tip('cashier.confirm'))
             ->label('Tasdiqlash')
             ->icon('heroicon-o-check-circle')
             ->color('success')
