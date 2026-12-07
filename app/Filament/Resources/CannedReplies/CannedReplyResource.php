@@ -7,11 +7,13 @@ use App\Models\CannedReply;
 use App\Support\Staff;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class CannedReplyResource extends Resource
@@ -32,6 +34,7 @@ class CannedReplyResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
+            Select::make('locale')->label('Til')->options(array_combine(CannedReply::LOCALES, ['UZ', 'RU', 'EN']))->default('uz')->required(),
             TextInput::make('title')->label('Sarlavha')->required()->maxLength(120),
             Textarea::make('body')->label('Matn')->required()->maxLength((int) config('support.max_length'))->rows(4),
         ]);
@@ -41,8 +44,12 @@ class CannedReplyResource extends Resource
     {
         return $table
             ->columns([
+                TextColumn::make('locale')->label('Til')->badge()->formatStateUsing(fn (string $state) => strtoupper($state)),
                 TextColumn::make('title')->label('Sarlavha')->searchable(),
                 TextColumn::make('body')->label('Matn')->limit(70),
+            ])
+            ->filters([
+                SelectFilter::make('locale')->label('Til')->options(array_combine(CannedReply::LOCALES, ['UZ', 'RU', 'EN'])),
             ])
             ->recordActions([
                 EditAction::make(),

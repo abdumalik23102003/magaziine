@@ -68,7 +68,7 @@
                         <select x-on:change="if ($event.target.value) { $wire.insertCanned($event.target.value); $event.target.value = '' }" class="fi-input" style="border-radius:.5rem;padding:.35rem">
                             <option value="">Tayyor javob qo'shish...</option>
                             @foreach ($this->canned as $canned)
-                                <option value="{{ $canned->id }}">{{ $canned->title }}</option>
+                                <option value="{{ $canned->id }}">[{{ strtoupper($canned->locale) }}] {{ $canned->title }}</option>
                             @endforeach
                         </select>
                         <textarea wire:model="reply" rows="3" maxlength="{{ (int) config('support.max_length') }}" placeholder="Javob yozing..."

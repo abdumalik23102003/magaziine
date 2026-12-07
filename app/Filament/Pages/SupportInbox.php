@@ -70,7 +70,9 @@ class SupportInbox extends Page
     #[Computed]
     public function canned()
     {
-        return CannedReply::orderBy('title')->get(['id', 'title']);
+        $locale = $this->selectedId ? SupportConversation::find($this->selectedId)?->user?->locale : null;
+
+        return CannedReply::query()->orderedForLocale($locale)->get(['id', 'title', 'locale']);
     }
 
     #[Computed]
