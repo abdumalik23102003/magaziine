@@ -1,6 +1,6 @@
 # Magaziine: Test rejimi, Apartments, API va servislarga ajratish (TZ v2)
 
-Sana: 2026-12-02. Repo: magaziine (Laravel 13, Filament 5, Sail/MySQL). Bu hujjat har fazani **alohida sessiyaga** berish uchun yozilgan: sessiyaga "1. UMUMIY QOIDALAR" + kerakli FAZA bo'limi tashlanadi. Eski `KURYER-TZ.md` (F1 dan F7 gacha) bajarilgan, bu uning davomi.
+Sana: 2026-12-02. Repo: magaziine (Laravel 13, Filament 5, Sail/MySQL). Bu hujjat har fazani **alohida sessiyaga** berish uchun yozilgan: sessiyaga "1. UMUMIY QOIDALAR" + kerakli FAZA bo'limi tashlanadi. Eski `docs/specs/courier-tz.md` (F1 dan F7 gacha) bajarilgan, bu uning davomi.
 
 ---
 
@@ -578,4 +578,4 @@ Loyiha: magaziine (Laravel 13, Filament 5, Sail). Vazifa: TZ v2, FAZA B (botda r
 
 ### 12.8 FAZA F0 (imkoniyatlar xaritasi) uchun qisqa yozuv
 
-Kodsiz, hujjat yozish. O'qiladigan manbalar: `routes/*.php` (web, tma, courier, telegram, telegram\_bot, support, account, engagement, passwordless), `app/Filament/AdminNavigation.php` va `config/navigation.php`, `app/Filament/Resources`, `Pages`, `Widgets`, `app/Filament/Partner`, `app/Services/Telegram/Bot/*` (bot ekranlari), `resources/views/tma`, `resources/views/courier`, `docs/permissions.md` (eskirgan: faqat 1-faza va hamkor, kuryer/kassa yo'q), `KURYER-TZ.md`, shu hujjatning 0-bo'limi. Natija: `docs/FEATURES.md` (bo'lim, qayerda: sayt/bot/Mini App/panel, kim, qanday ochiladi), `docs/ROLES.md` (rol matritsasi) va 12 daqiqalik demo ssenariy `docs/DEMO.md`. Ssenariy qadamlari F1 (QA markazi) tayyor bo'lgach to'ldiriladi, shuning uchun F0 ni F1 dan keyin qilish qulayroq.
+Kodsiz, hujjat yozish. O'qiladigan manbalar: `routes/*.php` (web, tma, courier, telegram, telegram\_bot, support, account, engagement, passwordless), `app/Filament/AdminNavigation.php` va `config/navigation.php`, `app/Filament/Resources`, `Pages`, `Widgets`, `app/Filament/Partner`, `app/Services/Telegram/Bot/*` (bot ekranlari), `resources/views/tma`, `resources/views/courier`, `docs/permissions.md` (eskirgan: faqat 1-faza va hamkor, kuryer/kassa yo'q), `docs/specs/courier-tz.md`, shu hujjatning 0-bo'limi. Natija: `docs/FEATURES.md` (bo'lim, qayerda: sayt/bot/Mini App/panel, kim, qanday ochiladi), `docs/ROLES.md` (rol matritsasi) va 12 daqiqalik demo ssenariy `docs/DEMO.md`. Ssenariy qadamlari F1 (QA markazi) tayyor bo'lgach to'ldiriladi, shuning uchun F0 ni F1 dan keyin qilish qulayroq.

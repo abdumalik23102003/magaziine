@@ -1,6 +1,6 @@
 # Magaziine: TZ v2 bo'yicha progress
 
-Hujjat: `Magaziine Test rejimi, Apartments, API va servislarga ajratish (TZ v2).md`. Tartib (6-bo'lim):
+Hujjat: `docs/specs/tz-v2-test-mode-apartments-api.md`. Tartib (6-bo'lim):
 1-guruh S -> F1 -> B -> U -> F0; 2-guruh M -> F3 -> G + F4 -> F2 -> L; 3-guruh D -> R -> F5 -> F6 -> F7.
 Har sessiya: umumiy qoidalar (1-bo'lim) + kerakli faza/topshirish yozuvi. Kod `cat`/idempotent `.sh` ko'rinishida.
 
