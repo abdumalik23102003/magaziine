@@ -57,6 +57,51 @@ class SiteLocaleTest extends TestCase
         $this->assertSame('en', Settings::get(Settings::LOCALE));
     }
 
+    public function test_a_guest_picks_a_language_for_the_session(): void
+    {
+        Settings::set(Settings::LOCALE, 'uz');
+
+        $this->from('/catalog')->post('/locale', ['locale' => 'ru'])->assertRedirect('/catalog');
+        $this->get('/')->assertOk();
+        $this->assertSame('ru', app()->getLocale());
+    }
+
+    public function test_every_role_saves_its_own_language_to_the_profile(): void
+    {
+        foreach (['admin', 'moderator', 'partner', 'operator'] as $role) {
+            $user = User::factory()->{$role}()->create();
+            $this->actingAs($user)->post('/locale', ['locale' => 'en'])->assertRedirect();
+            $this->assertSame('en', $user->fresh()->locale);
+        }
+
+        $customer = User::factory()->create();
+        $this->actingAs($customer)->post('/locale', ['locale' => 'ru'])->assertRedirect();
+        $this->assertSame('ru', $customer->fresh()->locale);
+    }
+
+    public function test_an_unknown_language_is_rejected(): void
+    {
+        $user = User::factory()->create(['locale' => 'uz']);
+
+        $this->actingAs($user)->post('/locale', ['locale' => 'de'])->assertSessionHasErrors('locale');
+        $this->assertSame('uz', $user->fresh()->locale);
+    }
+
+    public function test_the_site_shows_the_language_switcher(): void
+    {
+        $this->get('/')->assertOk()->assertSee(route('locale.update'), false);
+    }
+
+    public function test_the_admin_panel_shows_the_language_switcher(): void
+    {
+        $this->actingAs(User::factory()->moderator()->create())->get('/admin')->assertOk()->assertSee('name="locale"', false);
+    }
+
+    public function test_the_partner_panel_shows_the_language_switcher(): void
+    {
+        $this->actingAs(User::factory()->partner()->create())->get('/partner')->assertOk()->assertSee('name="locale"', false);
+    }
+
     public function test_the_api_uses_the_user_language_then_the_site_setting(): void
     {
         Settings::set(Settings::LOCALE, 'ru');

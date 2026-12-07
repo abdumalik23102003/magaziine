@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Http\Middleware\SetLocale;
 use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -11,6 +12,7 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -42,13 +44,14 @@ class PartnerPanelProvider extends PanelProvider
             ->widgets([
                 AccountWidget::class,
             ])
+            ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn () => view('filament.partials.locale-switcher'))
             ->userMenuItems([
                 Action::make('site-settings')
-                    ->label('Sozlamalar va profil rasmi')
+                    ->label(__('Sozlamalar va profil rasmi'))
                     ->icon('heroicon-o-paint-brush')
                     ->url('/settings'),
                 Action::make('admin-panel')
-                    ->label('Admin panel')
+                    ->label(__('Admin panel'))
                     ->icon('heroicon-o-cog-6-tooth')
                     ->url('/admin')
                     ->visible(fn (): bool => (bool) auth()->user()?->isAdmin()),
@@ -64,6 +67,7 @@ class PartnerPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
+            ->middleware([SetLocale::class], isPersistent: true)
             ->authMiddleware([
                 Authenticate::class,
             ]);

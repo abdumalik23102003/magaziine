@@ -40,15 +40,16 @@ class AdminPanelProvider extends PanelProvider
             ->maxContentWidth('full')
             ->navigation(fn (NavigationBuilder $builder): NavigationBuilder => AdminNavigation::build($builder))
             ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.partials.panel-theme'))
+            ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn () => view('filament.partials.locale-switcher'))
             ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn () => view('filament.partials.apartment-switcher'))
             ->renderHook(PanelsRenderHook::BODY_END, fn () => view('partials.live'))
             ->userMenuItems([
                 Action::make('site-settings')
-                    ->label('Sozlamalar va profil rasmi')
+                    ->label(__('Sozlamalar va profil rasmi'))
                     ->icon('heroicon-o-paint-brush')
                     ->url('/settings'),
                 Action::make('partner-panel')
-                    ->label('Hamkor paneli')
+                    ->label(__('Hamkor paneli'))
                     ->icon('heroicon-o-building-storefront')
                     ->url('/partner')
                     ->visible(fn (): bool => (bool) auth()->user()?->isAdmin()),

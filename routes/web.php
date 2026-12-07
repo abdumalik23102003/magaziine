@@ -9,6 +9,7 @@ use App\Http\Controllers\CheckoutApartmentController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CheckoutGeocodeController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
@@ -56,6 +57,9 @@ Route::delete('/wishlist/{productId}', [WishlistController::class, 'destroy'])->
 // Joylashuv (header tugmasi)
 Route::post('/location/resolve', [LocationController::class, 'resolve'])->middleware('throttle:10,1')->name('location.resolve');
 Route::post('/location/approximate', [LocationController::class, 'approximate'])->middleware('throttle:10,1,location-ip')->name('location.approximate');
+
+// Interfeys tili: har kim o'zi tanlaydi (mehmon ham, xodim ham).
+Route::post('/locale', LocaleController::class)->middleware('throttle:30,1')->name('locale.update');
 
 // Sozlamalar: hamma uchun (mehmon ham). Rasm yuklash/o'chirish faqat kirganlar uchun (pastda).
 Route::get('/settings', [SettingsController::class, 'show'])->name('settings');
