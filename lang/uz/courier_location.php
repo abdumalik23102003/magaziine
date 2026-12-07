@@ -6,6 +6,7 @@ return [
     'track_waiting' => "Kuryer joylashuvi hali kelmadi. Sahifa o'zi yangilanadi.",
     'track_updated' => 'Yangilandi: :time',
     'track_eta' => 'Taxminiy yetib kelish: :time',
+    'track_route' => '~:min daqiqa, :km km qoldi',
     'track_closed' => 'Buyurtma yetkazildi yoki kuzatish tugadi.',
     'courier' => 'Kuryer',
     'you' => 'Yetkazish manzili',

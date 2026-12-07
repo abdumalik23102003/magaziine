@@ -54,7 +54,11 @@
       stateEl.textContent = active ? stateEl.dataset.waiting : stateEl.dataset.closed;
     }
 
-    etaEl.textContent = data.eta && active ? etaEl.dataset.template.replace(':time', data.eta) : '';
+    var eta = data.eta && active ? etaEl.dataset.template.replace(':time', data.eta) : '';
+    if (data.route && active && etaEl.dataset.routeTemplate) {
+      eta = etaEl.dataset.routeTemplate.replace(':min', data.route.minutes).replace(':km', data.route.distance_km);
+    }
+    etaEl.textContent = eta;
 
     if (!fitted && courierMarker) {
       var points = [courierMarker.getLatLng()];

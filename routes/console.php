@@ -11,3 +11,6 @@ Artisan::command('inspire', function () {
 
 // Eski email kirish kodlarini (1 kundan eski) har kuni tozalaymiz.
 Schedule::command('model:prune', ['--model' => [LoginCode::class]])->daily();
+
+// Kuryerlarning smenadan tashqaridagi va eskirgan joylarini soatda bir o'chiramiz (maxfiylik).
+Schedule::command('courier:purge-locations')->hourly();

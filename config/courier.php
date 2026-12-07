@@ -32,6 +32,9 @@ return [
         'location_fresh_minutes' => 10,
     ],
 
+    // Kuryer oxirgi joyi shuncha kundan keyin (smenadan tashqarida darhol) o'chiriladi.
+    'location_retention_days' => 7,
+
     /* Pul ko'rinishi: so'mga o'tilganda faqat shu ikki qiymat o'zgaradi (masalan prefiks '' va suffiks ' so\'m'). */
     'currency_prefix' => env('COURIER_CURRENCY_PREFIX', ''),
     'currency_suffix' => env('COURIER_CURRENCY_SUFFIX', ''),

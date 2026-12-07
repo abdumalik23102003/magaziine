@@ -142,7 +142,7 @@ class CourierShiftService
                 ])->save();
             }
 
-            $locked->forceFill(['on_shift' => false, 'on_pause' => false, 'shift_started_at' => null])->save();
+            $locked->forceFill(['on_shift' => false, 'on_pause' => false, 'shift_started_at' => null, 'last_lat' => null, 'last_lng' => null, 'location_at' => null])->save();
 
             $this->audit->record('courier.shift_ended', $locked, null, [
                 'orders' => $orders,

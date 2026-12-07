@@ -132,4 +132,33 @@ class CourierTrackingTest extends TestCase
         $this->assertNull(app(CourierLocationService::class)->position($order)['courier']);
         $this->assertNull(app(CourierLocationService::class)->urlFor($order));
     }
+
+    public function test_position_includes_the_route_from_courier_to_customer(): void
+    {
+        $courier = $this->courier();
+        $order = $this->order($courier, OrderStatus::OnTheWay);
+        $courier->forceFill(['last_lat' => 41.30, 'last_lng' => 69.25, 'location_at' => now()])->save();
+
+        $position = app(CourierLocationService::class)->position($order);
+
+        $this->assertNotNull($position['route']);
+        $this->assertGreaterThan(0, $position['route']['distance_km']);
+        $this->assertGreaterThanOrEqual(1, $position['route']['minutes']);
+    }
+
+    public function test_purge_clears_locations_of_couriers_off_shift_and_stale_ones(): void
+    {
+        $onShiftFresh = $this->courier();
+        $onShiftFresh->forceFill(['last_lat' => 41.3, 'last_lng' => 69.2, 'location_at' => now()])->save();
+        $onShiftOld = $this->courier();
+        $onShiftOld->forceFill(['last_lat' => 41.3, 'last_lng' => 69.2, 'location_at' => now()->subDays(8)])->save();
+        $offShift = Courier::factory()->create(['on_shift' => false]);
+        $offShift->forceFill(['last_lat' => 41.3, 'last_lng' => 69.2, 'location_at' => now()])->save();
+
+        $this->artisan('courier:purge-locations')->assertSuccessful();
+
+        $this->assertNotNull($onShiftFresh->refresh()->location_at);
+        $this->assertNull($onShiftOld->refresh()->location_at);
+        $this->assertNull($offShift->refresh()->location_at);
+    }
 }

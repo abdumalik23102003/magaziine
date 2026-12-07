@@ -6,6 +6,7 @@ use App\Enums\OrderStatus;
 use App\Models\Courier;
 use App\Models\Order;
 use App\Models\User;
+use App\Services\Routing\RoutingService;
 use App\Services\Telegram\BotApi;
 use App\Services\Telegram\TelegramNotifier;
 use App\Services\Telegram\TelegramUrls;
@@ -30,7 +31,7 @@ class CourierLocationService
     /** Kuzatuv havolasi shuncha vaqt amal qiladi. */
     private const TRACK_LINK_HOURS = 24;
 
-    public function __construct(private TelegramNotifier $notifier, private BotApi $api, private TelegramUrls $urls) {}
+    public function __construct(private TelegramNotifier $notifier, private BotApi $api, private TelegramUrls $urls, private RoutingService $routing) {}
 
     /**
      * @param  array<string, mixed>  $location  Telegram "location" obyekti
@@ -96,7 +97,9 @@ class CourierLocationService
     /**
      * Kuzatuv sahifasi uchun: kuryer nuqtasi, mijoz nuqtasi va ETA. Ko'rsatib bo'lmasa courier null.
      *
-     * @return array{status: string, courier: ?array{lat: float, lng: float, at: string}, destination: ?array{lat: float, lng: float}, eta: ?string}
+     * route: kuryer -> mijoz yo'l masofasi va vaqti (30 soniya keshlanadi), nuqtalar bo'lmasa null.
+     *
+     * @return array{status: string, courier: ?array{lat: float, lng: float, at: string}, destination: ?array{lat: float, lng: float}, eta: ?string, route: ?array{distance_km: float, minutes: int, source: string}}
      */
     public function position(Order $order): array
     {
@@ -111,7 +114,37 @@ class CourierLocationService
             ],
             'destination' => $order->hasLocation() ? ['lat' => (float) $order->delivery_lat, 'lng' => (float) $order->delivery_lng] : null,
             'eta' => $order->eta_at?->copy()->timezone(LocalDay::timezoneFor($order->apartment_id))->format('H:i'),
+            'route' => $courier !== null && $order->hasLocation() ? $this->routeToCustomer($order, $courier) : null,
         ];
+    }
+
+    /**
+     * @return array{distance_km: float, minutes: int, source: string}
+     */
+    private function routeToCustomer(Order $order, Courier $courier): array
+    {
+        $key = sprintf('courier-route:%d:%s:%s', $order->id, round((float) $courier->last_lat, 4), round((float) $courier->last_lng, 4));
+
+        return Cache::remember($key, 30, function () use ($order, $courier): array {
+            $route = $this->routing->route((float) $courier->last_lat, (float) $courier->last_lng, (float) $order->delivery_lat, (float) $order->delivery_lng, $courier->vehicle->value ?? null);
+
+            return ['distance_km' => $route->km(), 'minutes' => $route->minutes(), 'source' => $route->source];
+        });
+    }
+
+    /**
+     * Maxfiylik (TL.5): yetkazib bo'lingan, smenasi tugagan yoki eskirgan nuqtalar o'chiriladi.
+     *
+     * @return int tozalangan kuryerlar soni
+     */
+    public function purgeStale(): int
+    {
+        $retention = now()->subDays(max(1, (int) config('courier.location_retention_days', 7)));
+
+        return Courier::query()
+            ->whereNotNull('location_at')
+            ->where(fn ($query) => $query->where('on_shift', false)->orWhere('location_at', '<', $retention))
+            ->update(['last_lat' => null, 'last_lng' => null, 'location_at' => null]);
     }
 
     /** Yo'lga chiqqan kuryerga kuniga bir marta: ilova yopiq bo'lsa ham kuzatish uchun jonli joylashuvni ulashing. */

@@ -23,7 +23,7 @@
 
     <div class="tr-head" role="status" aria-live="polite">
         <b>{{ __('courier_location.track_title') }} · {{ $order->number }}</b>
-        <span id="track-eta" data-template="{{ __('courier_location.track_eta', ['time' => ':time']) }}"></span>
+        <span id="track-eta" data-template="{{ __('courier_location.track_eta', ['time' => ':time']) }}" data-route-template="{{ __('courier_location.track_route', ['min' => ':min', 'km' => ':km']) }}"></span>
         <span id="track-state"
               data-waiting="{{ __('courier_location.track_waiting') }}"
               data-closed="{{ __('courier_location.track_closed') }}"
