@@ -29,8 +29,11 @@ use App\Services\Geocoding\CachingGeocoder;
 use App\Services\Geocoding\Geocoder;
 use App\Services\Geocoding\NominatimGeocoder;
 use App\Services\WishlistService;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Middleware\TrustProxies;
+use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -66,6 +69,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        RateLimiter::for('api', fn (Request $request) => Limit::perMinute((int) config('api.rate_limit'))->by($request->bearerToken() ? hash('sha256', (string) $request->bearerToken()) : $request->ip()));
+        RateLimiter::for('api-auth', fn (Request $request) => Limit::perMinute((int) config('api.auth_rate_limit'))->by($request->ip()));
+
         Paginator::defaultView('vendor.pagination.neon');
 
         // Telegram xabarnomalari (buyurtma holati, support javobi).

@@ -1,0 +1,2865 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Magaziine API",
+        "version": "v1",
+        "description": "Savdo, kuryer va kassa API. Summalar butun so'mda (UZS). Batafsil: docs/api/README.md"
+    },
+    "servers": [
+        {
+            "url": "/api/v1"
+        }
+    ],
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "description": "Authorization: Bearer {id}|{secret}"
+            }
+        }
+    },
+    "paths": {
+        "/admin/apartments": {
+            "get": {
+                "operationId": "api.admin.apartments.index",
+                "summary": "Punktlar (admin)",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            },
+            "post": {
+                "operationId": "api.admin.apartments.store",
+                "summary": "Punkt yaratish",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            }
+        },
+        "/admin/apartments/{apartment}": {
+            "patch": {
+                "operationId": "api.admin.apartments.update",
+                "summary": "Punktni tahrirlash",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [
+                    {
+                        "name": "apartment",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            }
+        },
+        "/admin/brands": {
+            "get": {
+                "operationId": "api.admin.brands.index",
+                "summary": "Brendlar (admin)",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            },
+            "post": {
+                "operationId": "api.admin.brands.store",
+                "summary": "Brend yaratish",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            }
+        },
+        "/admin/brands/{brand}": {
+            "delete": {
+                "operationId": "api.admin.brands.destroy",
+                "summary": "Brendni o'chirish (tovarsiz bo'lsa)",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [
+                    {
+                        "name": "brand",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            },
+            "patch": {
+                "operationId": "api.admin.brands.update",
+                "summary": "Brendni tahrirlash",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [
+                    {
+                        "name": "brand",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            }
+        },
+        "/admin/categories": {
+            "get": {
+                "operationId": "api.admin.categories.index",
+                "summary": "Kategoriyalar (admin)",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            },
+            "post": {
+                "operationId": "api.admin.categories.store",
+                "summary": "Kategoriya yaratish",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            }
+        },
+        "/admin/categories/{category}": {
+            "delete": {
+                "operationId": "api.admin.categories.destroy",
+                "summary": "Kategoriyani o'chirish (bo'sh bo'lsa)",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [
+                    {
+                        "name": "category",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            },
+            "patch": {
+                "operationId": "api.admin.categories.update",
+                "summary": "Kategoriyani tahrirlash",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [
+                    {
+                        "name": "category",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            }
+        },
+        "/admin/products": {
+            "get": {
+                "operationId": "api.admin.products.index",
+                "summary": "Mahsulotlar (admin)",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            },
+            "post": {
+                "operationId": "api.admin.products.store",
+                "summary": "Mahsulot va variantlarini yaratish",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            }
+        },
+        "/admin/products/{product}": {
+            "delete": {
+                "operationId": "api.admin.products.destroy",
+                "summary": "Mahsulotni arxivlash",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [
+                    {
+                        "name": "product",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            },
+            "patch": {
+                "operationId": "api.admin.products.update",
+                "summary": "Mahsulotni tahrirlash",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [
+                    {
+                        "name": "product",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            }
+        },
+        "/admin/products/{product}/variants/{variant}": {
+            "patch": {
+                "operationId": "api.admin.products.variants.update",
+                "summary": "Variant narxi, chegirma, qoldiq",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [
+                    {
+                        "name": "product",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "variant",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            }
+        },
+        "/admin/users": {
+            "get": {
+                "operationId": "api.admin.users.index",
+                "summary": "Foydalanuvchilar: q, role",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            }
+        },
+        "/admin/users/{user}": {
+            "get": {
+                "operationId": "api.admin.users.show",
+                "summary": "Foydalanuvchi",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            },
+            "patch": {
+                "operationId": "api.admin.users.update",
+                "summary": "Rol va faollikni o'zgartirish",
+                "tags": [
+                    "admin"
+                ],
+                "parameters": [
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "admin"
+                ]
+            }
+        },
+        "/apartments": {
+            "get": {
+                "operationId": "api.apartments",
+                "summary": "Mijoz tanlay oladigan punktlar",
+                "tags": [
+                    "apartments"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                }
+            }
+        },
+        "/auth/email/request": {
+            "post": {
+                "operationId": "api.auth.email.request",
+                "summary": "Emailga bir martalik kod yuborish",
+                "tags": [
+                    "auth"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                }
+            }
+        },
+        "/auth/email/verify": {
+            "post": {
+                "operationId": "api.auth.email.verify",
+                "summary": "Email kodi bilan token olish",
+                "tags": [
+                    "auth"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                }
+            }
+        },
+        "/auth/login": {
+            "post": {
+                "operationId": "api.auth.login",
+                "summary": "Email va parol bilan token olish (xodim, kuryer)",
+                "tags": [
+                    "auth"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                }
+            }
+        },
+        "/auth/logout": {
+            "post": {
+                "operationId": "api.auth.logout",
+                "summary": "Joriy tokenni bekor qilish",
+                "tags": [
+                    "auth"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/auth/telegram": {
+            "post": {
+                "operationId": "api.auth.telegram",
+                "summary": "Telegram Mini App initData bilan token olish",
+                "tags": [
+                    "auth"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                }
+            }
+        },
+        "/brands": {
+            "get": {
+                "operationId": "api.brands",
+                "summary": "Faol brendlar",
+                "tags": [
+                    "brands"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                }
+            }
+        },
+        "/broadcasting/auth": {
+            "post": {
+                "operationId": "api.broadcasting.auth",
+                "summary": "Jonli kanalga (Reverb/Pusher) token bilan ulanish imzosi",
+                "tags": [
+                    "broadcasting"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/cart": {
+            "delete": {
+                "operationId": "api.cart.clear",
+                "summary": "Savatni tozalash",
+                "tags": [
+                    "cart"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            },
+            "get": {
+                "operationId": "api.cart",
+                "summary": "Savat",
+                "tags": [
+                    "cart"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            }
+        },
+        "/cart/items": {
+            "post": {
+                "operationId": "api.cart.add",
+                "summary": "Savatga variant qo'shish",
+                "tags": [
+                    "cart"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            }
+        },
+        "/cart/items/{variantId}": {
+            "delete": {
+                "operationId": "api.cart.remove",
+                "summary": "Savatdan variantni olib tashlash",
+                "tags": [
+                    "cart"
+                ],
+                "parameters": [
+                    {
+                        "name": "variantId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            },
+            "patch": {
+                "operationId": "api.cart.update",
+                "summary": "Savatdagi miqdorni o'zgartirish (0 = olib tashlash)",
+                "tags": [
+                    "cart"
+                ],
+                "parameters": [
+                    {
+                        "name": "variantId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            }
+        },
+        "/categories": {
+            "get": {
+                "operationId": "api.categories",
+                "summary": "Kategoriyalar daraxti",
+                "tags": [
+                    "categories"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                }
+            }
+        },
+        "/checkout": {
+            "post": {
+                "operationId": "api.checkout.place",
+                "summary": "Savatdan buyurtma yaratish",
+                "tags": [
+                    "checkout"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            }
+        },
+        "/checkout/options": {
+            "get": {
+                "operationId": "api.checkout.options",
+                "summary": "Yetkazish va to'lov usullari, narxlar",
+                "tags": [
+                    "checkout"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            }
+        },
+        "/checkout/preview": {
+            "post": {
+                "operationId": "api.checkout.preview",
+                "summary": "Eng yaqin punkt, masofa va vaqtni ko'rish",
+                "tags": [
+                    "checkout"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            }
+        },
+        "/courier/account": {
+            "get": {
+                "operationId": "api.courier.account",
+                "summary": "Kuryer hisobi: zimma, ish haqi, tarix",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/courier/location": {
+            "post": {
+                "operationId": "api.courier.location",
+                "summary": "Telefon joylashuvini yuborish",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/courier/orders/done": {
+            "get": {
+                "operationId": "api.courier.orders.done",
+                "summary": "Tugatilgan buyurtmalar",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/courier/orders/mine": {
+            "get": {
+                "operationId": "api.courier.orders.mine",
+                "summary": "Mening faol buyurtmalarim",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/courier/orders/open": {
+            "get": {
+                "operationId": "api.courier.orders.open",
+                "summary": "Olish mumkin bo'lgan ochiq buyurtmalar (o'z punkti)",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/courier/orders/{order}": {
+            "get": {
+                "operationId": "api.courier.orders.show",
+                "summary": "Kuryer buyurtmasi",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/courier/orders/{order}/advance": {
+            "post": {
+                "operationId": "api.courier.orders.advance",
+                "summary": "Keyingi qadam (yo'lga chiqdim, yetib keldim); ixtiyoriy lat/lng",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/courier/orders/{order}/collect": {
+            "post": {
+                "operationId": "api.courier.orders.collect",
+                "summary": "Pul olindi va topshirildi",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/courier/orders/{order}/fail": {
+            "post": {
+                "operationId": "api.courier.orders.fail",
+                "summary": "Yetkazilmadi (reason: no_answer, wrong_address, refused, no_money, other)",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/courier/orders/{order}/items/{item}/available": {
+            "post": {
+                "operationId": "api.courier.orders.items.available",
+                "summary": "Tovar yo'q belgisini olib tashlash",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "item",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/courier/orders/{order}/items/{item}/unavailable": {
+            "post": {
+                "operationId": "api.courier.orders.items.unavailable",
+                "summary": "Tovar yo'q deb belgilash",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "item",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/courier/orders/{order}/take": {
+            "post": {
+                "operationId": "api.courier.orders.take",
+                "summary": "Buyurtmani olish",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/courier/shift": {
+            "get": {
+                "operationId": "api.courier.shift",
+                "summary": "Smena holati",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/courier/shift/end": {
+            "post": {
+                "operationId": "api.courier.shift.end",
+                "summary": "Smenani tugatish va xulosa",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/courier/shift/pause": {
+            "post": {
+                "operationId": "api.courier.shift.pause",
+                "summary": "Smenani to'xtatib turish",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/courier/shift/resume": {
+            "post": {
+                "operationId": "api.courier.shift.resume",
+                "summary": "Smenani davom ettirish",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/courier/shift/start": {
+            "post": {
+                "operationId": "api.courier.shift.start",
+                "summary": "Smenani boshlash",
+                "tags": [
+                    "courier"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "courier"
+                ]
+            }
+        },
+        "/health": {
+            "get": {
+                "operationId": "api.health",
+                "summary": "Server va baza holati",
+                "tags": [
+                    "health"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                }
+            }
+        },
+        "/me": {
+            "get": {
+                "operationId": "api.me",
+                "summary": "Joriy foydalanuvchi va token ruxsatlari",
+                "tags": [
+                    "me"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "patch": {
+                "operationId": "api.me.update",
+                "summary": "Profilni yangilash (name, phone, address, locale)",
+                "tags": [
+                    "me"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/orders": {
+            "get": {
+                "operationId": "api.orders.index",
+                "summary": "Mening buyurtmalarim",
+                "tags": [
+                    "orders"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            }
+        },
+        "/orders/{order}": {
+            "get": {
+                "operationId": "api.orders.show",
+                "summary": "Buyurtma",
+                "tags": [
+                    "orders"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            },
+            "patch": {
+                "operationId": "api.orders.update",
+                "summary": "Yetkazish ma'lumotini tahrirlash (phone, city, address, note)",
+                "tags": [
+                    "orders"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            }
+        },
+        "/orders/{order}/cancel": {
+            "post": {
+                "operationId": "api.orders.cancel",
+                "summary": "Buyurtmani bekor qilish (kuryer olguncha)",
+                "tags": [
+                    "orders"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            }
+        },
+        "/orders/{order}/items": {
+            "post": {
+                "operationId": "api.orders.items.add",
+                "summary": "Buyurtmaga tovar qo'shish",
+                "tags": [
+                    "orders"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            }
+        },
+        "/orders/{order}/items/{item}": {
+            "delete": {
+                "operationId": "api.orders.items.remove",
+                "summary": "Buyurtmadan tovarni olib tashlash",
+                "tags": [
+                    "orders"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "item",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            },
+            "patch": {
+                "operationId": "api.orders.items.update",
+                "summary": "Buyurtmadagi tovar miqdorini o'zgartirish",
+                "tags": [
+                    "orders"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "item",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            }
+        },
+        "/orders/{order}/reorder": {
+            "post": {
+                "operationId": "api.orders.reorder",
+                "summary": "Buyurtmani savatga qaytarish",
+                "tags": [
+                    "orders"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            }
+        },
+        "/products": {
+            "get": {
+                "operationId": "api.products.index",
+                "summary": "Mahsulotlar: q, category, brand, sort, discounted, apartment_id, per_page",
+                "tags": [
+                    "products"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                }
+            }
+        },
+        "/products/{slug}": {
+            "get": {
+                "operationId": "api.products.show",
+                "summary": "Mahsulot (slug bo'yicha)",
+                "tags": [
+                    "products"
+                ],
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                }
+            }
+        },
+        "/staff/couriers": {
+            "get": {
+                "operationId": "api.staff.couriers",
+                "summary": "Kuryerlar: smena, joy, qarz, ish haqi",
+                "tags": [
+                    "staff"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "staff"
+                ]
+            }
+        },
+        "/staff/moderation": {
+            "get": {
+                "operationId": "api.staff.moderation.index",
+                "summary": "Moderatsiya navbati",
+                "tags": [
+                    "staff"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "staff"
+                ]
+            }
+        },
+        "/staff/moderation/{type}/{id}/approve": {
+            "post": {
+                "operationId": "api.staff.moderation.approve",
+                "summary": "Mahsulot yoki postni tasdiqlash",
+                "tags": [
+                    "staff"
+                ],
+                "parameters": [
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "staff"
+                ]
+            }
+        },
+        "/staff/moderation/{type}/{id}/reject": {
+            "post": {
+                "operationId": "api.staff.moderation.reject",
+                "summary": "Rad etish (reason majburiy)",
+                "tags": [
+                    "staff"
+                ],
+                "parameters": [
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "staff"
+                ]
+            }
+        },
+        "/staff/orders": {
+            "get": {
+                "operationId": "api.staff.orders.index",
+                "summary": "Buyurtmalar: status, courier_id, q, from, to",
+                "tags": [
+                    "staff"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "staff"
+                ]
+            }
+        },
+        "/staff/orders/{order}": {
+            "get": {
+                "operationId": "api.staff.orders.show",
+                "summary": "Buyurtma 360: tovarlar, ruxsat etilgan holatlar, jurnal",
+                "tags": [
+                    "staff"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "staff"
+                ]
+            }
+        },
+        "/staff/orders/{order}/assign": {
+            "post": {
+                "operationId": "api.staff.orders.assign",
+                "summary": "Kuryer biriktirish",
+                "tags": [
+                    "staff"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "staff"
+                ]
+            }
+        },
+        "/staff/orders/{order}/confirm-payment": {
+            "post": {
+                "operationId": "api.staff.orders.confirm",
+                "summary": "Kassa: olingan pulni tasdiqlash",
+                "tags": [
+                    "staff"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "staff"
+                ]
+            }
+        },
+        "/staff/orders/{order}/transition": {
+            "post": {
+                "operationId": "api.staff.orders.transition",
+                "summary": "Holatni o'tkazish (OrderStateMachine)",
+                "tags": [
+                    "staff"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "staff"
+                ]
+            }
+        },
+        "/staff/orders/{order}/unassign": {
+            "post": {
+                "operationId": "api.staff.orders.unassign",
+                "summary": "Kuryerni olib tashlash (reason majburiy)",
+                "tags": [
+                    "staff"
+                ],
+                "parameters": [
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "staff"
+                ]
+            }
+        },
+        "/staff/reports/sales": {
+            "get": {
+                "operationId": "api.staff.reports.sales",
+                "summary": "Sotuv hisoboti: period (7, 30, 90), apartment_id",
+                "tags": [
+                    "staff"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "staff"
+                ]
+            }
+        },
+        "/wishlist": {
+            "get": {
+                "operationId": "api.wishlist",
+                "summary": "Sevimlilar",
+                "tags": [
+                    "wishlist"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            }
+        },
+        "/wishlist/{productId}": {
+            "delete": {
+                "operationId": "api.wishlist.remove",
+                "summary": "Sevimlilardan olib tashlash",
+                "tags": [
+                    "wishlist"
+                ],
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            }
+        },
+        "/wishlist/{productId}/toggle": {
+            "post": {
+                "operationId": "api.wishlist.toggle",
+                "summary": "Sevimlilarga qo'shish yoki olib tashlash",
+                "tags": [
+                    "wishlist"
+                ],
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK: { \"data\": ..., \"meta\"?: ... }"
+                    },
+                    "401": {
+                        "description": "unauthenticated"
+                    },
+                    "403": {
+                        "description": "forbidden"
+                    },
+                    "422": {
+                        "description": "validation_failed: error.fields"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-abilities": [
+                    "customer",
+                    "courier"
+                ]
+            }
+        }
+    }
+}
