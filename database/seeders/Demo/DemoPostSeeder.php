@@ -34,7 +34,7 @@ class DemoPostSeeder extends Seeder
                 'tag' => $tag,
                 'excerpt' => $excerpt,
                 'body' => $excerpt."\n\n".$this->pick(["Mavsumiy mahsulotlarni tanlang, sovuqda saqlang va tez iste'mol qiling.", 'Выбирайте сезонные продукты, храните в холоде и ешьте быстрее.', 'Buy seasonal, store cold and eat soon.']),
-                'cover_path' => DemoImageFactory::store(MediaPaths::POST_COVERS.'/'.$slug.'.jpg', $this->english($titles), 800, 450),
+                'cover_path' => DemoImageFactory::store(MediaPaths::POST_COVERS.'/'.$slug.'.jpg', $this->english($titles), 800, 450, 'posts/'.$slug),
             ]);
 
             $post->forceFill([

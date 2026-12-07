@@ -12,7 +12,7 @@ use App\Support\MediaPaths;
 use Database\Seeders\Demo\Concerns\PicksLocale;
 use Illuminate\Database\Seeder;
 
-/** Kategoriya daraxti, brendlar, mahsulotlar (variant va rasm bilan). Rasmlar GD bilan yaratiladi. */
+/** Kategoriya daraxti, brendlar, mahsulotlar (variant va rasm bilan). Rasmlar tayyor fotosuratlardan olinadi (yo'q bo'lsa GD bilan chiziladi). */
 class DemoCatalogSeeder extends Seeder
 {
     use PicksLocale;
@@ -51,7 +51,7 @@ class DemoCatalogSeeder extends Seeder
             }
 
             $product->images()->create([
-                'path' => DemoImageFactory::store(MediaPaths::PRODUCTS.'/'.$slug.'.jpg', $this->english($names)),
+                'path' => DemoImageFactory::store(MediaPaths::PRODUCTS.'/'.$slug.'.jpg', $this->english($names), photo: 'products/'.$slug),
                 'sort_order' => 0,
                 'is_main' => true,
             ]);
@@ -76,8 +76,8 @@ class DemoCatalogSeeder extends Seeder
                 'tagline' => $this->pick($tagline),
                 'description' => $this->pick(["{$name} ishlab chiqaruvchilar bilan to'g'ridan-to'g'ri ishlaydi: mahsulot yangi va narxi adolatli.", "{$name} работает напрямую с производителями: продукты свежие, цены честные.", "{$name} works directly with growers and makers so every product arrives fresh and fairly priced."]),
                 'website' => 'https://example.com/'.$slug,
-                'logo_path' => DemoImageFactory::store(MediaPaths::BRAND_LOGOS.'/'.$slug.'.jpg', $name, 300, 300),
-                'cover_path' => DemoImageFactory::store(MediaPaths::BRAND_COVERS.'/'.$slug.'.jpg', $name, 900, 400),
+                'logo_path' => DemoImageFactory::store(MediaPaths::BRAND_LOGOS.'/'.$slug.'.jpg', $name, 300, 300, 'brands/logos/'.$slug),
+                'cover_path' => DemoImageFactory::store(MediaPaths::BRAND_COVERS.'/'.$slug.'.jpg', $name, 900, 400, 'brands/covers/'.$slug),
                 'is_featured' => $featured,
                 'is_active' => true,
                 'sort_order' => $order,
