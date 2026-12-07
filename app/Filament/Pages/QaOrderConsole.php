@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Enums\OrderStatus;
+use App\Jobs\ResetDemoData;
 use App\Models\Courier;
 use App\Models\Order;
 use App\Services\Couriers\CourierOrderService;
@@ -10,10 +11,10 @@ use App\Services\Couriers\CourierShiftService;
 use App\Services\Couriers\OrderAssignmentService;
 use App\Services\Orders\CashierService;
 use App\Services\Orders\OrderStateMachine;
+use App\Support\Demo\DemoGuard;
 use App\Support\Qa;
 use App\Support\Staff;
 use Closure;
-use Database\Seeders\QaScenarioSeeder;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
@@ -258,28 +259,28 @@ class QaOrderConsole extends Page
         }, 'Summa tasdiqlandi, buyurtma yakunlandi');
     }
 
-    /** Demo ma'lumotni boshlang'ich holatga qaytarish: faqat local va testing. @return list<Action> */
+    /** Demo ma'lumotni noldan qayta yaratish: faqat DemoGuard ruxsat bergan muhitda. @return list<Action> */
     protected function getHeaderActions(): array
     {
         return [
             Action::make('resetDemo')
-                ->label("Demo qayta o'rnatish")
+                ->label('Demo qayta yaratish')
                 ->icon('heroicon-o-arrow-path')
                 ->color('gray')
-                ->visible(fn (): bool => app()->environment(['local', 'testing']))
+                ->visible(fn (): bool => DemoGuard::isAllowed())
                 ->requiresConfirmation()
-                ->modalHeading("Demo qayta o'rnatilsinmi?")
-                ->modalDescription("Demo kuryerlar va har holatdagi buyurtmalar boshlang'ich holatga qaytadi, bot xabarlari jurnali tozalanadi.")
+                ->modalHeading("Demo ma'lumot noldan qayta yaratilsinmi?")
+                ->modalDescription("Barcha buyurtma, mahsulot, foydalanuvchi va yuklangan fayllar o'chib, demo to'plam qayta yaratiladi. Hisoblar: admin@demo.test (parol: password).")
                 ->action(function (): void {
                     $this->guard();
-                    abort_unless(app()->environment(['local', 'testing']), 403);
+                    DemoGuard::assertAllowed();
 
-                    app(QaScenarioSeeder::class)->run();
+                    ResetDemoData::dispatch();
 
                     $this->orderId = null;
                     unset($this->orders, $this->order, $this->couriers, $this->staffTargets, $this->forceTargets);
 
-                    Notification::make()->success()->title("Demo qayta o'rnatildi")->send();
+                    Notification::make()->success()->title("Demo qayta yaratildi (yoki navbatga qo'yildi)")->send();
                 }),
         ];
     }

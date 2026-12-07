@@ -106,7 +106,7 @@ Brend profili, o'z brendi mahsulotlari (tasdiqlashga yuboradi), maqolalar, o'z m
 
 | Narsa | Nima |
 | --- | --- |
-| Demo ma'lumot | `php artisan db:seed` (admin, moderator, operator, partner), `--class=CourierSeeder` (kuryerlar, mijoz, 3 buyurtma) |
+| Demo ma'lumot | `php artisan demo:fresh` (to'liq to'plam: katalog, punktlar, odamlar, izohlar, buyurtmalar); `db:seed` faqat ma'lumotnoma |
 | `php artisan live:check` | jonli yangilanish sozlamasi tekshiruvi (`docs/live.md`) |
 | Audit | `AuditLogger`, panelda "Faoliyat" (admin) |
 | Til | uz / ru / en (`lang/`) |

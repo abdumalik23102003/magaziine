@@ -1,6 +1,6 @@
 # TZ v4: demo (test) ma'lumotlarini noldan qayta yaratish
 
-Holat: **tasdiqlangan** (javoblar 9-bo'limda). Bajarish tartibi: 7-bo'lim.
+Holat: **T4.0-T4.8 bajarildi**, T4.9 (to'liq tarjima) qoldi. Javoblar 9-bo'limda, tartib 7-bo'limda.
 Oldingi TZ: v2 (apartments, API, modullar), v3 (biriktirish, Excel, yordam).
 
 ## 1. Hozirgi holat (koddan tekshirilgan)
@@ -94,13 +94,13 @@ L1-L2 demo ishidan oldin bajariladi (demo tili sozlamadan olinadi). L3-L4 hajmi 
 | --- | --- | --- |
 | Kategoriya | 6 asosiy, jami 18 kichik | 2 daraja. Mahsulot kichik kategoriyaga bog'lanadi. Bitta kichik kategoriya ataylab bo'sh (bo'sh holat UI'si uchun). |
 | Brend | 8 | logo va cover (yaratilgan JPEG), 2 tasi featured, 1 tasi partnerniki |
-| Mahsulot | 48 | 1-3 variant (SKU `DEMO-0001`...), 30% chegirmali, 3 tasida qoldiq 0, 2 tasi nofaol, 2 tasi moderatsiyada, 1 tasi rad etilgan |
+| Mahsulot | 51 | 1-3 variant (SKU `DEMO-0001`...), 30% chegirmali, 3 tasida qoldiq 0, 2 tasi nofaol, 2 tasi moderatsiyada, 1 tasi rad etilgan |
 | Apartment | 3 | Chilonzor, Yunusobod, Sergeli: koordinata va radius bilan. Har punktda qoldiq va narxi farqli. Bitta mahsulot faqat bitta punktda bor. 4-chi nofaol punkt koordinatasiz (v2 dagi ixtiyoriy joylashuv uchun). |
 | Xodim | 1 admin, 1 moderator, 3 operator (har punktga bittadan), 1 partner | `{rol}@demo.test` |
 | Mijoz | 8 | turli til (uz/ru/en), 2 tasida Telegram bog'langan (soxta `telegram_id` 9000000001...) |
-| Kuryer | 5 | punktlarga taqsimlangan: 2 tasi smenada, 1 tasi pauzada, 1 tasi bloklangan, 1 nomzod (taklif havolasi bilan) |
-| Izoh va reyting | har mahsulotga 0-8 ta (jami taxminan 200) | yulduzlar 4-5 tomon og'gan, 15% javob (daraxt), 5% moderatsiyada. Matnlar uz/ru/en aralash. |
-| Maqola | 4 | nashr qilingan, qoralama, moderatsiyada, rad etilgan |
+| Kuryer | 5 | punktlarga taqsimlangan: 2 tasi smenada, 1 tasi pauzada, 1 tasi bloklangan, kuryer bo'lmagan nomzod mijoz alohida (`candidate@demo.test`) |
+| Izoh va reyting | har mahsulotga 0-8 ta (jami taxminan 200) | yulduzlar 4-5 tomon og'gan, 15% javob (daraxt), Matnlar tanlangan tilda (izohda moderatsiya holati yo'q). |
+| Maqola | 4 | 1 nashr qilingan (admin), 1 nashr qilingan (hamkor), 1 moderatsiyada, 1 rad etilgan |
 | Buyurtma | ~180 tarixiy (60 kun, kuniga 1-6 ta) va har holatda 1-2 ta jonli | yakunlangan, bekor qilingan va yetkazilmagan aralash. Kassada tasdiqlanganlari kuryer ish haqi bilan. |
 | Savat va sevimlilar | 3 mijozda | |
 
@@ -133,14 +133,14 @@ Seed paytida tashqi ta'sir o'chiriladi: mail `array` drayverida, broadcasting `n
 | Bosqich | Ish | Natija |
 | --- | --- | --- |
 | T4.0 (**bajarildi**) | 3.5 papka tozalash va 3.6 L1-L2 (sozlamalar, til manbai) | tuzilma toza, til bitta joydan |
-| T4.1 | `BaseSeeder` va `DemoSeeder` ga ajratish. Productionda sinov admini yaratilmaydi. | `db:seed` productionda xavfsiz |
-| T4.2 | `DemoGuard` va uning testlari | rad etish ssenariylari testlangan |
-| T4.3 | `DemoImageFactory` va shrift | bitta rasm 30 KB dan kichik, JPEG |
-| T4.4 | ma'lumot fayllari va Demo seederlari (katalog, apartment, odamlar, izoh, maqola) | 4-bo'limdagi miqdorlar |
-| T4.5 | `DemoOrderSeeder`: tarix va jonli holatlar (`QaScenarioSeeder` mantiqi ko'chiriladi) | dashboard 60 kunlik grafik ko'rsatadi |
-| T4.6 | `DemoReset`, `demo:fresh`, `demo:status` | buyruq idempotent |
-| T4.7 | QA markazi tugmasi, job, staging deploy qadami, tungi rejim | avtomatik yaratish |
-| T4.8 | eski seederlar va ularning testlarini ko'chirish, `docs/DEMO.md`, `.env.example` | hujjat dolzarb |
+| T4.1 (**bajarildi**) | `BaseSeeder` va `DemoSeeder` ga ajratish. Productionda sinov admini yaratilmaydi. | `db:seed` productionda xavfsiz |
+| T4.2 (**bajarildi**) | `DemoGuard` va uning testlari | rad etish ssenariylari testlangan |
+| T4.3 (**bajarildi**) | `DemoImageFactory` va shrift | bitta rasm 30 KB dan kichik, JPEG |
+| T4.4 (**bajarildi**) | ma'lumot fayllari va Demo seederlari (katalog, apartment, odamlar, izoh, maqola) | 4-bo'limdagi miqdorlar |
+| T4.5 (**bajarildi**) | `DemoOrderSeeder`: tarix va jonli holatlar (`QaScenarioSeeder` mantiqi ko'chiriladi) | dashboard 60 kunlik grafik ko'rsatadi |
+| T4.6 (**bajarildi**) | `DemoReset`, `demo:fresh`, `demo:status` | buyruq idempotent |
+| T4.7 (**bajarildi**) | QA markazi tugmasi, job, staging deploy qadami, tungi rejim | avtomatik yaratish |
+| T4.8 (**bajarildi**) | eski seederlar va ularning testlarini ko'chirish, `docs/DEMO.md`, `.env.example` | hujjat dolzarb |
 | T4.9 | 3.6 L3-L5: sayt va admin matnlarini uch tilga chiqarish | butun interfeys tanlangan tilda |
 
 ## 8. Qabul mezonlari

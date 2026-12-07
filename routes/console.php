@@ -14,3 +14,6 @@ Schedule::command('model:prune', ['--model' => [LoginCode::class]])->daily();
 
 // Kuryerlarning smenadan tashqaridagi va eskirgan joylarini soatda bir o'chiramiz (maxfiylik).
 Schedule::command('courier:purge-locations')->hourly();
+
+// Staging: demo ma'lumotni har kuni qayta yaratish (DEMO_RESET_DAILY=true bo'lsa va DemoGuard ruxsat bersa).
+Schedule::command('demo:fresh --force')->dailyAt('04:00')->when(fn (): bool => (bool) config('demo.reset_daily'));

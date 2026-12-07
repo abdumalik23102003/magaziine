@@ -36,10 +36,14 @@ class SomFilamentSeedTest extends TestCase
         $this->assertSame([], $bad);
     }
 
-    public function test_seeders_use_whole_som_prices(): void
+    public function test_demo_catalog_uses_whole_som_prices(): void
     {
-        $seed = (string) file_get_contents(database_path('seeders/DatabaseSeeder.php'));
+        $products = (require database_path('seeders/Demo/data/catalog.php'))['products'];
 
-        $this->assertDoesNotMatchRegularExpression("/'\d+\.\d\d', (null|\d+)\]/", $seed);
+        foreach ($products as [$slug, , , , , $variants]) {
+            foreach ($variants as [, $price]) {
+                $this->assertIsInt($price, "{$slug}: narx butun so'mda bo'lsin");
+            }
+        }
     }
 }

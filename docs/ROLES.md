@@ -32,4 +32,4 @@ Panellar: `/admin` (admin, moderator, operator), `/partner` (partner, admin).
 - Brend, kategoriya, birlik policy'lari: admin to'liq; boshqa rollar uchun `docs/permissions.md` (1-faza) dagi jadvalga qarang, u qisman eskirgan (kuryer va kassa yo'q) va shu hujjat bilan to'ldiriladi.
 - "Moderator" kassa va kuryer boshqaruvini ham oladi (`Staff::isModerator` admin'ni ham qamraydi). Operator pulni tasdiqlay olmaydi, lekin kuryer biriktira oladi.
 - Test rejimida (QA) admin faqat `customer` hisobi (va kuryer profili bor bo'lsa kuryer) nomidan kira oladi; xodim va hamkor hisoblariga kirib bo'lmaydi.
-- Demo hisoblar: `admin@`, `moderator@`, `operator@`, `partner@magaziine.test` (parol `password`); kuryerlar `courier1..4@magaziine.test`, mijoz `client@magaziine.test`.
+- Demo hisoblar (`php artisan demo:fresh`): `admin@`, `moderator@`, `operator1..3@`, `partner@demo.test`; kuryerlar `courier1..5@demo.test`; mijozlar `customer1..8@demo.test` (hammasi parol `password`).

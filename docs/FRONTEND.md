@@ -5,7 +5,7 @@ API: `docs/api/README.md`, `docs/api/openapi.json`, `docs/api/postman_collection
 ## Tez boshlash
 
 1. `cp .env.example .env && php artisan key:generate && php artisan migrate --seed` (yoki Sail: `./vendor/bin/sail up -d`).
-2. `php artisan db:seed --class=QaScenarioSeeder` demo ma'lumot beradi (qarang `docs/DEMO.md`).
+2. `php artisan demo:fresh` demo ma'lumot beradi (qarang `docs/DEMO.md`).
 3. Postman'ga `postman_collection.json` ni import qiling, `base_url` va `token` o'zgaruvchilarini kiriting.
 4. Token: `POST /api/v1/auth/login` yoki email kodi.
 
