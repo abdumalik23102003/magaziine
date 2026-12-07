@@ -5,6 +5,7 @@ namespace App\Filament;
 use App\Filament\Pages\Cashier;
 use App\Filament\Pages\CourierAccounts;
 use App\Filament\Pages\CourierReports;
+use App\Filament\Pages\Dashboard;
 use App\Filament\Pages\ModerationQueue;
 use App\Filament\Pages\QaCenter;
 use App\Filament\Pages\QaOrderConsole;
@@ -23,7 +24,6 @@ use App\Filament\Resources\Units\UnitResource;
 use App\Filament\Resources\Users\UserResource;
 use Filament\Navigation\NavigationBuilder;
 use Filament\Navigation\NavigationGroup;
-use Filament\Pages\Dashboard;
 
 /**
  * Admin panel chap menyusi: ochiladigan (dropdown) guruhlar. Elementlar o'z ruxsatiga qarab o'zi yashirinadi
