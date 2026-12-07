@@ -1,6 +1,6 @@
 # TZ v4: demo (test) ma'lumotlarini noldan qayta yaratish
 
-Holat: **tasdiqlashga tayyor** (qarorlar qabul qilingan, 9-bo'limdagi taxminlar tasdiqlansa bajariladi).
+Holat: **tasdiqlangan** (javoblar 9-bo'limda). Bajarish tartibi: 7-bo'lim.
 Oldingi TZ: v2 (apartments, API, modullar), v3 (biriktirish, Excel, yordam).
 
 ## 1. Hozirgi holat (koddan tekshirilgan)
@@ -13,6 +13,9 @@ Oldingi TZ: v2 (apartments, API, modullar), v3 (biriktirish, Excel, yordam).
 - Reyting `comments.rating` ustunida. Mahsulotda `rating_count` va `rating_avg` bor, ularni `CommentService` qayta hisoblaydi. Kategoriya daraxt shaklida (`parent_id`).
 - `QA_MODE` hozir faqat boshqa odam nomidan kirish va soxta Telegram uchun ishlaydi, ma'lumot yaratmaydi.
 - Seederlarga tayanadigan testlar: `SomFilamentSeedTest`, `CourierSeederTest`, `CannedReplyTest`, `QaScenarioTest`.
+- Til: sozlamalar jadvali yo'q. Admin tili `config('app.admin_locale')` ga qotirilgan (`uz`). Bot, kuryer ilovasi va API foydalanuvchi tilini (`users.locale`) ishlatadi. Sayt (vitrina) sahifalarining ko'pi inglizcha matn bilan qattiq yozilgan: 57 view'dan 10 tasi tarjimadan foydalanadi. Admin panel matnlari ham qattiq yozilgan (o'zbekcha).
+- Ishlatilmaydigan statik fayllar: `public/foodmart/css`, `public/foodmart/js`, `public/foodmart/style.css`, `public/foodmart-v2` (kod va view'larda havola yo'q). `public/foodmart/images` dan faqat bir nechta fayl ishlatiladi.
+- Yuklangan fayllar papkalari: `products`, `brands/logos`, `brands/covers`, `brands/videos`, `posts/covers`, `avatars`, import uchun vaqtinchalik `imports` (local disk).
 
 ## 2. Asosiy qarorlar
 
@@ -25,8 +28,10 @@ Oldingi TZ: v2 (apartments, API, modullar), v3 (biriktirish, Excel, yordam).
 | D5 | Ma'lumot **qat'iy va qayta ishlab chiqariladigan**: katalog, foydalanuvchi va apartmentlar qo'lda yozilgan ro'yxatdan olinadi. Faqat izoh/reyting taqsimoti va tarixiy buyurtmalar seed'li tasodif bilan yaratiladi (standart seed `2026`). | Bir xil buyruq har safar bir xil natija beradi. QA ssenariylari va skrinshotlar barqaror bo'ladi. |
 | D6 | Ma'lumot fayllari PHP massivlarida: `database/seeders/Demo/data/*.php`. | Izoh yozish mumkin, sintaksis xatosi darhol ko'rinadi, kod bilan birga ko'rib chiqiladi. Kerak bo'lsa keyin v3 dagi Excel import formatiga eksport qilinadi. |
 | D7 | Rasmlar seed paytida **GD bilan JPEG qilib yaratiladi** (600x600, sifat 70, taxminan 15-25 KB): kategoriya rangidagi fon va mahsulot nomi yoziladi. Shrift repoga qo'shiladi (OFL litsenziyali, 100 KB gacha). Rasmlar repoga commit qilinmaydi. | Tarmoq kerak emas, litsenziya muammosi yo'q, repo og'irlashmaydi, bot `sendPhoto` bilan yubora oladi. |
-| D8 | Demo muhitda qayta yaratish `public` diskini **to'liq** tozalaydi, video ham ketadi. Demo to'plamda video bo'lmaydi. `public/foodmart/images` (sayt dizayni) **tegilmaydi**, faqat mahsulot rasmi sifatida ishlatilmay qo'yiladi. | Yetim fayl va 23 MB video bir yo'la yo'qoladi. Dizayn rasmlari 4 ta view'da ishlatiladi. |
+| D8 | Demo muhitda qayta yaratish `public` diskini **to'liq** tozalaydi, video ham ketadi. Demo rasmlar haqiqiy yuklashlar bilan **bir xil papkalarga** yoziladi (alohida `demo/` papka yo'q). Statik fayllar 3.5-bo'lim bo'yicha tartibga solinadi. | Papka tuzilmasi bitta va tushunarli bo'ladi: demo va haqiqiy yuklash bir joyda, bir qoida bilan. |
 | D9 | Buyurtmalar va pul harakatlari **servislar orqali** yaratiladi: `OrderService`, `OrderStateMachine`, `CourierOrderService`, `CashierService`. Tarixiy sana `Carbon::setTestNow` bilan beriladi. | Zimma, ledger, audit va holat jurnali haqiqiy oqimdagidek izchil bo'ladi. Dashboard (D faza) uchun haqiqiy tarix paydo bo'ladi. |
+| D11 | **Interfeys tili bitta joydan**: admin panelda "Sozlamalar" sahifasi, `settings` jadvali. Tanlangan til sayt, admin panel, Mini App, bot va API uchun standart til bo'ladi. Foydalanuvchining o'z tili (`users.locale`) saqlanadi, lekin faqat foydalanuvchi o'zi tanlaganda ustun turadi. | Bir joydan boshqarish va bir manba. |
+| D12 | Demo **matnlari** (kategoriya, mahsulot, brend, maqola, izoh) `demo:fresh` paytidagi sayt tilida yaratiladi. Ma'lumot fayllarida har matn uz/ru/en uchun yoziladi. Til o'zgarsa, demo ma'lumotni yangi tilda olish uchun `demo:fresh` qayta ishga tushiriladi. | Mahsulot nomi va izoh interfeys emas, ma'lumot: ularni ko'p tilli qilish (`name_uz/ru/en`) alohida katta ish. Demo uchun bu yo'l yetarli. |
 | D10 | PHPUnit testlari demo to'plamga **tayanmaydi**, factory'lar o'zgarmaydi. Demo uchun bitta alohida tekshiruv testi yoziladi. | 903 ta test barqaror qoladi, demo esa o'zi alohida tekshiriladi. |
 
 ## 3. Tuzilma
@@ -56,6 +61,32 @@ app/Jobs/ResetDemoData.php  QA markazidagi tugma uchun
 ```
 
 `QaScenarioSeeder`, `PartnerSeeder`, `PostSeeder` va `CourierSeeder` Demo seederlariga ko'chirilib, eskilari o'chiriladi.
+
+## 3.5 Papka tuzilmasini tozalash
+
+Maqsad: fayllar qayerda turishi bir qarashda tushunarli bo'lsin. Hali development bosqichi, shuning uchun ortiqcha fayllarni o'chirish mumkin.
+
+| Joy | Nima qilinadi |
+| --- | --- |
+| `public/foodmart/css`, `public/foodmart/js`, `public/foodmart/style.css`, `public/foodmart-v2` | o'chiriladi (ishlatilmaydi, `grep` bilan qayta tekshiriladi) |
+| `public/foodmart/images` | ishlatiladigan fayllar `public/images/site/` ga ko'chiriladi, view'lardagi yo'llar yangilanadi, qolganlari o'chiriladi |
+| `storage/app/public` | qat'iy tuzilma: `products/`, `brands/logos/`, `brands/covers/`, `brands/videos/`, `posts/covers/`, `avatars/`. Papka nomlari bitta joyda (`App\Support\MediaPaths`) konstantalar bilan, FileUpload va seederlar shundan oladi |
+| `*.bak-*` fayllar (masalan `resources/views/filament/pages/cashier.blade.php.bak-f2c`) | o'chiriladi |
+| `public/js`, `public/css` | ishlatilmaydigan fayllar ro'yxati chiqariladi va o'chiriladi |
+
+Qabul: `public/` va `storage/app/public` da havolasiz fayl yo'q, `ls` natijasi 3.5 jadvalga mos.
+
+## 3.6 Interfeys tili (Sozlamalar)
+
+| Bosqich | Ish |
+| --- | --- |
+| L1 | `settings` jadvali (kalit/qiymat) va `App\Support\Settings` (cache bilan). Admin panelda "Sozlamalar" sahifasi: **interfeys tili** (uz, ru, en). |
+| L2 | Bitta `SetLocale` middleware til tartibini belgilaydi: foydalanuvchi o'zi tanlagan til, keyin sozlamadagi til. Hozirgi `SetAdminLocale`, `EnsureCourier`, API va bot ichidagi tanlovlar shu manbaga o'tadi. |
+| L3 | Sayt (vitrina) view'laridagi qattiq yozilgan matnlar `lang/{uz,ru,en}` ga chiqariladi (47 view). |
+| L4 | Admin panel matnlari (label, tugma, xabar, v3 dagi `help.php`) `lang` ga chiqariladi va ru/en tarjimasi qo'shiladi. Bu eng katta qism. |
+| L5 | Test: barcha `lang` kalitlari uch tilda bor (kalitlar to'liqligi testi), til almashtirilganda sahifa shu tilda ochiladi. |
+
+L1-L2 demo ishidan oldin bajariladi (demo tili sozlamadan olinadi). L3-L4 hajmi katta, alohida bosqich sifatida demo ishidan keyin bajariladi.
 
 ## 4. Demo to'plam
 
@@ -101,6 +132,7 @@ Seed paytida tashqi ta'sir o'chiriladi: mail `array` drayverida, broadcasting `n
 
 | Bosqich | Ish | Natija |
 | --- | --- | --- |
+| T4.0 | 3.5 papka tozalash va 3.6 L1-L2 (sozlamalar, til manbai) | tuzilma toza, til bitta joydan |
 | T4.1 | `BaseSeeder` va `DemoSeeder` ga ajratish. Productionda sinov admini yaratilmaydi. | `db:seed` productionda xavfsiz |
 | T4.2 | `DemoGuard` va uning testlari | rad etish ssenariylari testlangan |
 | T4.3 | `DemoImageFactory` va shrift | bitta rasm 30 KB dan kichik, JPEG |
@@ -109,6 +141,7 @@ Seed paytida tashqi ta'sir o'chiriladi: mail `array` drayverida, broadcasting `n
 | T4.6 | `DemoReset`, `demo:fresh`, `demo:status` | buyruq idempotent |
 | T4.7 | QA markazi tugmasi, job, staging deploy qadami, tungi rejim | avtomatik yaratish |
 | T4.8 | eski seederlar va ularning testlarini ko'chirish, `docs/DEMO.md`, `.env.example` | hujjat dolzarb |
+| T4.9 | 3.6 L3-L5: sayt va admin matnlarini uch tilga chiqarish | butun interfeys tanlangan tilda |
 
 ## 8. Qabul mezonlari
 
@@ -120,15 +153,13 @@ Seed paytida tashqi ta'sir o'chiriladi: mail `array` drayverida, broadcasting `n
 6. `DemoSeederTest` SQLite'da demo to'plamni to'liq yaratadi va miqdorlarni tekshiradi (30 soniyadan tez). Qolgan to'plam yashil.
 7. Pint toza. `docs/DEMO.md` dagi kirish ma'lumotlari va ssenariylar yangi to'plamga mos.
 
-## 9. Tasdiqlanadigan taxminlar
+## 9. Qabul qilingan javoblar
 
-Javob berilmasa standart qiymat bilan bajariladi.
-
-| # | Taxmin | Standart |
+| # | Savol | Javob |
 | --- | --- | --- |
-| A1 | Production bazasi alohida va unda demo kerak emas. QA uchun alohida baza (staging yoki shu serverda ikkinchi sayt) ochiladi. | ha |
-| A2 | Local va QA bazasidagi **hamma** hozirgi ma'lumot (buyurtma, kassa, audit, yuklangan fayllar, 23 MB video) o'chirilishi mumkin | ha (production tegilmaydi) |
-| A3 | Mahsulot va kategoriya nomlari vitrina tili bilan bir xil (hozir inglizcha), izohlar uz/ru/en aralash | ha |
-| A4 | Demo hisoblar `@demo.test` domenida, paroli `password` | ha |
-| A5 | Rasmlar haqiqiy foto emas, yaratilgan "kartochka" (rang va nom) | ha. Haqiqiy foto kerak bo'lsa, litsenziyali rasmlar papkasi beriladi va `DemoImageFactory` ularni siqib ishlatadi |
-| A6 | Tungi avtomatik qayta tiklash kerakmi | yo'q (o'chiq, `.env` bilan yoqiladi) |
+| A1 | Demo uchun alohida baza | **ha**, production bazasi alohida |
+| A2 | Local/QA dagi hozirgi hamma ma'lumot va fayllarni o'chirish | **ha** |
+| A3 | Til | interfeys tili butun sayt uchun **Sozlamalardan** tanlanadi, demo matnlari ham shu tilda (D11, D12, 3.6) |
+| A4 | `@demo.test`, parol `password` | **ha** |
+| A5 | Rasm manbasi | maqsad: papka tuzilmasi toza va tushunarli bo'lishi, ortiqcha fayllar o'chishi (3.5). Demo rasmlari GD bilan yaratiladi (D7) va haqiqiy yuklashlar bilan bir xil papkalarga yoziladi (D8) |
+| A6 | Tungi avtomatik qayta tiklash | **o'chiq** (standart). Kerak bo'lsa `.env` da `DEMO_RESET_DAILY=true` |
