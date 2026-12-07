@@ -7,8 +7,8 @@
     <div class="pos">
         <section class="pos-panel">
             <div class="pos-panel-head">
-                <h2 class="pos-h2">Kuryerlar hisobi</h2>
-                <input type="search" class="pos-search" placeholder="Ism yoki telefon" wire:model.live.debounce.400ms="search">
+                <h2 class="pos-h2">{{ __('Kuryerlar hisobi') }}</h2>
+                <input type="search" class="pos-search" placeholder="{{ __('Ism yoki telefon') }}" wire:model.live.debounce.400ms="search">
             </div>
 
             @php($holdings = app(\App\Services\Couriers\CourierCustody::class)->holdings($this->rows->pluck('courier')))
@@ -20,8 +20,8 @@
                         <b>{{ $courier->user?->name ?? '#'.$courier->id }}</b>
                         <span class="pos-muted">
                             @if ($courier->phone)<a href="{{ \App\Support\MapLink::tel($courier->phone) }}" class="pos-muted">{{ $courier->phone }}</a>@endif
-                            @if ($courier->on_shift) · <span class="pos-green">smenada</span> @endif
-                            @if ($courier->status->value === 'blocked') · <span class="pos-red">bloklangan</span> @endif
+                            @if ($courier->on_shift) · <span class="pos-green">{{ __('smenada') }}</span> @endif
+                            @if ($courier->status->value === 'blocked') · <span class="pos-red">{{ __('bloklangan') }}</span> @endif
                         </span>
                     </div>
                     <div class="pos-courier-debt {{ (float) $row['debt'] > 0 ? 'pos-red' : 'pos-muted' }}">
@@ -37,17 +37,17 @@
                         <small>{{ __('custody.pending') }}</small><b>{{ $money($holdings[$courier->id]['pending'] ?? 0) }}</b>
                     </div>
                     <div class="pos-courier-debt">
-                        <small>Bugun</small><b>{{ $money($row['today']) }}</b>
+                        <small>{{ __('Bugun') }}</small><b>{{ $money($row['today']) }}</b>
                     </div>
                     <div class="pos-courier-actions" style="display: flex; flex-wrap: wrap; gap: .35rem; justify-content: flex-end">
-                        <button type="button" class="pos-btn pos-btn-green" wire:click="mountAction('handover', { courier: {{ $courier->id }} })">+ Kassaga</button>
+                        <button type="button" class="pos-btn pos-btn-green" wire:click="mountAction('handover', { courier: {{ $courier->id }} })">{{ __('+ Kassaga') }}</button>
                         @if ($this->isAdmin())
-                            <button type="button" class="pos-btn pos-btn-blue" wire:click="mountAction('bonus', { courier: {{ $courier->id }} })">Bonus</button>
-                            <button type="button" class="pos-btn pos-btn-ghost" wire:click="mountAction('penalty', { courier: {{ $courier->id }} })">Jarima</button>
-                            <button type="button" class="pos-btn pos-btn-ghost" wire:click="mountAction('payout', { courier: {{ $courier->id }} })">To'lov</button>
-                            <button type="button" class="pos-btn pos-btn-ghost" wire:click="mountAction('adjustment', { courier: {{ $courier->id }} })">Tuzatish</button>
+                            <button type="button" class="pos-btn pos-btn-blue" wire:click="mountAction('bonus', { courier: {{ $courier->id }} })">{{ __('Bonus') }}</button>
+                            <button type="button" class="pos-btn pos-btn-ghost" wire:click="mountAction('penalty', { courier: {{ $courier->id }} })">{{ __('Jarima') }}</button>
+                            <button type="button" class="pos-btn pos-btn-ghost" wire:click="mountAction('payout', { courier: {{ $courier->id }} })">{{ __('To\'lov') }}</button>
+                            <button type="button" class="pos-btn pos-btn-ghost" wire:click="mountAction('adjustment', { courier: {{ $courier->id }} })">{{ __('Tuzatish') }}</button>
                         @endif
-                        <button type="button" class="pos-btn pos-btn-ghost" wire:click="toggleHistory({{ $courier->id }})">{{ $openId === $courier->id ? 'Yopish' : 'Tarix' }}</button>
+                        <button type="button" class="pos-btn pos-btn-ghost" wire:click="toggleHistory({{ $courier->id }})">{{ $openId === $courier->id ? __('Yopish') : __('Tarix') }}</button>
                     </div>
                 </div>
 
@@ -62,12 +62,12 @@
                                 <b class="{{ (float) $tx->amount >= 0 ? 'pos-green' : 'pos-red' }}">{{ (float) $tx->amount >= 0 ? '+' : '−' }}{{ $money(abs((float) $tx->amount)) }}</b>
                             </div>
                         @empty
-                            <div class="pos-empty">Yozuv yo'q.</div>
+                            <div class="pos-empty">{{ __('Yozuv yo\'q.') }}</div>
                         @endforelse
                     </div>
                 @endif
             @empty
-                <div class="pos-empty">Kuryer topilmadi.</div>
+                <div class="pos-empty">{{ __('Kuryer topilmadi.') }}</div>
             @endforelse
         </section>
     </div>

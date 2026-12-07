@@ -65,7 +65,7 @@
     if (err) err.classList.add('hidden');
     prefs.guestAvatar.set(f).catch(function (ex) {
       if (!err) return;
-      err.textContent = ex && ex.message === 'size' ? 'The image is too large (max 8 MB).' : 'Please choose a JPG, PNG, WebP or GIF image.';
+      err.textContent = window.FM_t(ex && ex.message === 'size' ? 'image_too_large' : 'image_type');
       err.classList.remove('hidden');
     });
   });

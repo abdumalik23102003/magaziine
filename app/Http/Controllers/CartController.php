@@ -31,7 +31,7 @@ class CartController extends Controller
 
         $this->cart->add((int) $data['variant_id'], (int) ($data['quantity'] ?? 1));
 
-        return $this->respond($request, 'Added to cart');
+        return $this->respond($request, __('flash.cart.added'));
     }
 
     public function update(Request $request, int $variantId): JsonResponse|RedirectResponse
@@ -40,21 +40,21 @@ class CartController extends Controller
 
         $this->cart->set($variantId, (int) $data['quantity']);
 
-        return $this->respond($request, 'Cart updated');
+        return $this->respond($request, __('flash.cart.updated'));
     }
 
     public function destroy(Request $request, int $variantId): JsonResponse|RedirectResponse
     {
         $this->cart->remove($variantId);
 
-        return $this->respond($request, 'Item removed');
+        return $this->respond($request, __('flash.cart.removed'));
     }
 
     public function clear(Request $request): JsonResponse|RedirectResponse
     {
         $this->cart->clear();
 
-        return $this->respond($request, 'Cart cleared');
+        return $this->respond($request, __('flash.cart.cleared'));
     }
 
     /** JS (fetch) uchun JSON, oddiy forma uchun redirect: sahifa JS'siz ham ishlaydi. */

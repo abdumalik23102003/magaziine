@@ -1,0 +1,53 @@
+<?php
+
+/* Blog, ratings and comments, and the static policy pages. */
+return [
+    'title' => 'Blog',
+    'eyebrow' => 'From the journal',
+    'heading' => 'Fresh Reads',
+    'count' => ':count post|:count posts',
+    'search_placeholder' => 'Search posts...',
+    'filter_brand' => 'Filter by brand',
+    'all_brands' => 'All brands',
+    'search' => 'Search',
+    'clear' => 'Clear',
+    'no_match' => 'No posts match your search',
+    'empty' => 'No posts yet',
+    'browse_catalog' => 'Browse the catalog',
+    'preview' => 'Preview: this post is :status and is not visible to the public.',
+    'reason' => 'Reason: :reason',
+    'reading' => ':minutes min read',
+    'views' => ':count view|:count views',
+    'by' => 'By :brand',
+    'keep_reading' => 'Keep reading',
+    'more' => 'More from the journal',
+    'all_posts' => 'All posts',
+
+    'discussion' => [
+        'eyebrow' => 'Community',
+        'title' => 'Ratings & discussion',
+        'comments' => ':count comment|:count comments',
+        'ratings' => ':count rating|:count ratings',
+        'your_rating' => 'Your rating (optional)',
+        'stars' => ':count star|:count stars',
+        'your_comment' => 'Your comment',
+        'placeholder' => 'Share your experience or ask a question...',
+        'signed_in_as' => 'Signed in as :name',
+        'post' => 'Post',
+        'sign_in_hint' => 'Sign in to rate, comment and reply.',
+        'sign_in' => 'Sign in',
+        'empty' => 'No comments yet. Be the first to start the conversation.',
+        'deleted_user' => 'Deleted user',
+        'reply' => 'Reply',
+        'your_reply' => 'Your reply',
+        'reply_placeholder' => 'Write a reply...',
+        'send_reply' => 'Send reply',
+        'delete_confirm' => 'Delete this comment and all its replies?',
+        'delete' => 'Delete',
+    ],
+
+    'page' => [
+        'updated' => 'Last updated: :date',
+        'others' => 'Other policies',
+    ],
+];

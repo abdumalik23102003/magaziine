@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $page['title'].' - FoodMart')
+@section('title', __('site.title_suffix', ['page' => $page['title']]))
 
 @section('content')
 <x-breadcrumbs :items="$breadcrumbs" />
@@ -10,7 +10,7 @@
         <p class="text-[11px] font-mono font-bold uppercase tracking-widest text-primary">FoodMart</p>
         <h1 class="mt-2 font-display text-3xl font-extrabold leading-tight text-text-crisp sm:text-5xl">{{ $page['title'] }}</h1>
         <p class="mt-3 text-base text-text-muted sm:text-lg">{{ $page['intro'] }}</p>
-        <p class="mt-3 text-xs font-mono text-zinc-500">Last updated: {{ $updatedAt }}</p>
+        <p class="mt-3 text-xs font-mono text-zinc-500">{{ __('blog.page.updated', ['date' => $updatedAt]) }}</p>
     </header>
 
     <div class="mt-10 space-y-6">
@@ -33,7 +33,7 @@
         @endforeach
     </div>
 
-    <nav class="mt-10 flex flex-wrap gap-3" aria-label="Other policies">
+    <nav class="mt-10 flex flex-wrap gap-3" aria-label="{{ __('blog.page.others') }}">
         @foreach ($others as $other)
             <a href="{{ $other['url'] }}" class="rounded-full border border-border-glass bg-surface-carbon px-4 py-1.5 text-xs font-display font-bold uppercase tracking-wide text-text-crisp transition-colors hover:border-primary hover:text-primary">{{ $other['title'] }}</a>
         @endforeach

@@ -2,10 +2,10 @@
 
 namespace App\Services\Orders;
 
-use App\Services\Reporting\AuditLogger;
 use App\Enums\OrderStatus;
 use App\Models\Order;
 use App\Models\User;
+use App\Services\Reporting\AuditLogger;
 use App\Services\Routing\RoutingService;
 use App\Services\Telegram\TelegramNotifier;
 use App\Support\CourierState;
@@ -64,24 +64,24 @@ class EtaService
     public function set(Order $order, int $minutes, User $actor, ?string $reason): Order
     {
         if (! $actor->can('assignCourier', Order::class)) {
-            throw new AuthorizationException('Only staff can change the arrival time.');
+            throw new AuthorizationException(__('Only staff can change the arrival time.'));
         }
 
         $reason = Str::limit(Str::squish((string) $reason), 200, '');
 
         if ($reason === '') {
-            throw ValidationException::withMessages(['reason' => 'Sababni yozing.']);
+            throw ValidationException::withMessages(['reason' => __('Sababni yozing.')]);
         }
 
         if ($minutes < 1 || $minutes > 1440) {
-            throw ValidationException::withMessages(['minutes' => "Daqiqa 1 dan 1440 gacha bo'lishi kerak."]);
+            throw ValidationException::withMessages(['minutes' => __("Daqiqa 1 dan 1440 gacha bo'lishi kerak.")]);
         }
 
         DB::transaction(function () use ($order, $minutes, $actor, $reason): void {
             $locked = Order::query()->whereKey($order->getKey())->lockForUpdate()->firstOrFail();
 
             if ($locked->status->isFinal() || $locked->status === OrderStatus::Delivered) {
-                throw ValidationException::withMessages(['order' => 'Yetkazilgan yoki yopilgan buyurtmada vaqt o\'zgarmaydi.']);
+                throw ValidationException::withMessages(['order' => __('Yetkazilgan yoki yopilgan buyurtmada vaqt o\'zgarmaydi.')]);
             }
 
             $old = $locked->eta_at?->toDateTimeString();

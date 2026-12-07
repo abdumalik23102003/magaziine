@@ -72,7 +72,7 @@ class OrderHistory
             $entries->push([
                 'at' => Carbon::instance($log->created_at),
                 'kind' => 'edit',
-                'title' => self::EDIT_TITLES[$log->action] ?? 'Buyurtma o\'zgardi',
+                'title' => __(self::EDIT_TITLES[$log->action] ?? "Buyurtma o'zgardi"),
                 'lines' => $this->lines($log),
                 'actor' => $this->actor($log->actor?->name, $log->actor_type),
                 'reason' => filled($log->reason) ? (string) $log->reason : null,
@@ -83,7 +83,7 @@ class OrderHistory
             $entries->push([
                 'at' => Carbon::instance($order->collected_at),
                 'kind' => 'money',
-                'title' => 'Kuryer pul oldi',
+                'title' => __('Kuryer pul oldi'),
                 'lines' => [(string) $order->collected_amount],
                 'actor' => null,
                 'reason' => null,
@@ -94,7 +94,7 @@ class OrderHistory
             $entries->push([
                 'at' => Carbon::instance($order->confirmed_at),
                 'kind' => 'money',
-                'title' => 'Kassir summani tasdiqladi',
+                'title' => __('Kassir summani tasdiqladi'),
                 'lines' => [],
                 'actor' => $order->confirmedBy?->name,
                 'reason' => null,
@@ -144,7 +144,7 @@ class OrderHistory
 
         foreach ($fields as $column => $change) {
             $change = (array) $change;
-            $lines[] = (self::FIELDS[$column] ?? (string) $column).': '.$this->text($change['from'] ?? null).' → '.$this->text($change['to'] ?? null);
+            $lines[] = __(self::FIELDS[$column] ?? (string) $column).': '.$this->text($change['from'] ?? null).' → '.$this->text($change['to'] ?? null);
         }
 
         return $lines;
@@ -157,7 +157,7 @@ class OrderHistory
 
     private function actor(?string $name, ?string $type): ?string
     {
-        $label = self::ACTORS[(string) $type] ?? null;
+        $label = isset(self::ACTORS[(string) $type]) ? __(self::ACTORS[(string) $type]) : null;
 
         return match (true) {
             $name !== null && $label !== null => $name.' ('.$label.')',

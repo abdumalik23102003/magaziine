@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Models\User;
 use App\Support\Help;
 use App\Support\Settings;
@@ -15,9 +16,11 @@ use Filament\Support\Icons\Heroicon;
 /** Sozlamalar: butun sayt, admin panel, Mini App, bot va API uchun umumiy interfeys tili. Faqat admin. */
 class SiteSettings extends Page
 {
+    use TranslatesPageLabels;
+
     protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedCog6Tooth;
 
-    protected static ?string $navigationLabel = 'Sozlamalar';
+    protected static ?string $navigationLabel = 'Standart til';
 
     protected static ?string $title = 'Sozlamalar';
 
@@ -49,7 +52,7 @@ class SiteSettings extends Page
             ->components([
                 Help::field(
                     Select::make('locale')
-                        ->label('Interfeys tili')
+                        ->label(__('Standart interfeys tili (foydalanuvchi o\'zi tanlamagan bo\'lsa)'))
                         ->options(['uz' => "O'zbekcha", 'ru' => 'Русский', 'en' => 'English'])
                         ->required()
                         ->native(false),
@@ -61,7 +64,7 @@ class SiteSettings extends Page
     protected function getHeaderActions(): array
     {
         return [
-            Action::make('save')->label('Saqlash')->action('save'),
+            Action::make('save')->label(__('Saqlash'))->action('save'),
         ];
     }
 
@@ -74,6 +77,6 @@ class SiteSettings extends Page
 
         Settings::set(Settings::LOCALE, $locale);
 
-        Notification::make()->title('Saqlandi')->success()->send();
+        Notification::make()->title(__('Saqlandi'))->success()->send();
     }
 }

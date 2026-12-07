@@ -31,9 +31,9 @@
                 <input type="hidden" name="variant_id" value="{{ $variant->id }}">
                 <input type="hidden" name="quantity" value="1">
                 @if ((float) $variant->stock >= 1)
-                    <button type="submit" class="btn btn-icon" aria-label="Add {{ $product->name }} to cart"><i class="bi bi-plus-lg"></i></button>
+                    <button type="submit" class="btn btn-icon" aria-label="{{ __('Add :name to cart', ['name' => $product->name]) }}"><i class="bi bi-plus-lg"></i></button>
                 @else
-                    <button type="button" class="btn btn-ghost btn-small" disabled>Sold out</button>
+                    <button type="button" class="btn btn-ghost btn-small" disabled>{{ __('Sold out') }}</button>
                 @endif
             </form>
         </div>

@@ -37,10 +37,10 @@ class HeaderActionsTest extends TestCase
         $response = $this->get('/')->assertOk();
 
         $response->assertSee('id="location-btn"', false);
-        $response->assertSee('Select location');
+        $response->assertSee(__('Select location'));
         $response->assertSee('id="hotline-btn"', false);
         $response->assertSee('id="cursor-toggle"', false);
-        $response->assertSee('ION CURSOR ENGINE ONLINE');
+        $response->assertSee(__('site.nav.cursor_on'));
         $response->assertSee('href="'.route('profile').'"', false);
         $response->assertSee('<a href="'.route('catalog.index').'" class="water-ripple-target neon-glow-btn', false);
         $response->assertSee('href="'.route('catalog.index', ['discounted' => 1]).'"', false);
@@ -93,7 +93,7 @@ class HeaderActionsTest extends TestCase
             ->assertStatus(422)
             ->assertJsonStructure(['message']);
 
-        $this->get('/')->assertSee('Select location');
+        $this->get('/')->assertSee(__('Select location'));
     }
 
     public function test_location_endpoint_is_throttled(): void

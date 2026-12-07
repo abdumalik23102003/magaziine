@@ -163,7 +163,7 @@ class CourierController extends ApiController
     {
         $courier = $request->user()->courier()->first();
 
-        abort_unless($courier !== null && CourierState::isActive($courier), 403, 'This account is not an active courier.');
+        abort_unless($courier !== null && CourierState::isActive($courier), 403, __('This account is not an active courier.'));
 
         return $courier;
     }

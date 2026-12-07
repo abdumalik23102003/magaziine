@@ -5,6 +5,7 @@ namespace App\Filament\Partner\Resources\Products\Tables;
 use App\Enums\ApprovalStatus;
 use App\Filament\Resources\Products\Actions\ProductActions;
 use App\Models\Product;
+use App\Support\MediaPaths;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
@@ -19,28 +20,29 @@ class ProductsTable
         return $table
             ->columns([
                 ImageColumn::make('mainImage.url')
-                    ->label('Image')
+                    ->state(fn (Product $record): ?string => MediaPaths::absoluteUrl($record->mainImage?->url))
+                    ->label(__('Image'))
                     ->square(),
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('brand.name')
-                    ->label('Brand'),
+                    ->label(__('Brand')),
                 TextColumn::make('approval_status')
-                    ->label('Moderation')
+                    ->label(__('Moderation'))
                     ->badge()
                     ->tooltip(fn (Product $record): ?string => $record->rejection_reason),
                 TextColumn::make('variants_count')
                     ->counts('variants')
-                    ->label('Variants'),
+                    ->label(__('Variants')),
                 IconColumn::make('is_active')
-                    ->label('Active')
+                    ->label(__('Active'))
                     ->boolean(),
             ])
             ->defaultSort('id', 'desc')
             ->filters([
                 SelectFilter::make('approval_status')
-                    ->label('Moderation')
+                    ->label(__('Moderation'))
                     ->options(ApprovalStatus::class),
             ])
             ->recordActions([

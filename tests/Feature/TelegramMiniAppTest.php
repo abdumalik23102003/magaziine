@@ -9,6 +9,7 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\User;
+use App\Support\Settings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
@@ -25,6 +26,8 @@ class TelegramMiniAppTest extends TestCase
     {
         parent::setUp();
 
+        // Mini App matnlari inglizcha tekshiriladi: saytning standart tili shu testlarda en.
+        Settings::set(Settings::LOCALE, 'en');
         $this->user = User::factory()->create(['name' => 'Mini Buyer']);
         $this->user->forceFill(['telegram_id' => 556])->save();
     }

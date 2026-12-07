@@ -26,11 +26,11 @@ final class ApiError
     {
         return match (true) {
             $e instanceof ValidationException => self::json(422, 'validation_failed', $e->getMessage(), $e->errors()),
-            $e instanceof AuthenticationException => self::json(401, 'unauthenticated', 'Authentication is required.'),
-            $e instanceof AuthorizationException => self::json(403, 'forbidden', $e->getMessage() ?: 'This action is not allowed.'),
-            $e instanceof ModelNotFoundException => self::json(404, 'not_found', 'Resource not found.'),
+            $e instanceof AuthenticationException => self::json(401, 'unauthenticated', __('Authentication is required.')),
+            $e instanceof AuthorizationException => self::json(403, 'forbidden', $e->getMessage() ?: __('This action is not allowed.')),
+            $e instanceof ModelNotFoundException => self::json(404, 'not_found', __('Resource not found.')),
             $e instanceof HttpExceptionInterface => self::http($e),
-            default => self::json(500, 'server_error', config('app.debug') ? $e->getMessage() : 'Something went wrong.'),
+            default => self::json(500, 'server_error', config('app.debug') ? $e->getMessage() : __('Something went wrong.')),
         };
     }
 
@@ -43,7 +43,7 @@ final class ApiError
             429 => 'too_many_requests',
             default => 'http_error',
         };
-        $message = $e->getMessage() !== '' ? $e->getMessage() : ($status === 404 ? 'Resource not found.' : 'Request failed.');
+        $message = $e->getMessage() !== '' ? $e->getMessage() : ($status === 404 ? __('Resource not found.') : __('Request failed.'));
 
         return self::json($status, $code, $message, null, $e->getHeaders());
     }

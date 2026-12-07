@@ -16,7 +16,7 @@ class ProductActions
     public static function submit(): Action
     {
         return Action::make('submit')
-            ->label('Resubmit for review')
+            ->label(__('Resubmit for review'))
             ->icon('heroicon-o-paper-airplane')
             ->color('info')
             ->requiresConfirmation()
@@ -28,7 +28,7 @@ class ProductActions
     public static function approve(): Action
     {
         return Action::make('approve')
-            ->label('Approve')
+            ->label(__('Approve'))
             ->icon('heroicon-o-check-circle')
             ->color('success')
             ->requiresConfirmation()
@@ -39,12 +39,12 @@ class ProductActions
     public static function reject(): Action
     {
         return Action::make('reject')
-            ->label('Reject')
+            ->label(__('Reject'))
             ->icon('heroicon-o-x-circle')
             ->color('danger')
             ->schema([
                 Textarea::make('reason')
-                    ->label('Reason (the partner will see this)')
+                    ->label(__('Reason (the partner will see this)'))
                     ->required()
                     ->maxLength(1000)
                     ->rows(4),
@@ -65,11 +65,11 @@ class ProductActions
         try {
             $transition();
         } catch (DomainException $e) {
-            Notification::make()->title($e->getMessage())->danger()->send();
+            Notification::make()->title(__($e->getMessage()))->danger()->send();
 
             return;
         }
 
-        Notification::make()->title($success)->success()->send();
+        Notification::make()->title(__($success))->success()->send();
     }
 }

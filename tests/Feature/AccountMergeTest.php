@@ -242,7 +242,7 @@ class AccountMergeTest extends TestCase
         // Kod isbotladi, lekin tasdiqlanmaguncha hech narsa birlashmaydi.
         $this->assertModelExists($placeholder);
         $this->assertModelExists($owner);
-        $this->actingAs($placeholder)->get('/profile/email/merge')->assertOk()->assertSee('Merge');
+        $this->actingAs($placeholder)->get('/profile/email/merge')->assertOk()->assertSee(__('account.merge.submit'));
 
         $this->actingAs($placeholder)->post('/profile/email/merge')->assertRedirect(route('profile'));
 

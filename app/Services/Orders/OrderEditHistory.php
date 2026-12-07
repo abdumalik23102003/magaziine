@@ -52,6 +52,6 @@ class OrderEditHistory
             }
         }
 
-        return is_string($row['field'] ?? null) && $row['field'] !== '' ? 'Changed: '.$row['field'] : 'Order changed';
+        return is_string($row['field'] ?? null) && $row['field'] !== '' ? __('Changed: :field', ['field' => $row['field']]) : __('Order changed');
     }
 }

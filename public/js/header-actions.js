@@ -31,7 +31,7 @@
       const data = await window.FoodMart.api('POST', url, body);
       if (label) label.textContent = data.name;
       write(data.name);
-      toast((body ? 'Location updated: ' : 'Approximate location: ') + data.name);
+      toast(window.FM_t(body ? 'location_updated' : 'location_approximate', { name: data.name }));
     }
 
     // Qurilma joylashuvni topa olmasa, shahar internet manzili (IP) bo'yicha aniqlanadi. Hech narsa so'ralmaydi.
@@ -77,7 +77,7 @@
       const event = new CustomEvent('support-chat:toggle', { detail: { handled: false } });
       window.dispatchEvent(event);
       if (!event.detail.handled) {
-        toast('Live chat opens soon. Call +998-90-188-6641 meanwhile.');
+        toast(window.FM_t('chat_soon'));
       }
     });
   }

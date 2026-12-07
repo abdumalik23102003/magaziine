@@ -2,11 +2,11 @@
 
 namespace App\Services\Couriers;
 
-use App\Services\Reporting\AuditLogger;
 use App\Enums\CourierVehicle;
 use App\Models\Courier;
 use App\Models\CourierInvite;
 use App\Models\User;
+use App\Services\Reporting\AuditLogger;
 use App\Services\Telegram\TelegramUrls;
 use App\Support\Staff;
 use Illuminate\Support\Facades\DB;
@@ -87,7 +87,7 @@ class CourierInviteService
                 ->first();
 
             if (! $invite || ! $invite->isUsable() || ! $this->creatorStillAllowed($invite)) {
-                throw ValidationException::withMessages(['invite' => 'This invite has expired or was already used.']);
+                throw ValidationException::withMessages(['invite' => __('This invite has expired or was already used.')]);
             }
 
             $courier = $this->couriers->add($user, $phone, $invite->creator, CourierVehicle::None, 0);

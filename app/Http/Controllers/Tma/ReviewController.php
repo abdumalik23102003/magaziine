@@ -29,7 +29,7 @@ class ReviewController extends Controller
             return back()->withErrors(['rating' => $e->getMessage()]);
         }
 
-        return back()->with('status', 'Thank you for your review!');
+        return back()->with('status', __('Thank you for your review!'));
     }
 
     public function destroy(Request $request, Comment $comment): RedirectResponse
@@ -38,6 +38,6 @@ class ReviewController extends Controller
 
         $this->comments->delete($comment);
 
-        return back()->with('status', 'Review deleted.');
+        return back()->with('status', __('Review deleted.'));
     }
 }

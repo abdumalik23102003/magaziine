@@ -15,11 +15,11 @@ class GeocodingException extends RuntimeException
 
     public static function busy(): self
     {
-        return new self('The address service is busy. Please try again in a moment.', true);
+        return new self(__('The address service is busy. Please try again in a moment.'), true);
     }
 
     public static function unavailable(?Throwable $previous = null): self
     {
-        return new self('The address service is temporarily unavailable.', false, $previous);
+        return new self(__('The address service is temporarily unavailable.'), false, $previous);
     }
 }

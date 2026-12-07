@@ -2,12 +2,16 @@
 
 namespace App\Filament\Resources\Orders\RelationManagers;
 
+use App\Filament\Concerns\TranslatesRelationLabels;
+use App\Support\Money;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
 class ItemsRelationManager extends RelationManager
 {
+    use TranslatesRelationLabels;
+
     protected static string $relationship = 'items';
 
     protected static ?string $title = 'Items';
@@ -22,9 +26,9 @@ class ItemsRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('product_name')
             ->columns([
-                TextColumn::make('product_name')->label('Product'),
-                TextColumn::make('variant_name')->label('Variant'),
-                TextColumn::make('price')->formatStateUsing(fn ($state): string => \App\Support\Money::display($state)),
+                TextColumn::make('product_name')->label(__('Product')),
+                TextColumn::make('variant_name')->label(__('Variant')),
+                TextColumn::make('price')->formatStateUsing(fn ($state): string => Money::display($state)),
                 TextColumn::make('quantity')->numeric(),
             ]);
     }

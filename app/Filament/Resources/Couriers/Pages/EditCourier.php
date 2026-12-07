@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Couriers\Pages;
 
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Filament\Resources\Couriers\CourierResource;
 use App\Services\Couriers\CourierService;
 use Filament\Notifications\Notification;
@@ -11,6 +12,8 @@ use Illuminate\Validation\ValidationException;
 
 class EditCourier extends EditRecord
 {
+    use TranslatesPageLabels;
+
     protected static string $resource = CourierResource::class;
 
     /** Saqlash servis orqali: lock va audit bilan. */
@@ -19,7 +22,7 @@ class EditCourier extends EditRecord
         try {
             return app(CourierService::class)->update($record, $data, auth()->user());
         } catch (ValidationException $e) {
-            Notification::make()->danger()->title((string) collect($e->errors())->flatten()->first())->send();
+            Notification::make()->danger()->title(__((string) collect($e->errors())->flatten()->first()))->send();
             $this->halt();
         }
 

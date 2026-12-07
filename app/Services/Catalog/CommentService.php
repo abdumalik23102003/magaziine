@@ -24,7 +24,7 @@ class CommentService
 
         if ($parentId !== null) {
             if (! $item->comments()->whereKey($parentId)->exists()) {
-                throw new DomainException('The comment you are replying to no longer exists.');
+                throw new DomainException(__('The comment you are replying to no longer exists.'));
             }
 
             // Baho faqat asosiy izohga beriladi, javobga emas.
@@ -32,16 +32,16 @@ class CommentService
         }
 
         if ($body === '' && ($rating === null || $parentId !== null)) {
-            throw new DomainException('Write a few words first.');
+            throw new DomainException(__('Write a few words first.'));
         }
 
         if ($rating !== null) {
             if ($rating < 1 || $rating > 5) {
-                throw new DomainException('Rating must be between 1 and 5.');
+                throw new DomainException(__('Rating must be between 1 and 5.'));
             }
 
             if ($this->hasRated($user, $item)) {
-                throw new DomainException('You have already rated this.');
+                throw new DomainException(__('You have already rated this.'));
             }
         }
 

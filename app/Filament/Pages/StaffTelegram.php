@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Models\User;
 use App\Services\Accounts\StaffTelegramService;
 use Filament\Actions\Action;
@@ -13,6 +14,8 @@ use Livewire\Attributes\Computed;
 /** Xodim o'z Telegramini ulaydi: botda xodim menyusi shu Telegram uchun ochiladi. */
 class StaffTelegram extends Page
 {
+    use TranslatesPageLabels;
+
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-paper-airplane';
 
     protected static ?string $navigationLabel = 'Telegramni ulash';
@@ -43,7 +46,7 @@ class StaffTelegram extends Page
     {
         return [
             Action::make('connect')
-                ->label('Kod yaratish')
+                ->label(__('Kod yaratish'))
                 ->icon('heroicon-o-link')
                 ->action(function (): void {
                     abort_unless(static::canAccess(), 403);
@@ -51,7 +54,7 @@ class StaffTelegram extends Page
                     try {
                         $issued = app(StaffTelegramService::class)->issue(auth()->user());
                     } catch (ValidationException $e) {
-                        Notification::make()->title((string) collect($e->errors())->flatten()->first())->danger()->send();
+                        Notification::make()->title(__((string) collect($e->errors())->flatten()->first()))->danger()->send();
 
                         return;
                     }
@@ -59,7 +62,7 @@ class StaffTelegram extends Page
                     $this->link = $issued['url'] ?? ('/staff '.$issued['token']);
                 }),
             Action::make('disconnect')
-                ->label('Telegramni uzish')
+                ->label(__('Telegramni uzish'))
                 ->icon('heroicon-o-x-circle')
                 ->color('danger')
                 ->requiresConfirmation()
@@ -71,7 +74,7 @@ class StaffTelegram extends Page
                     $this->link = null;
                     unset($this->staff);
 
-                    Notification::make()->title('Telegram uzildi')->success()->send();
+                    Notification::make()->title(__('Telegram uzildi'))->success()->send();
                 }),
         ];
     }

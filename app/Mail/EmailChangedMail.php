@@ -13,7 +13,7 @@ class EmailChangedMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Your '.config('app.name').' email was changed');
+        return new Envelope(subject: __('account.mail.changed_subject', ['app' => config('app.name')]));
     }
 
     public function content(): Content

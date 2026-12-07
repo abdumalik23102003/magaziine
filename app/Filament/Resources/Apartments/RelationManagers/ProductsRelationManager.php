@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Apartments\RelationManagers;
 
+use App\Filament\Concerns\TranslatesRelationLabels;
 use App\Models\Apartment;
 use App\Models\Product;
 use App\Services\Apartments\ApartmentProductImporter;
@@ -29,6 +30,8 @@ use InvalidArgumentException;
 /** Nuqtadagi mahsulotlar: qoldiq (bo'sh = umumiy) va ixtiyoriy narx (bo'sh = umumiy narx). Ko'p biriktirish, ommaviy tahrir, Excel import. */
 class ProductsRelationManager extends RelationManager
 {
+    use TranslatesRelationLabels;
+
     protected static string $relationship = 'products';
 
     protected static ?string $title = 'Mahsulotlar';
@@ -40,14 +43,14 @@ class ProductsRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('name')
             ->columns([
-                TextColumn::make('name')->label('Nomi')->searchable(),
-                TextColumn::make('pivot.stock')->label('Qoldiq')->placeholder('umumiy'),
-                TextColumn::make('pivot.price')->label('Narx')
-                    ->formatStateUsing(fn ($state): string => $state === null ? 'umumiy' : Money::display($state)),
+                TextColumn::make('name')->label(__('Nomi'))->searchable(),
+                TextColumn::make('pivot.stock')->label(__('Qoldiq'))->placeholder(__('umumiy')),
+                TextColumn::make('pivot.price')->label(__('Narx'))
+                    ->formatStateUsing(fn ($state): string => $state === null ? __('umumiy') : Money::display($state)),
             ])
             ->headerActions([
                 Help::action(AttachAction::make()
-                    ->label('Mahsulot biriktirish')
+                    ->label(__('Mahsulot biriktirish'))
                     ->multiple()
                     ->preloadRecordSelect()
                     ->recordSelectSearchColumns(['name'])
@@ -57,7 +60,7 @@ class ProductsRelationManager extends RelationManager
                         self::priceInput(),
                     ]), 'products.attach'),
                 Help::action(Action::make('attachAll')
-                    ->label('Hammasini qo\'shish')
+                    ->label(__('Hammasini qo\'shish'))
                     ->icon(Heroicon::OutlinedPlusCircle)
                     ->color('gray')
                     ->requiresConfirmation()
@@ -65,17 +68,17 @@ class ProductsRelationManager extends RelationManager
                         $apartment = $this->apartment();
                         $ids = Product::query()->active()->whereNotIn('id', $apartment->products()->pluck('products.id'))->pluck('id');
                         $apartment->products()->attach($ids->all());
-                        Notification::make()->title($ids->count().' ta mahsulot qo\'shildi')->success()->send();
+                        Notification::make()->title(__(":count ta mahsulot qo'shildi", ['count' => $ids->count()]))->success()->send();
                     }), 'products.attach_all'),
                 Help::action(Action::make('import')
-                    ->label('Excel/CSV yuklash')
+                    ->label(__('Excel/CSV yuklash'))
                     ->icon(Heroicon::OutlinedArrowUpTray)
                     ->color('gray')
-                    ->modalHeading('Mahsulotlarni fayldan yuklash')
-                    ->modalSubmitActionLabel('Yuklash')
+                    ->modalHeading(__('Mahsulotlarni fayldan yuklash'))
+                    ->modalSubmitActionLabel(__('Yuklash'))
                     ->schema([
                         FileUpload::make('file')
-                            ->label('Fayl (.xlsx yoki .csv)')
+                            ->label(__('Fayl (.xlsx yoki .csv)'))
                             ->disk('local')->directory('imports')
                             ->acceptedFileTypes([
                                 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -87,7 +90,7 @@ class ProductsRelationManager extends RelationManager
                     ])
                     ->action(fn (array $data) => $this->runImport((string) $data['file'])), 'products.import'),
                 Help::action(Action::make('template')
-                    ->label('Namuna fayl')
+                    ->label(__('Namuna fayl'))
                     ->icon(Heroicon::OutlinedArrowDownTray)
                     ->color('gray')
                     ->action(fn () => response()->streamDownload(
@@ -97,7 +100,7 @@ class ProductsRelationManager extends RelationManager
             ])
             ->recordActions([
                 Action::make('editPivot')
-                    ->label('Qoldiq va narx')
+                    ->label(__('Qoldiq va narx'))
                     ->icon(Heroicon::OutlinedPencilSquare)
                     ->fillForm(fn (Product $record): array => ['stock' => $record->pivot->stock, 'price' => $record->pivot->price])
                     ->schema([self::stockInput(), self::priceInput()])
@@ -109,14 +112,14 @@ class ProductsRelationManager extends RelationManager
             ->toolbarActions([
                 BulkActionGroup::make([
                     Help::action(BulkAction::make('bulkEdit')
-                        ->label('Qoldiq/narxni o\'zgartirish')
+                        ->label(__('Qoldiq/narxni o\'zgartirish'))
                         ->icon(Heroicon::OutlinedPencilSquare)
                         ->schema([self::stockInput(), self::priceInput()])
                         ->action(function (Collection $records, array $data): void {
                             $values = array_filter(self::pivot($data), fn ($v) => $v !== null);
 
                             if ($values === []) {
-                                Notification::make()->title('Qoldiq yoki narx kiriting')->warning()->send();
+                                Notification::make()->title(__('Qoldiq yoki narx kiriting'))->warning()->send();
 
                                 return;
                             }
@@ -125,7 +128,7 @@ class ProductsRelationManager extends RelationManager
                                 $this->apartment()->products()->updateExistingPivot($record->id, $values);
                             }
 
-                            Notification::make()->title($records->count().' ta mahsulot yangilandi')->success()->send();
+                            Notification::make()->title(__(':count ta mahsulot yangilandi', ['count' => $records->count()]))->success()->send();
                         })->deselectRecordsAfterCompletion(), 'products.bulk_edit'),
                     DetachBulkAction::make(),
                 ]),
@@ -148,7 +151,7 @@ class ProductsRelationManager extends RelationManager
             $rows = SpreadsheetReader::read($path, pathinfo($file, PATHINFO_EXTENSION));
             $result = app(ApartmentProductImporter::class)->import($this->apartment(), $rows);
         } catch (InvalidArgumentException $e) {
-            Notification::make()->title($e->getMessage())->danger()->send();
+            Notification::make()->title(__($e->getMessage()))->danger()->send();
 
             return;
         } finally {
@@ -158,7 +161,7 @@ class ProductsRelationManager extends RelationManager
         $errors = count($result['errors']);
 
         Notification::make()
-            ->title("Qo'shildi: {$result['added']}, yangilandi: {$result['updated']}, xato: {$errors}")
+            ->title(__("Qo'shildi: :added, yangilandi: :updated, xato: :errors", ['added' => $result['added'], 'updated' => $result['updated'], 'errors' => $errors]))
             ->body($errors ? implode("\n", array_slice($result['errors'], 0, 10)).($errors > 10 ? "\n..." : '') : null)
             ->color($errors ? 'warning' : 'success')
             ->persistent($errors > 0)
@@ -167,12 +170,12 @@ class ProductsRelationManager extends RelationManager
 
     private static function stockInput(): TextInput
     {
-        return Help::field(TextInput::make('stock')->label('Qoldiq')->numeric()->integer()->minValue(0), 'products.stock');
+        return Help::field(TextInput::make('stock')->label(__('Qoldiq'))->numeric()->integer()->minValue(0), 'products.stock');
     }
 
     private static function priceInput(): TextInput
     {
-        return Help::field(TextInput::make('price')->label('Narx')->numeric()->minValue(0)->suffix(Money::suffix()), 'products.price');
+        return Help::field(TextInput::make('price')->label(__('Narx'))->numeric()->minValue(0)->suffix(Money::suffix()), 'products.price');
     }
 
     /**

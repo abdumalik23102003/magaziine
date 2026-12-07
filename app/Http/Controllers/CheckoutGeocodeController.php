@@ -23,7 +23,7 @@ class CheckoutGeocodeController extends Controller
         }
 
         if ($address === null) {
-            return response()->json(['message' => 'We could not find an address for this spot. Move the pin or fill in the fields manually.'], 404);
+            return response()->json(['message' => __('We could not find an address for this spot. Move the pin or fill in the fields manually.')], 404);
         }
 
         return response()->json(['address' => $address->toArray()]);

@@ -18,10 +18,10 @@ class UnitsTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('short_name')
-                    ->label('Short'),
+                    ->label(__('Short')),
                 TextColumn::make('products_count')
                     ->counts('products')
-                    ->label('Products')
+                    ->label(__('Products'))
                     ->sortable(),
             ])
             ->defaultSort('name')

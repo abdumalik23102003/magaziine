@@ -22,19 +22,19 @@ trait ManagesCourierMoney
     public function handoverAction(): Action
     {
         return Action::make('handover')
-            ->label('Kassaga topshirdi')
+            ->label(__('Kassaga topshirdi'))
             ->icon('heroicon-o-arrow-down-tray')
             ->color('success')
-            ->modalHeading(fn (array $arguments): string => 'Naqd topshirildi: '.$this->courierName($arguments))
-            ->modalDescription('Kuryer kassaga topshirgan summani kiriting. Qarz shu summaga kamayadi.')
+            ->modalHeading(fn (array $arguments): string => __('Naqd topshirildi: :name', ['name' => $this->courierName($arguments)]))
+            ->modalDescription(__('Kuryer kassaga topshirgan summani kiriting. Qarz shu summaga kamayadi.'))
             ->fillForm(function (array $arguments): array {
                 $debt = app(CourierLedger::class)->cashDebt($this->courierFrom($arguments));
 
                 return ['amount' => (float) $debt > 0 ? $debt : null];
             })
             ->schema([
-                TextInput::make('amount')->label('Topshirilgan summa')->numeric()->minValue(0.01)->required(),
-                TextInput::make('note')->label('Izoh')->maxLength(200),
+                TextInput::make('amount')->label(__('Topshirilgan summa'))->numeric()->minValue(0.01)->required(),
+                TextInput::make('note')->label(__('Izoh'))->maxLength(200),
             ])
             ->action(function (array $arguments, array $data): void {
                 abort_unless($this->canHandle(), 403);
@@ -49,17 +49,17 @@ trait ManagesCourierMoney
     public function settleAction(): Action
     {
         return Action::make('settle')
-            ->label('Smenani qabul qilish')
+            ->label(__('Smenani qabul qilish'))
             ->icon('heroicon-o-clipboard-document-check')
             ->color('primary')
-            ->modalHeading('Smenani qabul qilish')
-            ->modalDescription("Kuryer topshirgan naqdni kiriting. Yig'ilgandan kam bo'lsa farq sababini yozing: farq kuryer qarzida qoladi.")
+            ->modalHeading(__('Smenani qabul qilish'))
+            ->modalDescription(__("Kuryer topshirgan naqdni kiriting. Yig'ilgandan kam bo'lsa farq sababini yozing: farq kuryer qarzida qoladi."))
             ->fillForm(fn (array $arguments): array => [
                 'amount' => (string) CourierShift::query()->whereKey((int) ($arguments['shift'] ?? 0))->value('cash_collected'),
             ])
             ->schema([
-                TextInput::make('amount')->label('Topshirilgan summa')->numeric()->minValue(0)->required(),
-                TextInput::make('note')->label('Farq sababi / izoh')->maxLength(200),
+                TextInput::make('amount')->label(__('Topshirilgan summa'))->numeric()->minValue(0)->required(),
+                TextInput::make('note')->label(__('Farq sababi / izoh'))->maxLength(200),
             ])
             ->action(function (array $arguments, array $data): void {
                 abort_unless($this->canHandle(), 403);
@@ -97,11 +97,11 @@ trait ManagesCourierMoney
         $signed = $type === Type::Adjustment;
 
         return Action::make($name)
-            ->label($label)
+            ->label(__($label))
             ->icon($icon)
             ->color($color)
-            ->modalHeading(fn (array $arguments): string => $label.': '.$this->courierName($arguments))
-            ->modalDescription($signed ? 'Musbat summa qarzni oshiradi, manfiy kamaytiradi.' : null)
+            ->modalHeading(fn (array $arguments): string => __($label).': '.$this->courierName($arguments))
+            ->modalDescription($signed ? __('Musbat summa qarzni oshiradi, manfiy kamaytiradi.') : null)
             ->fillForm(function (array $arguments) use ($type): array {
                 if ($type !== Type::Payout) {
                     return [];
@@ -113,16 +113,16 @@ trait ManagesCourierMoney
             })
             ->schema([
                 $signed
-                    ? TextInput::make('amount')->label('Summa (+/-)')->numeric()->required()
-                    : TextInput::make('amount')->label('Summa')->numeric()->minValue(0.01)->required(),
-                TextInput::make('note')->label('Sabab')->required()->maxLength(200),
+                    ? TextInput::make('amount')->label(__('Summa (+/-)'))->numeric()->required()
+                    : TextInput::make('amount')->label(__('Summa'))->numeric()->minValue(0.01)->required(),
+                TextInput::make('note')->label(__('Sabab'))->required()->maxLength(200),
             ])
             ->action(function (array $arguments, array $data) use ($type, $label): void {
                 abort_unless(Staff::isAdmin(auth()->user()) && auth()->user()->is_active, 403);
 
                 $this->runMoney(
                     fn () => app(CourierLedger::class)->record($this->courierFrom($arguments), $type, (string) $data['amount'], $data['note'] ?? null, auth()->user()),
-                    $label.' yozildi',
+                    __(':label yozildi', ['label' => __($label)]),
                 );
             });
     }
@@ -153,7 +153,7 @@ trait ManagesCourierMoney
         try {
             $callback();
         } catch (ValidationException $e) {
-            Notification::make()->title((string) collect($e->errors())->flatten()->first())->danger()->send();
+            Notification::make()->title(__((string) collect($e->errors())->flatten()->first()))->danger()->send();
 
             return;
         }
@@ -162,6 +162,6 @@ trait ManagesCourierMoney
             $this->afterMoney();
         }
 
-        Notification::make()->title($success)->success()->send();
+        Notification::make()->title(__($success))->success()->send();
     }
 }

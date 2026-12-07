@@ -36,7 +36,7 @@ class CommentController extends Controller
 
         $this->comments->delete($comment);
 
-        return back()->with('status', 'Comment deleted.');
+        return back()->with('status', __('flash.comment.deleted'));
     }
 
     private function store(Request $request, Model $item, string $url): RedirectResponse
@@ -63,6 +63,6 @@ class CommentController extends Controller
             throw ValidationException::withMessages(['body' => $e->getMessage()])->redirectTo($url.'#discussion');
         }
 
-        return redirect()->to($url.'#comment-'.$comment->id)->with('status', 'Thank you, your comment was posted.');
+        return redirect()->to($url.'#comment-'.$comment->id)->with('status', __('flash.comment.posted'));
     }
 }

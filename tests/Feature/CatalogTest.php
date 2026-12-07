@@ -67,7 +67,7 @@ class CatalogTest extends TestCase
 
         $this->get('/catalog?q=zzzz')
             ->assertOk()
-            ->assertSee('Nothing found');
+            ->assertSee(__('shop.catalog.nothing_found'));
     }
 
     public function test_category_page_includes_child_categories_and_breadcrumbs(): void

@@ -11,45 +11,45 @@
 </span>
 </a>
 <p class="text-sm text-text-muted leading-relaxed max-w-sm mb-6">
-            Your neighborhood organic grocer engineered for peak freshness. Delivering certified regenerative farm harvest, artisan sourdough, and high-nutrition pantry staples.
+            {{ __('site.footer.about') }}
           </p>
 <div class="flex items-center gap-3 text-sm text-text-muted">
 <span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
-<span class="font-mono text-xs text-text-crisp">Cold-chain certified &amp; carbon-neutral logistics</span>
+<span class="font-mono text-xs text-text-crisp">{{ __('site.footer.logistics') }}</span>
 </div>
 </div>
 <div class="lg:col-span-2">
-<h5 class="font-display font-bold text-sm uppercase tracking-wider text-text-crisp mb-4">Shop</h5>
+<h5 class="font-display font-bold text-sm uppercase tracking-wider text-text-crisp mb-4">{{ __('site.footer.shop') }}</h5>
 <ul class="space-y-2.5 text-sm text-text-muted font-medium">
 @foreach ($navCategories as $navCategory)
 <li><a class="hover:text-primary transition-colors" href="{{ route('catalog.category', $navCategory->slug) }}">{{ $navCategory->name }}</a></li>
 @endforeach
-<li><a class="hover:text-primary transition-colors" href="{{ route('catalog.index', ['discounted' => 1]) }}">Special Deals %</a></li>
+<li><a class="hover:text-primary transition-colors" href="{{ route('catalog.index', ['discounted' => 1]) }}">{{ __('site.nav.deals') }}</a></li>
 </ul>
 </div>
 <div class="lg:col-span-2">
-<h5 class="font-display font-bold text-sm uppercase tracking-wider text-text-crisp mb-4">Support</h5>
+<h5 class="font-display font-bold text-sm uppercase tracking-wider text-text-crisp mb-4">{{ __('site.footer.support') }}</h5>
 <ul class="space-y-2.5 text-sm text-text-muted font-medium">
-<li><a class="hover:text-primary transition-colors" href="{{ route('blog.index') }}">Journal</a></li>
-<li><a class="hover:text-primary transition-colors" href="{{ route('profile') }}">Track Order</a></li>
-<li><a class="hover:text-primary transition-colors" href="{{ route('pages.show', 'refund-policy') }}">Refund Policy</a></li>
-<li><a class="hover:text-primary transition-colors" href="{{ route('pages.show', 'delivery-area') }}">Delivery Area</a></li>
-<li><a class="hover:text-primary transition-colors" href="tel:+998901886641">Contact Support</a></li>
+<li><a class="hover:text-primary transition-colors" href="{{ route('blog.index') }}">{{ __('site.footer.journal') }}</a></li>
+<li><a class="hover:text-primary transition-colors" href="{{ route('profile') }}">{{ __('site.footer.track_order') }}</a></li>
+<li><a class="hover:text-primary transition-colors" href="{{ route('pages.show', 'refund-policy') }}">{{ __('site.footer.refund_policy') }}</a></li>
+<li><a class="hover:text-primary transition-colors" href="{{ route('pages.show', 'delivery-area') }}">{{ __('site.footer.delivery_area') }}</a></li>
+<li><a class="hover:text-primary transition-colors" href="tel:+998901886641">{{ __('site.footer.contact') }}</a></li>
 </ul>
 </div>
 <div class="lg:col-span-3">
-<h5 class="font-display font-bold text-sm uppercase tracking-wider text-text-crisp mb-4">Need help?</h5>
-<p class="text-xs text-text-muted mb-4 leading-relaxed">Questions about an order or delivery? Our team is one message away.</p>
+<h5 class="font-display font-bold text-sm uppercase tracking-wider text-text-crisp mb-4">{{ __('site.footer.need_help') }}</h5>
+<p class="text-xs text-text-muted mb-4 leading-relaxed">{{ __('site.footer.help_text') }}</p>
 <a class="block text-sm font-display font-semibold text-text-crisp hover:text-primary transition-colors mb-3" href="tel:+998901886641">+998-90-188-6641</a>
-<button type="button" onclick="window.dispatchEvent(new CustomEvent('support-chat:toggle', { detail: { handled: false } }))" class="water-ripple-target px-6 py-2.5 rounded-xl bg-primary hover:bg-emerald-400 text-surface-obsidian font-display font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">Open live chat</button>
+<button type="button" onclick="window.dispatchEvent(new CustomEvent('support-chat:toggle', { detail: { handled: false } }))" class="water-ripple-target px-6 py-2.5 rounded-xl bg-primary hover:bg-emerald-400 text-surface-obsidian font-display font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">{{ __('site.footer.open_chat') }}</button>
 </div>
 </div>
 <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono text-zinc-500">
-<div>© {{ date('Y') }} FoodMart. All rights reserved.</div>
+<div>{{ __('site.footer.rights', ['year' => date('Y')]) }}</div>
 <div class="flex items-center gap-6">
-<a class="hover:text-primary transition-colors" href="{{ route('pages.show', 'privacy-policy') }}">Privacy Policy</a>
-<a class="hover:text-primary transition-colors" href="{{ route('pages.show', 'terms-of-service') }}">Terms of Service</a>
-<a class="hover:text-primary transition-colors" href="{{ route('pages.show', 'security') }}">Security</a>
+<a class="hover:text-primary transition-colors" href="{{ route('pages.show', 'privacy-policy') }}">{{ __('site.footer.privacy') }}</a>
+<a class="hover:text-primary transition-colors" href="{{ route('pages.show', 'terms-of-service') }}">{{ __('site.footer.terms') }}</a>
+<a class="hover:text-primary transition-colors" href="{{ route('pages.show', 'security') }}">{{ __('site.footer.security') }}</a>
 </div>
 </div>
 </div>

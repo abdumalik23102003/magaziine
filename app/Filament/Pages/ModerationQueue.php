@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Services\Catalog\ModerationQueueService;
 use App\Support\Staff;
 use DomainException;
@@ -14,6 +15,8 @@ use Livewire\Attributes\Computed;
 
 class ModerationQueue extends Page
 {
+    use TranslatesPageLabels;
+
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-clipboard-document-check';
 
     protected static ?string $navigationLabel = 'Moderatsiya navbati';
@@ -80,22 +83,22 @@ class ModerationQueue extends Page
         try {
             $callback(app(ModerationQueueService::class), $selected['type'], $selected['id'], auth()->user());
         } catch (AuthorizationException|DomainException $e) {
-            Notification::make()->title($e->getMessage())->danger()->send();
+            Notification::make()->title(__($e->getMessage()))->danger()->send();
 
             return;
         } catch (ModelNotFoundException) {
-            Notification::make()->title('Element navbatda emas (boshqa moderator hal qilgan bo\'lishi mumkin).')->warning()->send();
+            Notification::make()->title(__('Element navbatda emas (boshqa moderator hal qilgan bo\'lishi mumkin).'))->warning()->send();
             $this->selectedKey = null;
             unset($this->items, $this->selected);
 
             return;
         } catch (ValidationException $e) {
-            Notification::make()->title(collect($e->errors())->flatten()->first())->danger()->send();
+            Notification::make()->title(__((string) collect($e->errors())->flatten()->first()))->danger()->send();
 
             return;
         }
 
-        Notification::make()->title($success)->success()->send();
+        Notification::make()->title(__($success))->success()->send();
         $this->selectedKey = null;
         $this->reason = '';
         unset($this->items, $this->selected);

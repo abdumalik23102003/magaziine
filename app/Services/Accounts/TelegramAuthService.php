@@ -30,7 +30,7 @@ class TelegramAuthService
 
         if ($token === '') {
             Log::warning('Telegram sign-in: TELEGRAM_BOT_TOKEN is not set.');
-            $this->fail('Telegram sign-in is not configured yet.');
+            $this->fail(__('Telegram sign-in is not configured yet.'));
         }
 
         $fields = $this->parse($initData);
@@ -42,19 +42,19 @@ class TelegramAuthService
         $secret = hash_hmac('sha256', $token, 'WebAppData', true);
 
         if ($hash === '' || ! hash_equals(hash_hmac('sha256', $check, $secret), $hash)) {
-            $this->fail('Telegram data could not be verified.');
+            $this->fail(__('Telegram data could not be verified.'));
         }
 
         $age = now()->getTimestamp() - (int) ($fields['auth_date'] ?? 0);
 
         if ($age > (int) config('telegram.init_data_max_age') || $age < -self::CLOCK_SKEW) {
-            $this->fail('Telegram session expired. Close the shop and open it again.');
+            $this->fail(__('Telegram session expired. Close the shop and open it again.'));
         }
 
         $user = json_decode($fields['user'] ?? '', true);
 
         if (! is_array($user) || ! is_int($user['id'] ?? null) || $user['id'] <= 0) {
-            $this->fail('Telegram data could not be verified.');
+            $this->fail(__('Telegram data could not be verified.'));
         }
 
         return $user;
@@ -73,30 +73,30 @@ class TelegramAuthService
 
         if ($token === '') {
             Log::warning('Telegram sign-in: TELEGRAM_BOT_TOKEN is not set.');
-            $this->fail('Telegram sign-in is not configured yet.');
+            $this->fail(__('Telegram sign-in is not configured yet.'));
         }
 
         if (! TelegramLoginWidget::isValid($query, $token)) {
-            $this->fail('Telegram data could not be verified.');
+            $this->fail(__('Telegram data could not be verified.'));
         }
 
         $age = now()->getTimestamp() - (int) ($query['auth_date'] ?? 0);
 
         if ($age > (int) config('telegram.widget_max_age') || $age < -self::CLOCK_SKEW) {
-            $this->fail('Telegram session expired. Please try again.');
+            $this->fail(__('Telegram session expired. Please try again.'));
         }
 
         $id = $query['id'] ?? '';
 
         if (! is_string($id) || ! ctype_digit($id) || (int) $id <= 0) {
-            $this->fail('Telegram data could not be verified.');
+            $this->fail(__('Telegram data could not be verified.'));
         }
 
         // Replay himoyasi: bir xil imzo (URL) ikkinchi marta qabul qilinmaydi.
         $ttl = max((int) config('telegram.widget_max_age'), 1) + self::CLOCK_SKEW + 60;
 
         if (! Cache::add('telegram-widget:'.$query['hash'], true, $ttl)) {
-            $this->fail('This Telegram sign-in link was already used. Please try again.');
+            $this->fail(__('This Telegram sign-in link was already used. Please try again.'));
         }
 
         return [
@@ -113,12 +113,12 @@ class TelegramAuthService
         $user = User::query()->where('telegram_id', $telegram['id'])->first() ?? $this->register($telegram);
 
         if (! $user->is_active) {
-            $this->fail('This account is disabled.');
+            $this->fail(__('This account is disabled.'));
         }
 
         // Parolsiz kirish faqat mijoz hisobiga: xodim va hamkor panellari Telegram orqali ochilmasin.
         if (! $user->hasRole(UserRole::Customer)) {
-            $this->fail('Staff accounts must sign in on the website.');
+            $this->fail(__('Staff accounts must sign in on the website.'));
         }
 
         $username = is_string($telegram['username'] ?? null) ? Str::limit($telegram['username'], 64, '') : null;

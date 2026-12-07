@@ -27,7 +27,7 @@ class PlaceholderCleanupTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('href="https://apps.example.test/foodmart"', false)
-            ->assertSee('title="Coming soon"', false)
+            ->assertSee('title="'.__('home.app.coming_soon').'"', false)
             ->assertDontSee('href="#"', false);
     }
 

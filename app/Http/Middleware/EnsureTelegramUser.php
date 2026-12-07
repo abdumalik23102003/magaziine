@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Qa;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -11,9 +12,9 @@ class EnsureTelegramUser
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if ($request->user()?->telegram_id === null && ! \App\Support\Qa::active($request)) {
+        if ($request->user()?->telegram_id === null && ! Qa::active($request)) {
             if ($request->expectsJson()) {
-                return response()->json(['message' => 'Open the shop from Telegram.'], 401);
+                return response()->json(['message' => __('Open the shop from Telegram.')], 401);
             }
 
             if ($request->isMethod('GET')) {

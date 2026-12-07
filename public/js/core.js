@@ -24,7 +24,7 @@
     try { data = await res.json(); } catch (e) { /* empty body */ }
 
     if (!res.ok) {
-      let message = data.message || 'Something went wrong. Please try again.';
+      let message = data.message || window.FM_t('error_generic');
       if (data.errors) {
         const first = Object.values(data.errors)[0];
         if (first && first[0]) message = first[0];
@@ -39,18 +39,18 @@
   // Brauzer joylashuvi: avval aniq usul, u ishlamasa taxminiy (Wi-Fi/tarmoq) usul bilan qayta urinadi.
   fm.locate = function (done, fail) {
     if (!window.isSecureContext) {
-      fail('Location works only on https:// or http://localhost. Open the site that way.');
+      fail(window.FM_t('geo_insecure'));
       return;
     }
     if (!navigator.geolocation) {
-      fail('Your browser does not support geolocation.');
+      fail(window.FM_t('geo_unsupported'));
       return;
     }
 
     const reasons = {
-      1: 'Location permission is blocked. Allow it for this site in your browser settings.',
-      2: 'Your device could not find its position. Turn on Location Services (macOS: System Settings, Privacy & Security, Location Services) and Wi-Fi.',
-      3: 'The location request timed out.',
+      1: window.FM_t('geo_denied'),
+      2: window.FM_t('geo_unavailable'),
+      3: window.FM_t('geo_timeout'),
     };
     const ask = (precise) => navigator.geolocation.getCurrentPosition(
       done,
@@ -60,7 +60,7 @@
           return;
         }
         console.error('Geolocation error:', err.code, err.message);
-        fail(reasons[err.code] || 'Could not get your location.', err.code);
+        fail(reasons[err.code] || window.FM_t('geo_failed'), err.code);
       },
       { enableHighAccuracy: precise, timeout: precise ? 8000 : 15000, maximumAge: precise ? 60000 : 600000 }
     );

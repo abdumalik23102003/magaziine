@@ -15,6 +15,11 @@ class SalesTrendChart extends ChartWidget
 
     protected ?string $heading = 'Kunlik sotuv';
 
+    public function getHeading(): ?string
+    {
+        return __('Kunlik sotuv');
+    }
+
     protected int|string|array $columnSpan = 'full';
 
     protected ?string $maxHeight = '300px';
@@ -38,8 +43,8 @@ class SalesTrendChart extends ChartWidget
         return [
             'labels' => $data['labels'],
             'datasets' => [
-                ['label' => 'Shu davr', 'data' => $data['current'], 'borderColor' => '#f59e0b', 'backgroundColor' => 'rgba(245,158,11,.15)', 'fill' => true, 'tension' => .3],
-                ['label' => "O'tgan davr", 'data' => $data['previous'], 'borderColor' => '#9ca3af', 'borderDash' => [5, 5], 'fill' => false, 'tension' => .3],
+                ['label' => __('Shu davr'), 'data' => $data['current'], 'borderColor' => '#f59e0b', 'backgroundColor' => 'rgba(245,158,11,.15)', 'fill' => true, 'tension' => .3],
+                ['label' => __("O'tgan davr"), 'data' => $data['previous'], 'borderColor' => '#9ca3af', 'borderDash' => [5, 5], 'fill' => false, 'tension' => .3],
             ],
         ];
     }

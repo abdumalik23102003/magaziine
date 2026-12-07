@@ -56,7 +56,7 @@ class AuthenticateApiToken
             return;
         }
 
-        abort_unless($isStaff, 403, 'Only staff can select an apartment.');
+        abort_unless($isStaff, 403, __('Only staff can select an apartment.'));
 
         if ($header === 'all') {
             $this->apartments->clear();
@@ -64,6 +64,6 @@ class AuthenticateApiToken
             return;
         }
 
-        abort_unless(ctype_digit($header) && $this->apartments->select($request->user(), (int) $header), 403, 'This apartment is not available to you.');
+        abort_unless(ctype_digit($header) && $this->apartments->select($request->user(), (int) $header), 403, __('This apartment is not available to you.'));
     }
 }

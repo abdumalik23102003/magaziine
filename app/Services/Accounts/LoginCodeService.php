@@ -42,7 +42,7 @@ class LoginCodeService
             // Tekshiruv va yaratish bitta qulf ostida: parallel so'rovlar pauza/soatlik limitni aylanib o'tolmasin.
             $row = Cache::lock('login-code:'.sha1($email), 10)->block(5, fn (): LoginCode => $this->createRow($email, $code, $ip));
         } catch (LockTimeoutException) {
-            throw ValidationException::withMessages(['email' => 'Please wait a moment and try again.']);
+            throw ValidationException::withMessages(['email' => __('Please wait a moment and try again.')]);
         }
 
         try {
@@ -51,7 +51,7 @@ class LoginCodeService
             report($e);
             $row->delete();
 
-            throw ValidationException::withMessages(['email' => 'We could not send the email right now. Please try again in a minute.']);
+            throw ValidationException::withMessages(['email' => __('We could not send the email right now. Please try again in a minute.')]);
         }
     }
 
@@ -70,7 +70,7 @@ class LoginCodeService
         $lastHour = LoginCode::query()->where('email', $email)->where('created_at', '>', now()->subHour())->count();
 
         if ($lastHour >= self::MAX_PER_HOUR) {
-            throw ValidationException::withMessages(['email' => 'Too many codes requested for this email. Please try again later.']);
+            throw ValidationException::withMessages(['email' => __('Too many codes requested for this email. Please try again later.')]);
         }
 
         return DB::transaction(function () use ($email, $code, $ip): LoginCode {

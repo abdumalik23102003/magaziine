@@ -83,7 +83,7 @@ class SocialAuthService
         // Faqat tasdiqlangan emailli hisobga bog'lanadi: tasdiqlanmagan hisob boshqa odam tomonidan oldindan ochilgan bo'lishi mumkin.
         if ($user->email_verified_at === null) {
             throw ValidationException::withMessages([
-                'auth' => 'An account with this email already exists and has not been verified. Please sign in with your password.',
+                'auth' => __('An account with this email already exists and has not been verified. Please sign in with your password.'),
             ]);
         }
 
@@ -130,7 +130,7 @@ class SocialAuthService
                 ->first();
 
             if ($account === null) {
-                throw ValidationException::withMessages(['auth' => 'Could not create your account. Please try again.']);
+                throw ValidationException::withMessages(['auth' => __('Could not create your account. Please try again.')]);
             }
 
             PasswordlessGuard::ensureAllowed($account->user);

@@ -20,10 +20,10 @@ class EnsureUserIsActive
             $request->session()->regenerateToken();
 
             if ($request->is('broadcasting/auth')) {
-                abort(403, 'This account is disabled.');
+                abort(403, __('This account is disabled.'));
             }
 
-            return redirect()->route('login')->withErrors(['email' => 'This account is disabled.']);
+            return redirect()->route('login')->withErrors(['email' => __('This account is disabled.')]);
         }
 
         return $next($request);

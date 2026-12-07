@@ -91,7 +91,7 @@ class CatalogController extends Controller
             'brand' => $brand,
             'search' => $search,
             'sort' => $sort,
-            'sorts' => ProductSorting::OPTIONS,
+            'sorts' => ProductSorting::labels(),
             'discounted' => $discounted,
             'breadcrumbs' => $this->breadcrumbs($category),
         ]);
@@ -100,8 +100,8 @@ class CatalogController extends Controller
     private function breadcrumbs(?Category $category): array
     {
         $crumbs = [
-            ['label' => 'Home', 'url' => route('home')],
-            ['label' => 'Catalog', 'url' => $category ? route('catalog.index') : null],
+            ['label' => __('site.crumb.home'), 'url' => route('home')],
+            ['label' => __('site.crumb.catalog'), 'url' => $category ? route('catalog.index') : null],
         ];
 
         if ($category) {

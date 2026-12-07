@@ -167,7 +167,7 @@ class PostTest extends TestCase
         $this->get('/brands/writer')
             ->assertOk()
             ->assertViewHas('posts', fn ($posts) => count($posts) === 3)
-            ->assertSee('Latest from '.$brand->name)
+            ->assertSee(__('shop.brands.latest_from', ['name' => $brand->name]))
             ->assertSee('Newest Story')
             ->assertSee('Third Story')
             ->assertDontSee('Oldest Story')
@@ -193,7 +193,7 @@ class PostTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('Fresh Reads')
+            ->assertSee(__('home.blog.title'))
             ->assertSee(route('blog.index'), false)
             ->assertViewHas('posts', fn ($posts) => count($posts) === 3 && $posts[0]['title'] === 'Home Story 4')
             ->assertDontSee('Home Story 1')

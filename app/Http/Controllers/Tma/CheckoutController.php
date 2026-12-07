@@ -17,7 +17,7 @@ class CheckoutController extends Controller
         $cart = $cartService->summary();
 
         if ($cart['items'] === []) {
-            return redirect()->route('tma.home')->with('status', 'Your cart is empty. Add something first.');
+            return redirect()->route('tma.home')->with('status', __('Your cart is empty. Add something first.'));
         }
 
         $freeFrom = Money::cents(config('shop.free_delivery_from'));

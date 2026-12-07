@@ -12,9 +12,9 @@ enum PaymentStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::Unpaid => 'Unpaid',
-            self::Collected => 'Collected by courier',
-            self::Confirmed => 'Confirmed at the cashier',
+            self::Unpaid => __('Unpaid'),
+            self::Collected => __('Collected by courier'),
+            self::Confirmed => __('Confirmed at the cashier'),
         };
     }
 }

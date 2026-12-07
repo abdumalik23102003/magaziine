@@ -21,10 +21,10 @@
         .apt-map-status { font-size: .75rem; opacity: .7; margin: 0; }
     </style>
     <div class="apt-map-row">
-        <input type="search" class="apt-map-input" x-model="query" x-on:keydown.enter.prevent="search()" maxlength="120" placeholder="Manzil qidirish, so'ng Enter">
-        <button type="button" class="apt-map-btn" x-on:click="search()">Qidirish</button>
-        <button type="button" class="apt-map-btn" x-on:click="locate()">Mening joylashuvim</button>
-        <button type="button" class="apt-map-btn" x-on:click="clear()">Pinni olib tashlash</button>
+        <input type="search" class="apt-map-input" x-model="query" x-on:keydown.enter.prevent="search()" maxlength="120" placeholder="{{ __('Manzil qidirish, so\'ng Enter') }}">
+        <button type="button" class="apt-map-btn" x-on:click="search()">{{ __('Qidirish') }}</button>
+        <button type="button" class="apt-map-btn" x-on:click="locate()">{{ __('Mening joylashuvim') }}</button>
+        <button type="button" class="apt-map-btn" x-on:click="clear()">{{ __('Pinni olib tashlash') }}</button>
     </div>
     <ul x-show="results.length" x-cloak class="apt-map-results">
         <template x-for="r in results" :key="r.lat + ',' + r.lng">
@@ -39,7 +39,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script>
         window.apartmentMap = (cfg) => ({
-                map: null, marker: null, query: '', results: [], status: 'Xaritani bosing yoki qidiring. Joylashuv ixtiyoriy.',
+                map: null, marker: null, query: '', results: [], status: @js(__('Xaritani bosing yoki qidiring. Joylashuv ixtiyoriy.')),
                 init() {
                     const boot = () => {
                         if (typeof L === 'undefined') { setTimeout(boot, 150); return; }
@@ -71,12 +71,12 @@
                     lat = Math.max(-90, Math.min(90, lat)); lng = ((lng + 540) % 360) - 180;
                     this.$wire.data.lat = lat.toFixed(7); this.$wire.data.lng = lng.toFixed(7);
                     this.place(lat, lng);
-                    this.status = 'Joylashuv: ' + lat.toFixed(5) + ', ' + lng.toFixed(5);
+                    this.status = @js(__('Joylashuv').': ') + lat.toFixed(5) + ', ' + lng.toFixed(5);
                     if (reverse) { this.reverse(lat, lng); }
                 },
                 async post(url, body) {
                     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': cfg.csrf }, body: JSON.stringify(body) });
-                    if (!r.ok) { throw new Error((await r.json().catch(() => ({}))).message || 'Xizmat javob bermadi'); }
+                    if (!r.ok) { throw new Error((await r.json().catch(() => ({}))).message || @js(__('Xizmat javob bermadi'))); }
                     return r.json();
                 },
                 async reverse(lat, lng) {
@@ -87,20 +87,20 @@
                     } catch (e) { /* manzil avtomatik to'lmasa, qo'lda yoziladi */ }
                 },
                 async search() {
-                    if (this.query.trim().length < 3) { this.status = 'Kamida 3 belgi yozing.'; return; }
+                    if (this.query.trim().length < 3) { this.status = @js(__('Kamida 3 belgi yozing.')); return; }
                     try {
                         this.results = (await this.post(cfg.searchUrl, { q: this.query.trim() })).results || [];
-                        this.status = this.results.length ? 'Variantni tanlang.' : 'Topilmadi. Xaritani bosing.';
+                        this.status = this.results.length ? @js(__('Variantni tanlang.')) : @js(__('Topilmadi. Xaritani bosing.'));
                     } catch (e) { this.status = e.message; }
                 },
                 pick(r) { this.results = []; this.set(r.lat, r.lng, false); this.map.setView([r.lat, r.lng], 17); },
                 locate() {
-                    if (!navigator.geolocation) { this.status = 'Brauzer joylashuvni qo\'llamaydi.'; return; }
+                    if (!navigator.geolocation) { this.status = @js(__('Brauzer joylashuvni qo\'llamaydi.')); return; }
                     navigator.geolocation.getCurrentPosition(
                         (p) => { this.set(p.coords.latitude, p.coords.longitude, true); this.map.setView([p.coords.latitude, p.coords.longitude], 17); },
-                        () => { this.status = 'Joylashuvga ruxsat berilmadi.'; });
+                        () => { this.status = @js(__('Joylashuvga ruxsat berilmadi.')); });
                 },
-                clear() { this.$wire.data.lat = null; this.$wire.data.lng = null; this.status = 'Joylashuv olib tashlandi (ixtiyoriy).'; },
+                clear() { this.$wire.data.lat = null; this.$wire.data.lng = null; this.status = @js(__('Joylashuv olib tashlandi (ixtiyoriy).')); },
         });
     </script>
 @endonce

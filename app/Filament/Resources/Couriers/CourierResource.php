@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Couriers;
 
+use App\Filament\Concerns\TranslatesResourceLabels;
 use App\Filament\Resources\Couriers\Pages\EditCourier;
 use App\Filament\Resources\Couriers\Pages\ListCouriers;
 use App\Filament\Resources\Couriers\Schemas\CourierForm;
@@ -16,6 +17,8 @@ use Filament\Tables\Table;
 /** Kuryerlar (admin va moderator; CourierPolicy). Yangi kuryer: telefon bo'yicha yoki taklif havolasi orqali. */
 class CourierResource extends Resource
 {
+    use TranslatesResourceLabels;
+
     protected static ?string $model = Courier::class;
 
     protected static ?string $recordTitleAttribute = 'phone';

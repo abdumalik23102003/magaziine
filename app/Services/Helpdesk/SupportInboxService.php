@@ -65,7 +65,7 @@ class SupportInboxService
         $updated = $query->update(['operator_id' => $actor->id, 'status' => ConversationStatus::Assigned->value]);
 
         if ($updated === 0) {
-            throw new AuthorizationException('Suhbatni boshqa operator oldi.');
+            throw new AuthorizationException(__('Suhbatni boshqa operator oldi.'));
         }
 
         return $conversation->refresh();
@@ -114,7 +114,7 @@ class SupportInboxService
         Gate::forUser($actor)->authorize('transfer', $conversation);
 
         if (! Staff::isOperator($to)) {
-            throw new AuthorizationException('Faqat operatorga o\'tkazish mumkin.');
+            throw new AuthorizationException(__('Faqat operatorga o\'tkazish mumkin.'));
         }
 
         $conversation->forceFill([

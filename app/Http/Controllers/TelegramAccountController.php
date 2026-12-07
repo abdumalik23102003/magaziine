@@ -19,13 +19,13 @@ class TelegramAccountController extends Controller
     public function connect(Request $request, TelegramLinkService $links, TelegramUrls $urls, BotApi $api): RedirectResponse
     {
         if (! $request->user()->hasRole(UserRole::Customer)) {
-            return back()->withErrors(['telegram' => 'Staff and partner accounts cannot be connected to Telegram.']);
+            return back()->withErrors(['telegram' => __('flash.telegram.staff')]);
         }
 
         $username = $api->configured() ? $urls->botUsername() : null;
 
         if ($username === null) {
-            return back()->withErrors(['telegram' => 'The Telegram bot is not configured yet.']);
+            return back()->withErrors(['telegram' => __('flash.telegram.not_configured')]);
         }
 
         $token = $links->issue($request->user(), TelegramLinkService::LINK);
@@ -47,14 +47,14 @@ class TelegramAccountController extends Controller
             'locale' => $data['locale'],
         ])->save();
 
-        return redirect()->to(route('settings').'#telegram')->with('status', 'Telegram settings saved.');
+        return redirect()->to(route('settings').'#telegram')->with('status', __('flash.telegram.saved'));
     }
 
     public function disconnect(Request $request, TelegramLinkService $links): RedirectResponse
     {
         $links->disconnect($request->user());
 
-        return redirect()->to(route('settings').'#telegram')->with('status', 'Telegram disconnected.');
+        return redirect()->to(route('settings').'#telegram')->with('status', __('flash.telegram.disconnected'));
     }
 
     /** GET tokenni ishlatmaydi: Telegram havolani oldindan ochib ko'rishi mumkin. */
@@ -77,6 +77,6 @@ class TelegramAccountController extends Controller
         PasswordlessGuard::ensureAllowed($user);
         $telegram->login($request, $user);
 
-        return redirect()->route('profile')->with('status', 'Signed in with Telegram.');
+        return redirect()->route('profile')->with('status', __('flash.telegram.signed_in'));
     }
 }

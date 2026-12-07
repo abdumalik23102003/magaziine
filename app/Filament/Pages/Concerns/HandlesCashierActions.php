@@ -19,18 +19,18 @@ trait HandlesCashierActions
     {
         return Action::make('assign')
             ->tooltip(Help::tip('order.assign'))
-            ->label('Kuryer biriktirish')
+            ->label(__('Kuryer biriktirish'))
             ->icon('heroicon-o-truck')
             ->color('primary')
-            ->modalHeading(fn (array $arguments): string => 'Kuryer: '.($this->orderNumber($arguments)))
+            ->modalHeading(fn (array $arguments): string => __('Kuryer: :number', ['number' => $this->orderNumber($arguments)]))
             ->schema([
                 Select::make('courier_id')
-                    ->label('Smenadagi kuryer')
+                    ->label(__('Smenadagi kuryer'))
                     ->options(fn (array $arguments): array => CourierAssignActions::courierOptions(
                         Order::query()->whereKey((int) ($arguments['order'] ?? 0))->value('apartment_id'),
                     ))
                     ->required(),
-                TextInput::make('reason')->label('Sabab (almashtirishda majburiy)')->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('order.reassign_reason'))->maxLength(200),
+                TextInput::make('reason')->label(__('Sabab (almashtirishda majburiy)'))->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('order.reassign_reason'))->maxLength(200),
             ])
             ->action(function (array $arguments, array $data): void {
                 abort_unless(auth()->user()?->can('assignCourier', Order::class), 403);

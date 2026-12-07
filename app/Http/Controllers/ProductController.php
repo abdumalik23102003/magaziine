@@ -57,8 +57,8 @@ class ProductController extends Controller
     private function breadcrumbs(Product $product): array
     {
         $crumbs = [
-            ['label' => 'Home', 'url' => route('home')],
-            ['label' => 'Catalog', 'url' => route('catalog.index')],
+            ['label' => __('site.crumb.home'), 'url' => route('home')],
+            ['label' => __('site.crumb.catalog'), 'url' => route('catalog.index')],
         ];
 
         foreach ($product->category->trail() as $node) {

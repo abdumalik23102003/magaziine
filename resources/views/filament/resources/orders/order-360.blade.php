@@ -44,69 +44,69 @@
                     <x-filament::badge color="gray">{{ $order->payment_status->label() }}</x-filament::badge>
                 @endif
             </span>
-            <span class="pos-muted">Yaratildi: {{ $at($order->created_at) }}</span>
+            <span class="pos-muted">{{ __('Yaratildi: :created_at', ['created_at' => $at($order->created_at)]) }}</span>
             @if ($canEdit)
-                <button type="button" class="pos-btn pos-btn-blue" wire:click="mountAction('status')">Holatni o'zgartirish</button>
+                <button type="button" class="pos-btn pos-btn-blue" wire:click="mountAction('status')">{{ __('Holatni o\'zgartirish') }}</button>
             @endif
         </div>
 
         <div class="o360-grid">
             <section class="pos-panel">
-                <h2 class="pos-h2">Mijoz</h2>
-                <div class="o360-row"><span>Qabul qiluvchi</span><span>{{ $order->customer_name ?: '—' }}</span></div>
-                <div class="o360-row"><span>Telefon</span><span>@if ($order->phone)<a href="{{ \App\Support\MapLink::tel($order->phone) }}">{{ $order->phone }}</a>@else — @endif</span></div>
-                <div class="o360-row"><span>Hisob</span><span>{{ $order->user?->email ?? $order->user?->name ?? '—' }}</span></div>
-                <div class="o360-row"><span>Yetkazish usuli</span><span>{{ $order->delivery_method ?: '—' }}</span></div>
-                <div class="o360-row"><span>To'lov usuli</span><span>{{ $order->payment_method ?: '—' }}</span></div>
-                <div class="o360-row"><span>Izoh</span><span>{{ $order->note ?: '—' }}</span></div>
+                <h2 class="pos-h2">{{ __('Mijoz') }}</h2>
+                <div class="o360-row"><span>{{ __('Qabul qiluvchi') }}</span><span>{{ $order->customer_name ?: '—' }}</span></div>
+                <div class="o360-row"><span>{{ __('Telefon') }}</span><span>@if ($order->phone)<a href="{{ \App\Support\MapLink::tel($order->phone) }}">{{ $order->phone }}</a>@else — @endif</span></div>
+                <div class="o360-row"><span>{{ __('Hisob') }}</span><span>{{ $order->user?->email ?? $order->user?->name ?? '—' }}</span></div>
+                <div class="o360-row"><span>{{ __('Yetkazish usuli') }}</span><span>{{ $order->delivery_method ?: '—' }}</span></div>
+                <div class="o360-row"><span>{{ __('To\'lov usuli') }}</span><span>{{ $order->payment_method ?: '—' }}</span></div>
+                <div class="o360-row"><span>{{ __('Izoh') }}</span><span>{{ $order->note ?: '—' }}</span></div>
                 @if ($canEdit)
-                    <div class="o360-actions"><button type="button" class="pos-btn pos-btn-ghost" wire:click="mountAction('details')">Ma'lumotni tahrirlash</button></div>
+                    <div class="o360-actions"><button type="button" class="pos-btn pos-btn-ghost" wire:click="mountAction('details')">{{ __('Ma\'lumotni tahrirlash') }}</button></div>
                 @endif
             </section>
 
             <section class="pos-panel">
-                <h2 class="pos-h2">Manzil</h2>
-                <div class="o360-row"><span>Manzil</span><span>@if ($addressMap = $order->map_url ?? \App\Support\MapLink::search($order->address))<a href="{{ $addressMap }}" target="_blank" rel="noopener">{{ $order->address ?: '—' }}</a>@else — @endif</span></div>
-                <div class="o360-row"><span>Kvartira / kirish / qavat</span><span>{{ collect([$order->delivery_apartment, $order->delivery_entrance, $order->delivery_floor])->map(fn ($v) => $v ?: '—')->implode(' / ') }}</span></div>
+                <h2 class="pos-h2">{{ __('Manzil') }}</h2>
+                <div class="o360-row"><span>{{ __('Manzil') }}</span><span>@if ($addressMap = $order->map_url ?? \App\Support\MapLink::search($order->address))<a href="{{ $addressMap }}" target="_blank" rel="noopener">{{ $order->address ?: '—' }}</a>@else — @endif</span></div>
+                <div class="o360-row"><span>{{ __('Kvartira / kirish / qavat') }}</span><span>{{ collect([$order->delivery_apartment, $order->delivery_entrance, $order->delivery_floor])->map(fn ($v) => $v ?: '—')->implode(' / ') }}</span></div>
                 <div class="o360-row">
-                    <span>Pin</span>
+                    <span>{{ __('Pin') }}</span>
                     <span>
                         @if ($order->hasLocation())
-                            <a href="{{ $order->map_url }}" target="_blank" rel="noopener">{{ $order->delivery_lat }}, {{ $order->delivery_lng }} · Yandex Xaritada ochish</a>
+                            <a href="{{ $order->map_url }}" target="_blank" rel="noopener">{{ __(':delivery_lat, :delivery_lng · Yandex Xaritada ochish', ['delivery_lat' => $order->delivery_lat, 'delivery_lng' => $order->delivery_lng]) }}</a>
                         @else
-                            yo'q
+                            {{ __('yo\'q') }}
                         @endif
                     </span>
                 </div>
                 @if ($canEdit)
-                    <div class="o360-actions"><button type="button" class="pos-btn pos-btn-ghost" wire:click="mountAction('address')">Manzil va pin</button></div>
+                    <div class="o360-actions"><button type="button" class="pos-btn pos-btn-ghost" wire:click="mountAction('address')">{{ __('Manzil va pin') }}</button></div>
                 @endif
             </section>
 
             <section class="pos-panel">
-                <h2 class="pos-h2">Kuryer va pul</h2>
-                <div class="o360-row"><span>Kuryer</span><span>{{ $courier?->user?->name ?? "biriktirilmagan" }}</span></div>
-                <div class="o360-row"><span>Kuryer telefoni</span><span>@if ($courier?->phone)<a href="{{ \App\Support\MapLink::tel($courier->phone) }}">{{ $courier->phone }}</a>@else — @endif</span></div>
-                <div class="o360-row"><span>Biriktirilgan</span><span>{{ $at($order->assigned_at) }}</span></div>
+                <h2 class="pos-h2">{{ __('Kuryer va pul') }}</h2>
+                <div class="o360-row"><span>{{ __('Kuryer') }}</span><span>{{ $courier?->user?->name ?? __("biriktirilmagan") }}</span></div>
+                <div class="o360-row"><span>{{ __('Kuryer telefoni') }}</span><span>@if ($courier?->phone)<a href="{{ \App\Support\MapLink::tel($courier->phone) }}">{{ $courier->phone }}</a>@else — @endif</span></div>
+                <div class="o360-row"><span>{{ __('Biriktirilgan') }}</span><span>{{ $at($order->assigned_at) }}</span></div>
                 <div class="o360-row"><span>ETA</span><span>{{ $at($order->eta_at) }}</span></div>
-                <div class="o360-row"><span>Olinadigan summa</span><span>{{ $money($order->cash_due) }}</span></div>
-                <div class="o360-row"><span>Kuryer olgan</span><span>{{ $order->collected_amount !== null ? $money($order->collected_amount) : '—' }}</span></div>
-                <div class="o360-row"><span>Tasdiqlagan</span><span>{{ $order->confirmedBy?->name ?? '—' }} · {{ $at($order->confirmed_at) }}</span></div>
-                <p class="pos-muted" style="margin: .6rem 0 0">Kuryer biriktirish, almashtirish va ETA sahifa tepasidagi tugmalarda.</p>
+                <div class="o360-row"><span>{{ __('Olinadigan summa') }}</span><span>{{ $money($order->cash_due) }}</span></div>
+                <div class="o360-row"><span>{{ __('Kuryer olgan') }}</span><span>{{ $order->collected_amount !== null ? $money($order->collected_amount) : '—' }}</span></div>
+                <div class="o360-row"><span>{{ __('Tasdiqlagan') }}</span><span>{{ $order->confirmedBy?->name ?? '—' }} · {{ $at($order->confirmed_at) }}</span></div>
+                <p class="pos-muted" style="margin: .6rem 0 0">{{ __('Kuryer biriktirish, almashtirish va ETA sahifa tepasidagi tugmalarda.') }}</p>
             </section>
         </div>
 
         <section class="pos-panel">
             <div class="pos-panel-head">
-                <h2 class="pos-h2">Mahsulotlar</h2>
+                <h2 class="pos-h2">{{ __('Mahsulotlar') }}</h2>
                 @if ($canEdit)
-                    <button type="button" class="pos-btn pos-btn-green" wire:click="mountAction('addItem')">+ Mahsulot qo'shish</button>
+                    <button type="button" class="pos-btn pos-btn-green" wire:click="mountAction('addItem')">{{ __('+ Mahsulot qo\'shish') }}</button>
                 @endif
             </div>
             <div style="overflow-x: auto">
                 <table class="o360-table">
                     <thead>
-                        <tr><th>ID</th><th>Mahsulot</th><th class="num">Narx</th><th class="num">Soni</th><th class="num">Summa</th><th></th></tr>
+                        <tr><th>ID</th><th>{{ __('Mahsulot') }}</th><th class="num">{{ __('Narx') }}</th><th class="num">{{ __('Soni') }}</th><th class="num">{{ __('Summa') }}</th><th></th></tr>
                     </thead>
                     <tbody>
                         @foreach ($this->lines as $item)
@@ -114,7 +114,7 @@
                                 <td><span class="pos-id">P{{ $item->variant?->product_id ?? '?' }}·V{{ $item->product_variant_id ?? '?' }}</span></td>
                                 <td>
                                     {{ $item->product_name }} / {{ $item->variant_name }}
-                                    @if ($item->is_unavailable) <x-filament::badge color="danger" size="sm">Yo'q{{ $item->unavailable_reason ? ': '.$item->unavailable_reason : '' }}</x-filament::badge> @endif
+                                    @if ($item->is_unavailable) <x-filament::badge color="danger" size="sm">{{ __('Yo\'q:value', ['value' => $item->unavailable_reason ? ': '.$item->unavailable_reason : '']) }}</x-filament::badge> @endif
                                 </td>
                                 <td class="num">{{ $money($item->price) }}</td>
                                 <td class="num">× {{ $qty($item->quantity) }}</td>
@@ -129,20 +129,20 @@
                         @endforeach
                     </tbody>
                     <tfoot>
-                        <tr class="o360-total"><td colspan="4" class="num">Mahsulotlar</td><td class="num">{{ $money($order->subtotal) }}</td><td></td></tr>
-                        <tr class="o360-total"><td colspan="4" class="num">Soliq</td><td class="num">{{ $money($order->tax) }}</td><td></td></tr>
-                        <tr class="o360-total"><td colspan="4" class="num">Yetkazish haqi</td><td class="num">{{ $money($order->delivery_fee) }}</td><td></td></tr>
-                        <tr class="o360-total"><td colspan="4" class="num">Jami</td><td class="num">{{ $money($order->total_price) }}</td><td></td></tr>
+                        <tr class="o360-total"><td colspan="4" class="num">{{ __('Mahsulotlar') }}</td><td class="num">{{ $money($order->subtotal) }}</td><td></td></tr>
+                        <tr class="o360-total"><td colspan="4" class="num">{{ __('Soliq') }}</td><td class="num">{{ $money($order->tax) }}</td><td></td></tr>
+                        <tr class="o360-total"><td colspan="4" class="num">{{ __('Yetkazish haqi') }}</td><td class="num">{{ $money($order->delivery_fee) }}</td><td></td></tr>
+                        <tr class="o360-total"><td colspan="4" class="num">{{ __('Jami') }}</td><td class="num">{{ $money($order->total_price) }}</td><td></td></tr>
                     </tfoot>
                 </table>
             </div>
             @if (! $canEdit)
-                <p class="pos-muted" style="margin: .75rem 0 0">Yakunlangan yoki bekor qilingan buyurtma tahrirlanmaydi.</p>
+                <p class="pos-muted" style="margin: .75rem 0 0">{{ __('Yakunlangan yoki bekor qilingan buyurtma tahrirlanmaydi.') }}</p>
             @endif
         </section>
 
         <section class="pos-panel">
-            <h2 class="pos-h2" style="margin-bottom: .85rem">Tarix</h2>
+            <h2 class="pos-h2" style="margin-bottom: .85rem">{{ __('Tarix') }}</h2>
             <ul class="o360-history">
                 @forelse ($this->history->reverse() as $entry)
                     <li class="k-{{ $entry['kind'] }}">
@@ -151,10 +151,10 @@
                         @if ($entry['lines'] !== [])
                             <ul>@foreach ($entry['lines'] as $line)<li style="border: 0; padding: 0">{{ $line }}</li>@endforeach</ul>
                         @endif
-                        @if ($entry['reason']) <small>Sabab: {{ $entry['reason'] }}</small> @endif
+                        @if ($entry['reason']) <small>{{ __('Sabab: :value', ['value' => $entry['reason']]) }}</small> @endif
                     </li>
                 @empty
-                    <li class="pos-muted">Tarix hali yo'q.</li>
+                    <li class="pos-muted">{{ __('Tarix hali yo\'q.') }}</li>
                 @endforelse
             </ul>
         </section>

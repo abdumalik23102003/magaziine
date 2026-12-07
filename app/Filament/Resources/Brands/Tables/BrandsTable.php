@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Brands\Tables;
 
 use App\Models\Brand;
+use App\Support\MediaPaths;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
@@ -18,21 +19,22 @@ class BrandsTable
         return $table
             ->columns([
                 ImageColumn::make('logo_url')
-                    ->label('Logo')
+                    ->state(fn (Brand $record): ?string => MediaPaths::absoluteUrl($record->logo_url))
+                    ->label(__('Logo'))
                     ->square(),
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('products_count')
                     ->counts('products')
-                    ->label('Products')
+                    ->label(__('Products'))
                     ->sortable(),
                 ToggleColumn::make('is_featured')
-                    ->label('Featured'),
+                    ->label(__('Featured')),
                 ToggleColumn::make('is_active')
-                    ->label('Active'),
+                    ->label(__('Active')),
                 TextColumn::make('sort_order')
-                    ->label('Order')
+                    ->label(__('Order'))
                     ->sortable(),
                 TextColumn::make('slug')
                     ->searchable()
@@ -41,8 +43,8 @@ class BrandsTable
             ->defaultSort('sort_order')
             ->reorderable('sort_order')
             ->filters([
-                TernaryFilter::make('is_featured')->label('Featured'),
-                TernaryFilter::make('is_active')->label('Active'),
+                TernaryFilter::make('is_featured')->label(__('Featured')),
+                TernaryFilter::make('is_active')->label(__('Active')),
             ])
             ->recordActions([
                 EditAction::make(),

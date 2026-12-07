@@ -6,26 +6,26 @@
         $on = 'border-primary bg-primary text-black shadow-[0_0_16px_var(--primary-glow)]';
     @endphp
 
-    <nav role="navigation" aria-label="Pagination" class="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
+    <nav role="navigation" aria-label="{{ __('Pagination') }}" class="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
         <p class="text-xs font-mono text-text-muted">
-            Showing
+            {{ __('Showing') }}
             <span class="font-bold text-text-crisp">{{ $paginator->firstItem() }}</span>-<span class="font-bold text-text-crisp">{{ $paginator->lastItem() }}</span>
-            of
+            {{ __('of') }}
             <span class="font-bold text-text-crisp">{{ $paginator->total() }}</span>
-            results
+            {{ __('results') }}
         </p>
 
         <ul class="flex flex-wrap items-center justify-center gap-1.5">
             {{-- Oldingi --}}
             @if ($paginator->onFirstPage())
                 <li aria-disabled="true">
-                    <span class="{{ $base }} {{ $off }}" aria-label="Previous page">
+                    <span class="{{ $base }} {{ $off }}" aria-label="{{ __('Previous page') }}">
                         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg>
                     </span>
                 </li>
             @else
                 <li>
-                    <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="{{ $base }} {{ $idle }}" aria-label="Previous page">
+                    <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="{{ $base }} {{ $idle }}" aria-label="{{ __('Previous page') }}">
                         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg>
                     </a>
                 </li>
@@ -33,7 +33,7 @@
 
             {{-- Telefonda faqat joriy sahifa --}}
             <li class="sm:hidden px-3 text-xs font-mono text-text-muted">
-                Page <span class="font-bold text-text-crisp">{{ $paginator->currentPage() }}</span> / {{ $paginator->lastPage() }}
+                {{ __('Page') }} <span class="font-bold text-text-crisp">{{ $paginator->currentPage() }}</span> / {{ $paginator->lastPage() }}
             </li>
 
             {{-- Sahifa raqamlari --}}
@@ -56,13 +56,13 @@
             {{-- Keyingi --}}
             @if ($paginator->hasMorePages())
                 <li>
-                    <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="{{ $base }} {{ $idle }}" aria-label="Next page">
+                    <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="{{ $base }} {{ $idle }}" aria-label="{{ __('Next page') }}">
                         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg>
                     </a>
                 </li>
             @else
                 <li aria-disabled="true">
-                    <span class="{{ $base }} {{ $off }}" aria-label="Next page">
+                    <span class="{{ $base }} {{ $off }}" aria-label="{{ __('Next page') }}">
                         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg>
                     </span>
                 </li>

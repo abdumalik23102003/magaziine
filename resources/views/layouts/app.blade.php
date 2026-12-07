@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'FoodMart - High Performance Organic Market')</title>
+    <title>@yield('title', __('site.title'))</title>
 
     {{-- Tailwind CSS (CDN) & icons --}}
     {{-- Mavzu/shrift sozlamalari sahifa chizilishidan oldin qo'llansin (miltillamasin) --}}
@@ -68,6 +68,8 @@
     </script>
 
     <script>window.FM_CURRENCY = {suffix: @json(\App\Support\Money::suffix()), free: @json(__('money.free'))};</script>
+    <script>window.FM_I18N = {locale: @json(app()->getLocale()), t: @json(__('js'))};</script>
+    <script src="{{ asset('js/i18n.js') }}"></script>
     <script src="{{ asset('js/money.js') }}"></script>
     <script src="{{ asset('js/core.js') }}"></script>
     <script src="{{ asset('js/cart-drawer.js') }}"></script>

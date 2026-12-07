@@ -26,8 +26,8 @@
     district: 'district', street: 'address', house_number: 'house_number', postcode: 'postcode'
   };
   var LABELS = {
-    country: 'Country', region: 'Region', city: 'City', district: 'District',
-    address: 'Street address', house_number: 'House number', postcode: 'Postal code'
+    country: window.FM_t('map_country'), region: window.FM_t('map_region'), city: window.FM_t('map_city'), district: window.FM_t('map_district'),
+    address: window.FM_t('map_address'), house_number: window.FM_t('map_house_number'), postcode: window.FM_t('map_postcode')
   };
 
   var DEBOUNCE_MS = 700;   // pin to'xtagandan keyin kutish (sudrash paytida so'rov yuborilmaydi)
@@ -158,9 +158,9 @@
     });
 
     var message = kept.length
-      ? 'Pin updated. We kept what you typed in: ' + kept.join(', ') + '.'
-      : 'Address filled from the map. You can edit any field.';
-    if (missing.length) message += ' Please check: ' + missing.join(', ') + '.';
+      ? window.FM_t('map_kept', { fields: kept.join(', ') })
+      : window.FM_t('map_filled');
+    if (missing.length) message += ' ' + window.FM_t('map_check', { fields: missing.join(', ') });
 
     applyBtn.classList.toggle('hidden', kept.length === 0);
     setStatus(message, 'ok');
@@ -181,7 +181,7 @@
     if (!marker) {
       marker = L.marker([lat, lng], {
         draggable: true, icon: pinIcon, keyboard: true,
-        title: 'Delivery location (drag to adjust)', alt: 'Delivery location'
+        title: window.FM_t('map_pin_title'), alt: window.FM_t('map_pin_alt')
       }).addTo(map);
       marker.on('dragend', function () {
         var p = marker.getLatLng();
@@ -229,14 +229,14 @@
     retried = false;
     seq += 1;
     setLoading(true);
-    setStatus('Looking up the address…');
+    setStatus(window.FM_t('map_looking_up'));
     var wait = Math.max(DEBOUNCE_MS, lastAt + MIN_GAP_MS - Date.now());
     timer = setTimeout(function () { reverse(lat, lng); }, wait);
   }
 
   function explain(res) {
     if (res.status === 404) return res.json().then(function (b) { return b.message; }, function () { return null; });
-    if (res.status === 422) return Promise.resolve('That location could not be used. Please pick another spot.');
+    if (res.status === 422) return Promise.resolve(window.FM_t('map_unusable'));
     return Promise.resolve(null);
   }
 
@@ -259,21 +259,21 @@
 
         if (res.status === 429 && !retried) {
           retried = true;
-          setStatus('The address service is busy, trying again…');
+          setStatus(window.FM_t('map_busy_retry'));
           timer = setTimeout(function () { reverse(lat, lng); }, 1600);
           return;
         }
 
         return explain(res).then(function (message) {
           if (mine !== seq) return;
-          setStatus(message || 'Address lookup is unavailable right now. Your pin is saved; please fill in the address below.', 'error');
+          setStatus(message || window.FM_t('map_lookup_down'), 'error');
           setLoading(false);
         });
       })
       .catch(function (err) {
         if (err && err.name === 'AbortError') return;
         if (mine !== seq) return;
-        setStatus('Address lookup is unavailable right now. Your pin is saved; please fill in the address below.', 'error');
+        setStatus(window.FM_t('map_lookup_down'), 'error');
         setLoading(false);
       });
   }
@@ -286,33 +286,33 @@
     resultsEl.classList.add('hidden');
     resultsEl.innerHTML = '';
 
-    if (q.length < 3) { setStatus('Type at least 3 characters to search.', 'error'); return; }
+    if (q.length < 3) { setStatus(window.FM_t('map_min_chars'), 'error'); return; }
     if (Date.now() - lastSearchAt < MIN_GAP_MS) return;
     lastSearchAt = Date.now();
 
     searchBtn.disabled = true;
     setLoading(true);
-    setStatus('Searching…');
+    setStatus(window.FM_t('map_searching'));
 
     post(d.searchUrl, { q: q })
       .then(function (res) {
         if (!res.ok) {
           return res.json().catch(function () { return {}; }).then(function (b) {
-            throw new Error(res.status === 429 ? 'The address service is busy. Please try again in a moment.' : (b.message || 'Search is unavailable right now.'));
+            throw new Error(res.status === 429 ? window.FM_t('map_busy') : (b.message || window.FM_t('map_search_down')));
           });
         }
         return res.json();
       })
       .then(function (body) {
         var results = body.results || [];
-        if (!results.length) { setStatus('No places found. Try a different spelling, or tap the map.', 'error'); return; }
+        if (!results.length) { setStatus(window.FM_t('map_no_results'), 'error'); return; }
 
         results.forEach(function (r) {
           var li = document.createElement('li');
           var b = document.createElement('button');
           b.type = 'button';
           b.className = 'w-full px-4 py-2.5 text-left text-sm text-text-crisp transition-colors hover:bg-primary/10 focus:bg-primary/10 focus:outline-none';
-          b.textContent = r.display_name || [r.street, r.city].filter(Boolean).join(', ') || 'Unnamed place';
+          b.textContent = r.display_name || [r.street, r.city].filter(Boolean).join(', ') || window.FM_t('map_unnamed');
           b.addEventListener('click', function () {
             resultsEl.classList.add('hidden');
             setPoint(r.lat, r.lng, { view: true, zoom: 17 });
@@ -322,10 +322,10 @@
           resultsEl.appendChild(li);
         });
         resultsEl.classList.remove('hidden');
-        setStatus('Pick the best match, or tap the map to fine-tune the pin.');
+        setStatus(window.FM_t('map_pick'));
       })
       .catch(function (err) {
-        setStatus(err.message || 'Search is unavailable right now.', 'error');
+        setStatus(err.message || window.FM_t('map_search_down'), 'error');
       })
       .then(function () {
         searchBtn.disabled = false;
@@ -342,7 +342,7 @@
   if (locateBtn && window.FoodMart && window.FoodMart.locate) {
     locateBtn.classList.remove('hidden');
     locateBtn.addEventListener('click', function () {
-      setStatus('Finding your location…');
+      setStatus(window.FM_t('map_finding'));
       locateBtn.disabled = true;
       window.FoodMart.locate(
         function (pos) {
@@ -367,10 +367,10 @@
     if (d.pinSource === 'saved' && addressEmpty) {
       scheduleReverse(startLat, startLng); // oldingi buyurtma joyi: manzilni bir marta to'ldiramiz
     } else {
-      setStatus('Drag the pin or tap the map to change the location.');
+      setStatus(window.FM_t('map_drag'));
     }
   } else {
-    setStatus('Tap the map to drop a pin, or search for your address. You can also fill in the address below by hand.');
+    setStatus(window.FM_t('map_start'));
   }
 
   window.checkoutMap = { refresh: refresh, map: map };

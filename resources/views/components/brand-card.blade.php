@@ -11,7 +11,7 @@
     <div class="relative -mt-8 flex flex-1 flex-col px-5 pb-5">
         <div class="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-border-glass bg-surface-obsidian shadow-lg">
             @if ($brand['logo_url'])
-                <img src="{{ $brand['logo_url'] }}" alt="{{ $brand['name'] }} logo" loading="lazy" draggable="false" class="h-full w-full object-contain p-2">
+                <img src="{{ $brand['logo_url'] }}" alt="{{ __('shop.brands.logo', ['name' => $brand['name']]) }}" loading="lazy" draggable="false" class="h-full w-full object-contain p-2">
             @else
                 <span class="font-display text-2xl font-black text-primary">{{ mb_strtoupper(mb_substr($brand['name'], 0, 1)) }}</span>
             @endif
@@ -24,9 +24,9 @@
         @endif
 
         <div class="mt-auto flex items-center justify-between pt-4">
-            <span class="text-[11px] font-mono text-text-muted">{{ $brand['products_count'] }} {{ $brand['products_count'] === 1 ? 'product' : 'products' }}</span>
+            <span class="text-[11px] font-mono text-text-muted">{{ trans_choice('shop.products', $brand['products_count']) }}</span>
             <span class="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-primary transition-all group-hover:gap-3">
-                Shop now <i class="bi bi-arrow-right"></i>
+                {{ __('shop.brands.shop_now') }} <i class="bi bi-arrow-right"></i>
             </span>
         </div>
     </div>

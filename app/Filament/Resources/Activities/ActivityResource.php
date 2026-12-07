@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Activities;
 
+use App\Filament\Concerns\TranslatesResourceLabels;
 use App\Filament\Resources\Activities\Pages\ListActivities;
 use App\Models\AuditLog;
 use BackedEnum;
@@ -17,6 +18,8 @@ use Illuminate\Database\Eloquent\Builder;
 /** Faqat o'qish: yozuv yaratib, tahrirlab yoki o'chirib bo'lmaydi. */
 class ActivityResource extends Resource
 {
+    use TranslatesResourceLabels;
+
     protected static ?string $model = AuditLog::class;
 
     protected static ?string $slug = 'activity-log';
@@ -33,14 +36,14 @@ class ActivityResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('created_at')->label('When')->dateTime()->sortable(),
-                TextColumn::make('actor.name')->label('Actor')->placeholder('system'),
+                TextColumn::make('created_at')->label(__('When'))->dateTime()->sortable(),
+                TextColumn::make('actor.name')->label(__('Actor'))->placeholder(__('system')),
                 TextColumn::make('action')->badge()->searchable(),
                 TextColumn::make('subject_type')
-                    ->label('Subject')
+                    ->label(__('Subject'))
                     ->state(fn (AuditLog $record): string => class_basename((string) $record->subject_type).' #'.$record->subject_id),
                 TextColumn::make('new_values')
-                    ->label('Change')
+                    ->label(__('Change'))
                     ->state(fn (AuditLog $record): string => $record->diffText())
                     ->wrap(),
             ])
@@ -48,7 +51,7 @@ class ActivityResource extends Resource
             ->filters([
                 SelectFilter::make('action')
                     ->options(fn (): array => AuditLog::query()->distinct()->orderBy('action')->pluck('action', 'action')->all()),
-                SelectFilter::make('actor_id')->label('Actor')->relationship('actor', 'name'),
+                SelectFilter::make('actor_id')->label(__('Actor'))->relationship('actor', 'name'),
                 Filter::make('created_at')
                     ->schema([DatePicker::make('from'), DatePicker::make('until')])
                     ->query(fn (Builder $query, array $data): Builder => $query

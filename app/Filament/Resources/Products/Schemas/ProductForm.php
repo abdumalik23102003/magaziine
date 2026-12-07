@@ -27,24 +27,24 @@ class ProductForm
                     ->maxLength(255)
                     ->unique(ignoreRecord: true),
                 Select::make('category_id')
-                    ->label('Category')
+                    ->label(__('Category'))
                     ->relationship('category', 'name')
                     ->searchable()
                     ->preload()
                     ->required(),
                 Select::make('brand_id')
-                    ->label('Brand')
+                    ->label(__('Brand'))
                     ->relationship('brand', 'name')
                     ->searchable()
                     ->preload()
                     ->required(),
                 Select::make('unit_id')
-                    ->label('Unit')
+                    ->label(__('Unit'))
                     ->relationship('unit', 'name')
                     ->preload()
                     ->required(),
                 Toggle::make('is_active')
-                    ->label('Active')
+                    ->label(__('Active'))
                     ->default(true)
                     ->inline(false),
                 Textarea::make('description')

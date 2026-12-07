@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Products\RelationManagers;
 
+use App\Filament\Concerns\TranslatesRelationLabels;
+use App\Support\Money;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -15,6 +17,8 @@ use Filament\Tables\Table;
 
 class VariantsRelationManager extends RelationManager
 {
+    use TranslatesRelationLabels;
+
     protected static string $relationship = 'variants';
 
     protected static ?string $recordTitleAttribute = 'name';
@@ -34,7 +38,7 @@ class VariantsRelationManager extends RelationManager
                     ->required()
                     ->numeric()
                     ->minValue(0)
-                    ->suffix(\App\Support\Money::suffix()),
+                    ->suffix(Money::suffix()),
                 TextInput::make('discount_percentage')
                     ->numeric()
                     ->integer()
@@ -47,7 +51,7 @@ class VariantsRelationManager extends RelationManager
                     ->minValue(0)
                     ->default(0),
                 Toggle::make('is_active')
-                    ->label('Active')
+                    ->label(__('Active'))
                     ->default(true),
             ]);
     }
@@ -62,16 +66,16 @@ class VariantsRelationManager extends RelationManager
                 TextColumn::make('name')
                     ->searchable(),
                 TextColumn::make('price')
-                    ->formatStateUsing(fn ($state): string => \App\Support\Money::display($state))
+                    ->formatStateUsing(fn ($state): string => Money::display($state))
                     ->sortable(),
                 TextColumn::make('discount_percentage')
-                    ->label('Discount')
+                    ->label(__('Discount'))
                     ->suffix('%')
                     ->placeholder('-'),
                 TextColumn::make('stock')
                     ->numeric(),
                 IconColumn::make('is_active')
-                    ->label('Active')
+                    ->label(__('Active'))
                     ->boolean(),
             ])
             ->headerActions([

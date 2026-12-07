@@ -2,7 +2,7 @@
 
 namespace App\Support;
 
-/** Bildirishnoma va mail matnlari (config('audit.mail_locale'): en yoki uz). */
+/** Bildirishnoma va mail matnlari: joriy interfeys tilida (uz, ru, en), topilmasa config('audit.mail_locale'). */
 final class NotificationText
 {
     private const LINES = [
@@ -32,11 +32,24 @@ final class NotificationText
             'product' => 'mahsulot',
             'post' => 'post',
         ],
+        'ru' => [
+            'submitted_title' => 'Новый :kind ожидает проверки',
+            'submitted_body' => '«:label» отправлен на модерацию.',
+            'approved_title' => ':kind одобрен',
+            'approved_body' => '«:label» опубликован на сайте.',
+            'rejected_title' => ':kind отклонён',
+            'rejected_body' => '«:label» отклонён.',
+            'reason' => 'Причина: :reason',
+            'conversation_title' => 'Новое обращение в поддержку',
+            'conversation_body' => 'Клиент начал новый диалог.',
+            'product' => 'товар',
+            'post' => 'пост',
+        ],
     ];
 
     public static function t(string $key, array $replace = []): string
     {
-        $locale = (string) config('audit.mail_locale', 'en');
+        $locale = isset(self::LINES[app()->getLocale()]) ? app()->getLocale() : (string) config('audit.mail_locale', 'en');
         $line = self::LINES[$locale][$key] ?? self::LINES['en'][$key] ?? $key;
 
         foreach ($replace as $name => $value) {

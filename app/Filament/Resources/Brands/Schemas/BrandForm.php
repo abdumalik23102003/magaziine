@@ -44,7 +44,7 @@ class BrandForm
                     ->minValue(0)
                     ->default(0),
                 FileUpload::make('logo_path')
-                    ->label('Logo')
+                    ->label(__('Logo'))
                     ->image()
                     ->acceptedFileTypes($imageTypes)
                     ->disk('public')
@@ -52,7 +52,7 @@ class BrandForm
                     ->visibility('public')
                     ->maxSize(2048),
                 FileUpload::make('cover_path')
-                    ->label('Cover image')
+                    ->label(__('Cover image'))
                     ->image()
                     ->acceptedFileTypes($imageTypes)
                     ->disk('public')
@@ -60,9 +60,9 @@ class BrandForm
                     ->visibility('public')
                     ->maxSize(4096),
                 Toggle::make('is_featured')
-                    ->label('Featured (home carousel)'),
+                    ->label(__('Featured (home carousel)')),
                 Toggle::make('is_active')
-                    ->label('Active')
+                    ->label(__('Active'))
                     ->default(true),
             ]);
     }

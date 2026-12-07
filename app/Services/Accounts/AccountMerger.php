@@ -2,10 +2,6 @@
 
 namespace App\Services\Accounts;
 
-use App\Services\Catalog\CommentService;
-use App\Services\Helpdesk\SupportChatService;
-use App\Services\Orders\CartService;
-use App\Services\Reporting\AuditLogger;
 use App\Enums\SenderType;
 use App\Enums\UserRole;
 use App\Models\Cart;
@@ -17,6 +13,10 @@ use App\Models\SupportConversation;
 use App\Models\SupportMessage;
 use App\Models\User;
 use App\Models\WishlistItem;
+use App\Services\Catalog\CommentService;
+use App\Services\Helpdesk\SupportChatService;
+use App\Services\Orders\CartService;
+use App\Services\Reporting\AuditLogger;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
@@ -43,22 +43,22 @@ class AccountMerger
     public function refusal(User $from, User $into): ?string
     {
         if ($from->is($into)) {
-            return 'An account cannot be merged into itself.';
+            return __('An account cannot be merged into itself.');
         }
 
         if (! $from->is_active || ! $into->is_active) {
-            return 'A disabled account cannot be merged.';
+            return __('A disabled account cannot be merged.');
         }
 
         // Xodim va hamkor hisoblari rollarini yo'qotmasligi uchun hech qachon birlashtirilmaydi.
         if (! $from->hasRole(UserRole::Customer) || ! $into->hasRole(UserRole::Customer)) {
-            return 'Staff and partner accounts cannot be merged.';
+            return __('Staff and partner accounts cannot be merged.');
         }
 
         // Ikkita kuryer profili bitta hisobga sig'maydi (kassa kitobi aralashib ketmasin).
         if (Courier::withTrashed()->where('user_id', $from->id)->exists()
             && Courier::withTrashed()->where('user_id', $into->id)->exists()) {
-            return 'Both accounts are couriers and cannot be merged.';
+            return __('Both accounts are couriers and cannot be merged.');
         }
 
         return null;
@@ -85,12 +85,12 @@ class AccountMerger
     public function merge(User $from, User $into, bool $allowReal = false): void
     {
         if ($from->is($into)) {
-            throw new InvalidArgumentException('An account cannot be merged into itself.');
+            throw new InvalidArgumentException(__('An account cannot be merged into itself.'));
         }
 
         // Haqiqiy (email bilan ochilgan) hisob aniq ruxsatsiz hech qachon o'chirilmaydi.
         if (! $allowReal && ! $from->isTelegramPlaceholder()) {
-            throw new InvalidArgumentException('Only a Telegram placeholder account can be merged.');
+            throw new InvalidArgumentException(__('Only a Telegram placeholder account can be merged.'));
         }
 
         if ($allowReal && ($reason = $this->refusal($from, $into)) !== null) {

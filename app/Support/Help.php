@@ -6,12 +6,12 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\Field;
 use Filament\Support\Icons\Heroicon;
 
-/** Admin panel yordam matnlari (lang/uz/help.php): maydonga "?" belgisi, tugmaga tooltip. */
+/** Admin panel yordam matnlari (lang/{uz,ru,en}/help.php, joriy tilda): maydonga "?" belgisi, tugmaga tooltip. */
 final class Help
 {
     public static function tip(string $key): string
     {
-        return trans('help.'.$key, [], 'uz');
+        return trans('help.'.$key);
     }
 
     public static function field(Field $field, string $key): Field

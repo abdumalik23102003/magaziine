@@ -35,15 +35,15 @@
             <p class="text-xs text-text-muted mt-0.5">${window.FM_money(i.price)}${old}</p>
             <div class="flex items-center justify-between mt-3">
               <div class="inline-flex items-center rounded-lg bg-surface-carbon border border-border-glass p-0.5">
-                <button type="button" class="cart-step w-6 h-6 rounded flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/5 text-xs" data-delta="-1" aria-label="Decrease"><i class="bi bi-dash"></i></button>
+                <button type="button" class="cart-step w-6 h-6 rounded flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/5 text-xs" data-delta="-1" aria-label="${e(window.FM_t('decrease'))}"><i class="bi bi-dash"></i></button>
                 <span class="w-7 text-center font-mono font-bold text-xs text-text-crisp">${i.qty}</span>
-                <button type="button" class="cart-step w-6 h-6 rounded flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/5 text-xs" data-delta="1" aria-label="Increase"><i class="bi bi-plus"></i></button>
+                <button type="button" class="cart-step w-6 h-6 rounded flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/5 text-xs" data-delta="1" aria-label="${e(window.FM_t('increase'))}"><i class="bi bi-plus"></i></button>
               </div>
               <div class="font-display font-black text-sm text-text-crisp">${window.FM_money(i.line_total)}</div>
             </div>
           </div>
         </div>
-        <button type="button" class="cart-remove absolute top-3 right-3 w-6 h-6 rounded-md text-zinc-500 hover:text-red-400 hover:bg-red-500/10 flex items-center justify-center" aria-label="Remove"><i class="bi bi-x-lg text-xs"></i></button>
+        <button type="button" class="cart-remove absolute top-3 right-3 w-6 h-6 rounded-md text-zinc-500 hover:text-red-400 hover:bg-red-500/10 flex items-center justify-center" aria-label="${e(window.FM_t('remove'))}"><i class="bi bi-x-lg text-xs"></i></button>
       </div>`;
   }
 
@@ -59,17 +59,17 @@
     clearBtn.classList.toggle('opacity-40', empty);
     clearBtn.classList.toggle('pointer-events-none', empty);
 
-    $('cart-drawer-count').textContent = `${state.count} ${state.count === 1 ? 'item' : 'items'}`;
+    $('cart-drawer-count').textContent = window.FM_tc('items', state.count);
     $('cart-subtotal').textContent = window.FM_money(state.subtotal);
     $('cart-tax').textContent = window.FM_money(state.tax);
     $('cart-tax-row').classList.toggle('hidden', !state.tax_rate);
     $('cart-total-value').textContent = window.FM_money(state.total);
-    $('cart-checkout-label').textContent = `Proceed to Checkout (${window.FM_money(state.total)})`;
+    $('cart-checkout-label').textContent = window.FM_t('checkout_total', { amount: window.FM_money(state.total) });
     $('cart-progress-bar').style.width = (state.progress || 0) + '%';
     $('cart-delivery-text').textContent = state.qualifies || empty
-      ? (empty ? `Free delivery from ${window.FM_money(state.free_from)}` : 'Free delivery unlocked!')
-      : `Add ${window.FM_money(state.remaining)} more for free delivery`;
-    $('cart-delivery-value').textContent = state.qualifies ? ((window.FM_CURRENCY || {}).free || 'FREE') : 'at checkout';
+      ? (empty ? window.FM_t('free_from', { amount: window.FM_money(state.free_from) }) : window.FM_t('free_unlocked'))
+      : window.FM_t('free_more', { amount: window.FM_money(state.remaining) });
+    $('cart-delivery-value').textContent = state.qualifies ? ((window.FM_CURRENCY || {}).free || 'FREE') : window.FM_t('at_checkout');
 
     if (badge) {
       badge.textContent = state.count;
@@ -102,7 +102,7 @@
   const base = fm.urls.cart;
 
   const api = {
-    add: (variantId, qty) => call('POST', base + '/items', { variant_id: Number(variantId), quantity: Number(qty) || 1 }, 'Added to cart'),
+    add: (variantId, qty) => call('POST', base + '/items', { variant_id: Number(variantId), quantity: Number(qty) || 1 }, window.FM_t('added_to_cart')),
     set: (variantId, qty) => call('PATCH', `${base}/items/${variantId}`, { quantity: qty }),
     remove: (variantId) => call('DELETE', `${base}/items/${variantId}`),
     clear: () => call('DELETE', base),

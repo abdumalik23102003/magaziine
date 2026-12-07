@@ -36,7 +36,7 @@ class PostForm
                     ->unique(ignoreRecord: true),
                 // Hamkor faqat o'z brendlarini tanlaydi va brend majburiy. Admin brendsiz (sayt nomidan) ham yoza oladi.
                 Select::make('brand_id')
-                    ->label('Brand')
+                    ->label(__('Brand'))
                     ->relationship(
                         'brand',
                         'name',
@@ -47,10 +47,10 @@ class PostForm
                     ->searchable()
                     ->preload()
                     ->required($isPartner)
-                    ->helperText('Bo\'sh qoldirilsa, maqola saytning o\'z nomidan chiqadi (faqat admin).'),
+                    ->helperText(__('Bo\'sh qoldirilsa, maqola saytning o\'z nomidan chiqadi (faqat admin).')),
                 TextInput::make('tag')
                     ->maxLength(40)
-                    ->placeholder('Seasonal'),
+                    ->placeholder(__('Seasonal')),
                 TextInput::make('excerpt')
                     ->maxLength(300)
                     ->columnSpanFull(),
@@ -59,7 +59,7 @@ class PostForm
                     ->maxLength(50000)
                     ->columnSpanFull(),
                 FileUpload::make('cover_path')
-                    ->label('Cover image')
+                    ->label(__('Cover image'))
                     ->image()
                     ->acceptedFileTypes($imageTypes)
                     ->disk('public')
@@ -67,7 +67,7 @@ class PostForm
                     ->visibility('public')
                     ->maxSize(4096),
                 Textarea::make('rejection_reason')
-                    ->label('Moderator feedback')
+                    ->label(__('Moderator feedback'))
                     ->rows(3)
                     ->disabled()
                     ->dehydrated(false)

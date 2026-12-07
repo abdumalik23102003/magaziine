@@ -108,6 +108,7 @@ class CourierReportTest extends TestCase
     public function test_the_reports_page_renders_and_downloads_for_staff_only(): void
     {
         $this->seedDay();
+        app()->setLocale('uz');
 
         Livewire::actingAs(User::factory()->moderator()->create())->test(CourierReports::class)
             ->assertOk()

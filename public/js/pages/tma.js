@@ -81,10 +81,10 @@
           return;
         }
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.cart) throw new Error(data.message || 'Something went wrong.');
+        if (!res.ok || !data.cart) throw new Error(data.message || window.FM_t('error_generic'));
 
         badge(data.cart.count);
-        say(data.message || 'Added to cart');
+        say(data.message || window.FM_t('tma_added_to_cart'));
         haptic('success');
       } catch (e) {
         say(e.message, true);
@@ -114,7 +114,7 @@
           return;
         }
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || typeof data.added !== 'boolean') throw new Error(data.message || 'Something went wrong.');
+        if (!res.ok || typeof data.added !== 'boolean') throw new Error(data.message || window.FM_t('error_generic'));
 
         // Bitta mahsulot sahifada ikki joyda bo'lishi mumkin (aksiya va umumiy ro'yxat).
         document.querySelectorAll('form[data-fav="' + form.dataset.fav + '"] button').forEach((b) => {
@@ -198,9 +198,9 @@
         const a = data.address;
         if (!city.value.trim() && a.city) city.value = a.city;
         if (!street.value.trim()) street.value = [a.street, a.house_number].filter(Boolean).join(' ');
-        info.textContent = 'Location added. Please check the address.';
+        info.textContent = window.FM_t('tma_location_check');
       } catch (e) {
-        info.textContent = 'Location added. Please type the address.';
+        info.textContent = window.FM_t('tma_location_type');
       }
     }
 
@@ -208,14 +208,14 @@
       document.getElementById('delivery_lat').value = lat.toFixed(7);
       document.getElementById('delivery_lng').value = lng.toFixed(7);
       if (settings) settings.hidden = true;
-      finish('Location added.');
+      finish(window.FM_t('tma_location_added'));
       haptic('success');
       fillAddress(lat, lng);
     }
 
     function browser() {
       if (!window.isSecureContext || !navigator.geolocation) {
-        finish('Location is not available here. Please type your address.');
+        finish(window.FM_t('tma_location_unavailable'));
         return;
       }
       const ask = (precise) => navigator.geolocation.getCurrentPosition(
@@ -226,8 +226,8 @@
             return;
           }
           finish(err.code === 1
-            ? 'Location permission is blocked. Allow it and try again, or type your address.'
-            : 'Could not get your location. Turn on location on your device, or type your address.');
+            ? window.FM_t('tma_location_blocked')
+            : window.FM_t('tma_location_failed'));
         },
         { enableHighAccuracy: precise, timeout: precise ? 8000 : 15000, maximumAge: precise ? 60000 : 600000 }
       );
@@ -244,7 +244,7 @@
           found(data.latitude, data.longitude);
         } else if (manager.isAccessRequested && !manager.isAccessGranted && settings) {
           settings.hidden = false;
-          finish('Allow location access for this bot, then press the button again.');
+          finish(window.FM_t('tma_location_allow'));
         } else {
           browser();
         }
@@ -253,7 +253,7 @@
 
     locate.addEventListener('click', () => {
       locate.disabled = true;
-      info.textContent = 'Locating...';
+      info.textContent = window.FM_t('tma_locating');
       if (!manager) browser();
       else if (manager.isInited) telegram();
       else manager.init(telegram);

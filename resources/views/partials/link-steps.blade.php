@@ -1,6 +1,6 @@
 {{-- Hisobni bog'lash/birlashtirish qadamlari. $current: 1 = kod tasdiqlandi, 2 = tekshiring va tasdiqlang, 3 = tayyor. --}}
-@php($steps = ['Verify the code', 'Review and confirm', 'Done'])
-<ol aria-label="Steps" style="display:flex;gap:.5rem;list-style:none;padding:0;margin:0 0 1rem;font-size:.75rem;flex-wrap:wrap">
+@php($steps = [__('account.steps.verify'), __('account.steps.review'), __('account.steps.done')])
+<ol aria-label="{{ __('account.steps.aria') }}" style="display:flex;gap:.5rem;list-style:none;padding:0;margin:0 0 1rem;font-size:.75rem;flex-wrap:wrap">
     @foreach ($steps as $i => $label)
         @php($n = $i + 1)
         <li style="display:flex;align-items:center;gap:.35rem;opacity:{{ $n <= $current ? 1 : .5 }};font-weight:{{ $n === $current ? 700 : 400 }}" @if ($n === $current) aria-current="step" @endif>

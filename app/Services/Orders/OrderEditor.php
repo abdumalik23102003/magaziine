@@ -2,7 +2,6 @@
 
 namespace App\Services\Orders;
 
-use App\Services\Reporting\AuditLogger;
 use App\Enums\PaymentStatus;
 use App\Events\OrderEdited;
 use App\Models\Order;
@@ -10,6 +9,7 @@ use App\Models\OrderEditLog;
 use App\Models\OrderItem;
 use App\Models\ProductVariant;
 use App\Models\User;
+use App\Services\Reporting\AuditLogger;
 use App\Support\DeliveryAddress;
 use App\Support\Money;
 use App\Support\OrderTotals;
@@ -79,7 +79,7 @@ class OrderEditor
             $item = $locked->items()->whereKey($itemId)->lockForUpdate()->first();
 
             if (! $item) {
-                throw ValidationException::withMessages(['item' => 'This item is not in the order.']);
+                throw ValidationException::withMessages(['item' => __('This item is not in the order.')]);
             }
 
             return [$this->changeQuantity($locked, $item, max(0, min(CartService::MAX_QTY, $quantity)))];
@@ -101,14 +101,14 @@ class OrderEditor
     public function addCartItems(Order $order, User $user): Order
     {
         if (auth()->id() !== $user->id) {
-            throw new AuthorizationException('The cart belongs to another user.');
+            throw new AuthorizationException(__('The cart belongs to another user.'));
         }
 
         return $this->mutate($order, $user, self::CUSTOMER, null, function (Order $locked): array {
             $lines = $this->cart->summary()['items'];
 
             if ($lines === []) {
-                throw ValidationException::withMessages(['cart' => 'Your cart is empty.']);
+                throw ValidationException::withMessages(['cart' => __('Your cart is empty.')]);
             }
 
             $ops = [];
@@ -198,7 +198,7 @@ class OrderEditor
                 unset($update['delivery_city'], $update['delivery_street']);
             } elseif ($by === self::CUSTOMER) {
                 if (config('geocoding.require_pin')) {
-                    throw ValidationException::withMessages(['address' => 'To change the address, cancel this order and place it again.']);
+                    throw ValidationException::withMessages(['address' => __('To change the address, cancel this order and place it again.')]);
                 }
 
                 // Yangi manzil: eski pin va tafsilotlar yaroqsiz.
@@ -325,22 +325,22 @@ class OrderEditor
     {
         if ($by === self::STAFF) {
             if (! $actor?->isStaff()) {
-                throw new AuthorizationException('Only staff can edit as staff.');
+                throw new AuthorizationException(__('Only staff can edit as staff.'));
             }
 
             if ($order->status->isFinal()) {
-                throw ValidationException::withMessages(['order' => 'This order is closed and cannot be edited.']);
+                throw ValidationException::withMessages(['order' => __('This order is closed and cannot be edited.')]);
             }
 
             return;
         }
 
         if (! $actor || $order->user_id !== $actor->getKey()) {
-            throw new AuthorizationException('This order belongs to another customer.');
+            throw new AuthorizationException(__('This order belongs to another customer.'));
         }
 
         if (! $order->status->isCustomerEditable()) {
-            throw ValidationException::withMessages(['order' => 'This order can no longer be changed.']);
+            throw ValidationException::withMessages(['order' => __('This order can no longer be changed.')]);
         }
     }
 
@@ -351,7 +351,7 @@ class OrderEditor
 
         if ($new === 0) {
             if ($locked->items()->count() <= 1) {
-                throw ValidationException::withMessages(['item' => 'An order needs at least one item. Cancel the order instead.']);
+                throw ValidationException::withMessages(['item' => __('An order needs at least one item. Cancel the order instead.')]);
             }
 
             $this->releaseStock($item->product_variant_id, $old);
@@ -410,7 +410,7 @@ class OrderEditor
         $variant = $variantId ? $this->availableVariant($variantId) : null;
 
         if (! $variant) {
-            throw ValidationException::withMessages(['variant_id' => 'This product is no longer available.']);
+            throw ValidationException::withMessages(['variant_id' => __('This product is no longer available.')]);
         }
 
         $updated = ProductVariant::query()
@@ -422,7 +422,7 @@ class OrderEditor
             $max = (int) floor($already + (float) $variant->stock);
 
             throw ValidationException::withMessages([
-                'quantity' => $max > 0 ? "Only {$max} in stock." : 'Sorry, this item is out of stock.',
+                'quantity' => $max > 0 ? __('Only :count in stock.', ['count' => $max]) : __('Sorry, this item is out of stock.'),
             ]);
         }
 

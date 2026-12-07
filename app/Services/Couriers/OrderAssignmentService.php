@@ -2,13 +2,13 @@
 
 namespace App\Services\Couriers;
 
-use App\Services\Orders\OrderStateMachine;
-use App\Services\Reporting\AuditLogger;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Models\Courier;
 use App\Models\Order;
 use App\Models\User;
+use App\Services\Orders\OrderStateMachine;
+use App\Services\Reporting\AuditLogger;
 use App\Services\Telegram\CourierOrderNotifier;
 use App\Services\Telegram\TelegramNotifier;
 use App\Support\AfterResponse;
@@ -58,15 +58,15 @@ class OrderAssignmentService
             $locked = Order::query()->whereKey($order->getKey())->lockForUpdate()->firstOrFail();
 
             if (! $target) {
-                $this->fail('courier', 'Kuryer topilmadi.');
+                $this->fail('courier', __('Kuryer topilmadi.'));
             }
 
             if (! in_array($locked->status, self::ASSIGNABLE, true)) {
-                $this->fail('order', "Bu holatdagi buyurtmaga kuryer biriktirilmaydi (avval «Ready» holatiga o'tkazing).");
+                $this->fail('order', __("Bu holatdagi buyurtmaga kuryer biriktirilmaydi (avval «Ready» holatiga o'tkazing)."));
             }
 
             if ($this->isPaid($locked)) {
-                $this->fail('order', "Pul allaqachon olingan: kuryerni o'zgartirib bo'lmaydi.");
+                $this->fail('order', __("Pul allaqachon olingan: kuryerni o'zgartirib bo'lmaydi."));
             }
 
             $from = $locked->status;
@@ -79,11 +79,11 @@ class OrderAssignmentService
             $replacing = $previousId !== null && $previousId !== (int) $target->id;
 
             if ($replacing && $reason === null) {
-                $this->fail('reason', 'Kuryerni almashtirish sababini yozing.');
+                $this->fail('reason', __('Kuryerni almashtirish sababini yozing.'));
             }
 
             if ((int) $locked->user_id === (int) $target->user_id && ! Qa::allowsOwnOrders()) {
-                $this->fail('courier', "Kuryer o'z buyurtmasiga biriktirilmaydi.");
+                $this->fail('courier', __("Kuryer o'z buyurtmasiga biriktirilmaydi."));
             }
 
             $this->checkCourier($target, $locked);
@@ -144,7 +144,7 @@ class OrderAssignmentService
     public function unassign(Order $order, User $actor, ?string $reason): Order
     {
         $this->authorize($actor);
-        $reason = $this->clean($reason) ?? $this->fail('reason', 'Sababni yozing.');
+        $reason = $this->clean($reason) ?? $this->fail('reason', __('Sababni yozing.'));
 
         $previousId = DB::transaction(function () use ($order, $actor, $reason): int {
             $courierId = Order::query()->whereKey($order->getKey())->value('courier_id');
@@ -156,7 +156,7 @@ class OrderAssignmentService
             $locked = Order::query()->whereKey($order->getKey())->lockForUpdate()->firstOrFail();
 
             if (! $this->canUnassign($locked)) {
-                $this->fail('order', "Bu buyurtmadan kuryerni olib bo'lmaydi.");
+                $this->fail('order', __("Bu buyurtmadan kuryerni olib bo'lmaydi."));
             }
 
             $previousId = (int) $locked->courier_id;
@@ -182,23 +182,23 @@ class OrderAssignmentService
     private function checkCourier(Courier $courier, Order $order): void
     {
         if (! $courier->isActive() || ! $courier->user?->is_active) {
-            $this->fail('courier', 'Kuryer bloklangan yoki hisobi o\'chirilgan.');
+            $this->fail('courier', __('Kuryer bloklangan yoki hisobi o\'chirilgan.'));
         }
 
         if (! $courier->on_shift) {
-            $this->fail('courier', 'Kuryer smenada emas.');
+            $this->fail('courier', __('Kuryer smenada emas.'));
         }
 
         if ($courier->on_pause) {
-            $this->fail('courier', 'Kuryer pauzada.');
+            $this->fail('courier', __('Kuryer pauzada.'));
         }
 
         if (! $courier->servesApartment($order->apartment_id)) {
-            $this->fail('courier', 'Kuryer boshqa punktga biriktirilgan.');
+            $this->fail('courier', __('Kuryer boshqa punktga biriktirilgan.'));
         }
 
         if ((int) $courier->user_id === (int) $order->user_id && ! Qa::allowsOwnOrders()) {
-            $this->fail('courier', "Kuryer o'z buyurtmasini yetkaza olmaydi.");
+            $this->fail('courier', __("Kuryer o'z buyurtmasini yetkaza olmaydi."));
         }
 
         $busy = Order::query()
@@ -221,7 +221,7 @@ class OrderAssignmentService
     private function authorize(User $actor): void
     {
         if (! $actor->can('assignCourier', Order::class)) {
-            throw new AuthorizationException('Only staff can assign couriers.');
+            throw new AuthorizationException(__('Only staff can assign couriers.'));
         }
     }
 

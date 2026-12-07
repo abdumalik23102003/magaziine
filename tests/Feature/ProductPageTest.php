@@ -77,7 +77,7 @@ class ProductPageTest extends TestCase
 
         $this->get(route('products.show', $product->slug))
             ->assertOk()
-            ->assertSee('More from Fruits')
+            ->assertSee(__('shop.product.more_from', ['category' => 'Fruits']))
             ->assertSee('Sibling Pear');
     }
 }

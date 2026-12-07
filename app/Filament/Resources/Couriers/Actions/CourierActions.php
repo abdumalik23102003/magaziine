@@ -21,27 +21,27 @@ class CourierActions
     {
         return Action::make('addByPhone')
             ->tooltip(Help::tip('courier.add_by_phone'))
-            ->label("Telefon bo'yicha qo'shish")
+            ->label(__("Telefon bo'yicha qo'shish"))
             ->icon('heroicon-o-phone')
             ->color('primary')
-            ->modalHeading('Mavjud mijozni kuryer qilish')
+            ->modalHeading(__('Mavjud mijozni kuryer qilish'))
             ->schema([
                 TextInput::make('phone')
-                    ->label('Mijoz telefoni')
+                    ->label(__('Mijoz telefoni'))
                     ->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('courier.add_by_phone'))
-                    ->helperText("Mijoz saytda yoki botda ro'yxatdan o'tgan va telefonini profiliga yozgan bo'lishi kerak.")
+                    ->helperText(__("Mijoz saytda yoki botda ro'yxatdan o'tgan va telefonini profiliga yozgan bo'lishi kerak."))
                     ->required()
                     ->minLength(7)
                     ->maxLength(32)
                     ->regex('/^[0-9+()\-\s]+$/'),
                 Select::make('vehicle')
-                    ->label('Transport')
+                    ->label(__('Transport'))
                     ->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('courier.vehicle'))
                     ->options(CourierVehicle::class)
                     ->default(CourierVehicle::None->value)
                     ->required(),
                 TextInput::make('delivery_rate')
-                    ->label('Har yetkazish uchun haq (so\'m)')
+                    ->label(__('Har yetkazish uchun haq (so\'m)'))
                     ->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('courier.rate'))
                     ->numeric()
                     ->minValue(0)
@@ -73,12 +73,12 @@ class CourierActions
     {
         return Action::make('invite')
             ->tooltip(Help::tip('courier.invite'))
-            ->label('Taklif havolasi')
+            ->label(__('Taklif havolasi'))
             ->icon('heroicon-o-link')
             ->color('gray')
             ->requiresConfirmation()
-            ->modalHeading('Kuryer taklif havolasi')
-            ->modalDescription("Bir martalik havola yaratiladi va 24 soat amal qiladi. Uni kuryer bo'ladigan odamga yuboring: u botda telefonini yuboradi va kuryer bo'ladi.")
+            ->modalHeading(__('Kuryer taklif havolasi'))
+            ->modalDescription(__("Bir martalik havola yaratiladi va 24 soat amal qiladi. Uni kuryer bo'ladigan odamga yuboring: u botda telefonini yuboradi va kuryer bo'ladi."))
             ->visible(fn (): bool => (bool) auth()->user()?->can('create', Courier::class))
             ->action(function (): void {
                 abort_unless(auth()->user()?->can('create', Courier::class), 403);
@@ -87,7 +87,7 @@ class CourierActions
                 $link = $issued['url'] ?? ('/start '.CourierInviteService::PREFIX.$issued['token']);
 
                 Notification::make()
-                    ->title('Taklif havolasi tayyor (24 soat, bir marta)')
+                    ->title(__('Taklif havolasi tayyor (24 soat, bir marta)'))
                     ->body($link)
                     ->success()
                     ->persistent()
@@ -99,11 +99,11 @@ class CourierActions
     {
         return Action::make('block')
             ->tooltip(Help::tip('courier.block'))
-            ->label('Bloklash')
+            ->label(__('Bloklash'))
             ->icon('heroicon-o-no-symbol')
             ->color('danger')
             ->requiresConfirmation()
-            ->modalDescription("Kuryerning ochiq smenasi yopiladi va u yangi buyurtma ola olmaydi. Mavjud buyurtmalarini qayta biriktirish kerak bo'ladi.")
+            ->modalDescription(__("Kuryerning ochiq smenasi yopiladi va u yangi buyurtma ola olmaydi. Mavjud buyurtmalarini qayta biriktirish kerak bo'ladi."))
             ->visible(fn (Courier $record): bool => $record->isActive() && (bool) auth()->user()?->can('update', $record))
             ->action(fn (Courier $record) => self::run(
                 fn () => app(CourierService::class)->block(self::authorized($record, 'update'), auth()->user()),
@@ -115,7 +115,7 @@ class CourierActions
     {
         return Action::make('unblock')
             ->tooltip(Help::tip('courier.unblock'))
-            ->label('Blokdan chiqarish')
+            ->label(__('Blokdan chiqarish'))
             ->icon('heroicon-o-lock-open')
             ->color('success')
             ->requiresConfirmation()
@@ -130,11 +130,11 @@ class CourierActions
     {
         return Action::make('remove')
             ->tooltip(Help::tip('courier.remove'))
-            ->label('Olib tashlash')
+            ->label(__('Olib tashlash'))
             ->icon('heroicon-o-trash')
             ->color('gray')
             ->requiresConfirmation()
-            ->modalDescription("Kuryerlik olib tashlanadi. Mijoz hisobi va kassa tarixi saqlanadi, kerak bo'lsa qayta qo'shish mumkin.")
+            ->modalDescription(__("Kuryerlik olib tashlanadi. Mijoz hisobi va kassa tarixi saqlanadi, kerak bo'lsa qayta qo'shish mumkin."))
             ->visible(fn (Courier $record): bool => (bool) auth()->user()?->can('delete', $record))
             ->action(fn (Courier $record) => self::run(
                 fn () => app(CourierService::class)->remove(self::authorized($record, 'delete'), auth()->user()),
@@ -154,11 +154,11 @@ class CourierActions
         try {
             $callback();
         } catch (ValidationException $e) {
-            Notification::make()->title((string) collect($e->errors())->flatten()->first())->danger()->send();
+            Notification::make()->title(__((string) collect($e->errors())->flatten()->first()))->danger()->send();
 
             return;
         }
 
-        Notification::make()->title($success)->success()->send();
+        Notification::make()->title(__($success))->success()->send();
     }
 }

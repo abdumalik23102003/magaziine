@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Models\Apartment;
 use App\Services\Reporting\SalesAnalytics;
 use Filament\Forms\Components\Select;
@@ -13,20 +14,21 @@ use Filament\Schemas\Schema;
 class Dashboard extends BaseDashboard
 {
     use HasFiltersForm;
+    use TranslatesPageLabels;
 
     public function filtersForm(Schema $schema): Schema
     {
         return $schema->components([
             Select::make('period')
-                ->label('Davr')
-                ->options(collect(SalesAnalytics::PERIODS)->mapWithKeys(fn (int $d): array => [$d => $d.' kun'])->all())
+                ->label(__('Davr'))
+                ->options(collect(SalesAnalytics::PERIODS)->mapWithKeys(fn (int $d): array => [$d => __(':count kun', ['count' => $d])])->all())
                 ->default(30)
                 ->native(false)
                 ->selectablePlaceholder(false),
             Select::make('apartment_id')
-                ->label('Punkt')
+                ->label(__('Punkt'))
                 ->options(fn (): array => Apartment::query()->orderBy('name')->pluck('name', 'id')->all())
-                ->placeholder('Hamma punkt')
+                ->placeholder(__('Hamma punkt'))
                 ->native(false)
                 ->visible(fn (): bool => (bool) auth()->user()?->isAdmin()),
         ]);

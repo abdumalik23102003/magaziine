@@ -2,7 +2,6 @@
 
 namespace App\Services\Couriers;
 
-use App\Services\Reporting\AuditLogger;
 use App\Enums\CourierStatus;
 use App\Enums\CourierVehicle;
 use App\Enums\OrderStatus;
@@ -11,6 +10,7 @@ use App\Models\Courier;
 use App\Models\CourierShift;
 use App\Models\Order;
 use App\Models\User;
+use App\Services\Reporting\AuditLogger;
 use App\Support\Money;
 use BackedEnum;
 use Illuminate\Support\Facades\DB;
@@ -41,11 +41,11 @@ class CourierService
             ->get();
 
         if ($matches->isEmpty()) {
-            $this->fail('phone', 'No customer with this phone number.');
+            $this->fail('phone', __('No customer with this phone number.'));
         }
 
         if ($matches->count() > 1) {
-            $this->fail('phone', 'Several customers share this phone number. Use the invite link instead.');
+            $this->fail('phone', __('Several customers share this phone number. Use the invite link instead.'));
         }
 
         return $matches->first();
@@ -65,18 +65,18 @@ class CourierService
             $account = User::query()->whereKey($user->getKey())->lockForUpdate()->firstOrFail();
 
             if (! $account->is_active) {
-                $this->fail('user', 'This account is disabled.');
+                $this->fail('user', __('This account is disabled.'));
             }
 
             // Xodim va hamkor hisoblari kuryer bo'lmaydi: kuryer oddiy mijoz hisobida ishlaydi.
             if (! $account->hasRole(UserRole::Customer)) {
-                $this->fail('user', 'Only customer accounts can become couriers.');
+                $this->fail('user', __('Only customer accounts can become couriers.'));
             }
 
             $existing = Courier::withTrashed()->where('user_id', $account->id)->lockForUpdate()->first();
 
             if ($existing && ! $existing->trashed()) {
-                $this->fail('user', 'This user is already a courier.');
+                $this->fail('user', __('This user is already a courier.'));
             }
 
             $attributes = [
@@ -131,7 +131,7 @@ class CourierService
         if (array_key_exists('vehicle', $data)) {
             $changes['vehicle'] = $data['vehicle'] instanceof CourierVehicle
                 ? $data['vehicle']
-                : (CourierVehicle::tryFrom((string) $data['vehicle']) ?? $this->fail('vehicle', 'Unknown vehicle.'));
+                : (CourierVehicle::tryFrom((string) $data['vehicle']) ?? $this->fail('vehicle', __('Unknown vehicle.')));
         }
 
         if (array_key_exists('delivery_rate', $data)) {
@@ -216,7 +216,7 @@ class CourierService
                 ->exists();
 
             if ($busy) {
-                $this->fail('courier', 'This courier has active orders. Reassign them first.');
+                $this->fail('courier', __('This courier has active orders. Reassign them first.'));
             }
 
             $this->closeShifts($locked, $by);
@@ -233,7 +233,7 @@ class CourierService
         $value = Str::squish($phone);
 
         if (mb_strlen($value) < 7 || mb_strlen($value) > 32 || ! preg_match('/^[0-9+()\-\s]+$/', $value)) {
-            $this->fail('phone', 'Enter a valid phone number.');
+            $this->fail('phone', __('Enter a valid phone number.'));
         }
 
         return $value;
@@ -242,7 +242,7 @@ class CourierService
     private function rate(string|int|float|null $rate): string
     {
         if (! is_numeric($rate) || (float) $rate < 0 || (float) $rate > 999999999) {
-            $this->fail('delivery_rate', 'The delivery rate must be a number from 0.');
+            $this->fail('delivery_rate', __('The delivery rate must be a number from 0.'));
         }
 
         return Money::format(Money::cents($rate));

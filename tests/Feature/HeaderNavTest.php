@@ -16,7 +16,7 @@ class HeaderNavTest extends TestCase
 
         $response = $this->get('/')
             ->assertOk()
-            ->assertSeeInOrder(['All Departments', 'Sahifalar', 'Katalog', 'data-fit-pills', 'Bakery', 'Special Deals %', 'cursor-toggle'], false);
+            ->assertSeeInOrder([__('site.nav.all_departments'), __('site.nav.pages'), __('site.nav.catalog'), 'data-fit-pills', 'Bakery', __('site.nav.deals'), 'cursor-toggle'], false);
 
         $this->assertSame(1, substr_count($response->getContent(), 'data-fit-pills'));
     }

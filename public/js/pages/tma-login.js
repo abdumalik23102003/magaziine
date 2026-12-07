@@ -27,15 +27,15 @@
 
   async function signIn() {
     if (!tg || !tg.initData) {
-      show('Open this shop from the Telegram bot.', false);
+      show(window.FM_t('tma_open_from_bot'), false);
       return;
     }
     if (recent().length >= 3) {
-      show('Could not keep you signed in. Cookies may be blocked: try the Telegram mobile app.', true);
+      show(window.FM_t('tma_cookies_blocked'), true);
       return;
     }
 
-    show('Signing you in...', false);
+    show(window.FM_t('tma_signing_in'), false);
 
     try {
       const res = await fetch(box.dataset.url, {
@@ -51,8 +51,8 @@
       });
       const data = await res.json().catch(() => ({}));
 
-      if (res.status === 419) throw new Error('Session could not be created. Close the shop and open it again.');
-      if (!res.ok || !data.redirect) throw new Error(data.message || 'Sign in failed.');
+      if (res.status === 419) throw new Error(window.FM_t('tma_session_failed'));
+      if (!res.ok || !data.redirect) throw new Error(data.message || window.FM_t('tma_signin_failed'));
 
       remember(recent().concat(Date.now()));
       window.location.replace(data.redirect);

@@ -29,6 +29,10 @@ use App\Services\Geocoding\Geocoder;
 use App\Services\Geocoding\NominatimGeocoder;
 use App\Services\Orders\CartService;
 use App\Services\Orders\WishlistService;
+use Filament\Forms\Components\Field;
+use Filament\Infolists\Components\Entry;
+use Filament\Tables\Columns\Column;
+use Filament\Tables\Filters\BaseFilter;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
@@ -121,5 +125,16 @@ class AppServiceProvider extends ServiceProvider
                 'wishlistData' => app(WishlistService::class)->summary(),
             ]);
         });
+
+        $this->translateFilamentLabels();
+    }
+
+    /** Filament maydon nomidan yasagan label (masalan "Name", "Status") ham joriy tilga tarjima qilinadi. */
+    private function translateFilamentLabels(): void
+    {
+        Field::configureUsing(fn (Field $field) => $field->translateLabel());
+        Column::configureUsing(fn (Column $column) => $column->translateLabel());
+        BaseFilter::configureUsing(fn (BaseFilter $filter) => $filter->translateLabel());
+        Entry::configureUsing(fn (Entry $entry) => $entry->translateLabel());
     }
 }

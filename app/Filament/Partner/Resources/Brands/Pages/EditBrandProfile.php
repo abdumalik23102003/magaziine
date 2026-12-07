@@ -2,6 +2,7 @@
 
 namespace App\Filament\Partner\Resources\Brands\Pages;
 
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Filament\Partner\Resources\Brands\BrandProfileResource;
 use App\Services\Catalog\BrandStoryService;
 use Filament\Resources\Pages\EditRecord;
@@ -10,6 +11,8 @@ use Illuminate\Support\Arr;
 
 class EditBrandProfile extends EditRecord
 {
+    use TranslatesPageLabels;
+
     protected static string $resource = BrandProfileResource::class;
 
     /** Faqat ruxsat etilgan maydonlar: slug, is_featured, is_active va nomga tegib bo'lmaydi. */

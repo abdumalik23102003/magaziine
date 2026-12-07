@@ -90,7 +90,7 @@ class SupportChatService
             && ! $conversation->messages()->where('sender_type', SenderType::System->value)->exists()) {
             $system = $conversation->messages()->create([
                 'sender_type' => SenderType::System,
-                'body' => config('support.offline_message'),
+                'body' => __(config('support.offline_message')),
             ]);
             event(new MessageSent($system));
         }

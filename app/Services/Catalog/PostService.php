@@ -160,7 +160,7 @@ class PostService
         $reason = trim($reason);
 
         if ($reason === '') {
-            throw new DomainException('A rejection reason is required.');
+            throw new DomainException(__('A rejection reason is required.'));
         }
 
         return $this->move($post, PostStatus::Rejected, [

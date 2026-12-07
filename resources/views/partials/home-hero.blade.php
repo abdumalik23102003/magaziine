@@ -5,23 +5,23 @@
 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 <div class="lg:col-span-7">
 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-mono font-bold tracking-wider uppercase mb-6">
-<i class="bi bi-patch-check-fill text-primary"></i> 100% Farm Verified Guarantee
+<i class="bi bi-patch-check-fill text-primary"></i> {{ __('home.hero.badge') }}
           </div>
 <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-text-crisp leading-[1.08] mb-6">
-            ORGANIC FRESHNESS <br/>
+            {{ __('home.hero.title') }} <br/>
 <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-emerald-400 to-accent-lime">
-              REDEFINING HARVEST.
+              {{ __('home.hero.title_accent') }}
             </span>
 </h1>
 <p class="text-base sm:text-lg text-text-muted max-w-xl mb-8 leading-relaxed">
-            Harvested each dawn from certified sustainable partner micro-farms. High-density nutrients, crisp seasonal produce, and uncompromised clean staples delivered with racing precision.
+            {{ __('home.hero.text') }}
           </p>
 <div class="flex flex-wrap items-center gap-4">
 <a href="{{ route('catalog.index') }}" class="water-ripple-target neon-glow-btn px-8 py-3.5 rounded-full bg-primary text-surface-obsidian font-display font-bold text-sm tracking-wide uppercase flex items-center gap-2 hover:bg-emerald-400 transition-all cursor-pointer">
-<i class="bi bi-bag-check-fill text-base"></i> <span>Start Shopping</span>
+<i class="bi bi-bag-check-fill text-base"></i> <span>{{ __('home.hero.shop') }}</span>
 </a>
 <a href="{{ route('catalog.index', ['discounted' => 1]) }}" class="water-ripple-target px-7 py-3.5 rounded-full bg-surface-carbon/80 border border-border-glass hover:border-primary/50 text-text-crisp font-display font-semibold text-sm tracking-wide uppercase transition-all backdrop-blur cursor-pointer">
-<i class="bi bi-percent text-accent-lime mr-1"></i> <span>Browse Weekly Deals</span>
+<i class="bi bi-percent text-accent-lime mr-1"></i> <span>{{ __('home.hero.deals') }}</span>
 </a>
 </div>
 </div>
@@ -35,26 +35,26 @@
 <!-- Interactive Physics Bounded Sphere Stage -->
 <div class="hero-orbit-stage" id="physics-sphere">
 <!-- Avocado -->
-<div class="floating-fruit fruit-avocado" id="fruit-item-0" title="Organic Hass Avocado (Drag &amp; Throw!)">
+<div class="floating-fruit fruit-avocado" id="fruit-item-0" title="{{ __('home.hero.avocado') }}">
     🥑
   </div>
 <!-- Broccoli -->
-<div class="floating-fruit fruit-broccoli" id="fruit-item-1" title="Crisp Farm Broccoli (Drag &amp; Throw!)">
+<div class="floating-fruit fruit-broccoli" id="fruit-item-1" title="{{ __('home.hero.broccoli') }}">
     🥦
   </div>
 <!-- Orange -->
-<div class="floating-fruit fruit-orange" id="fruit-item-2" title="Sweet Valencia Orange (Drag &amp; Throw!)">
+<div class="floating-fruit fruit-orange" id="fruit-item-2" title="{{ __('home.hero.orange') }}">
     🍊
   </div>
 <!-- Strawberry -->
-<div class="floating-fruit fruit-strawberry" id="fruit-item-3" title="Alpine Strawberry (Drag &amp; Throw!)">
+<div class="floating-fruit fruit-strawberry" id="fruit-item-3" title="{{ __('home.hero.strawberry') }}">
     🍓
   </div>
 </div>
 </div>
 <!-- Drag & Throw Helper Hint Chip -->
 <div class="mt-3 px-3.5 py-1.5 rounded-full bg-surface-carbon/90 border border-primary/30 backdrop-blur text-[11px] font-mono text-primary flex items-center gap-1.5 shadow-[0_0_12px_rgba(0,245,155,0.15)] select-none">
-<span>⚡ Drag &amp; throw fresh harvest inside the sphere!</span>
+<span>{{ __('home.hero.drag_hint') }}</span>
 </div>
 <!-- Express Delivery Float Badge -->
 <div class="mt-3 px-5 py-3 rounded-2xl bg-surface-obsidian/95 border border-primary/30 backdrop-blur-md shadow-xl flex items-center gap-3">
@@ -62,8 +62,8 @@
 <i class="bi bi-lightning-charge-fill text-sm"></i>
 </div>
 <div class="text-left text-xs font-mono">
-<span class="text-zinc-400 uppercase">Express Dispatch:</span>
-<div class="text-primary font-bold">ARRIVING IN 35-45 MINS</div>
+<span class="text-zinc-400 uppercase">{{ __('home.hero.dispatch') }}</span>
+<div class="text-primary font-bold">{{ __('home.hero.arriving') }}</div>
 </div>
 </div>
 </div>

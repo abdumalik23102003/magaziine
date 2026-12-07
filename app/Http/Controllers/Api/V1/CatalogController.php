@@ -45,7 +45,7 @@ class CatalogController extends ApiController
 
     public function product(string $slug, ProductCatalog $catalog): JsonResponse
     {
-        $product = $catalog->find($slug) ?? throw new NotFoundHttpException('Product not found.');
+        $product = $catalog->find($slug) ?? throw new NotFoundHttpException(__('Product not found.'));
 
         return $this->respond((new ProductResource($product))->resolve());
     }

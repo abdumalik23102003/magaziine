@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Enums\OrderStatus;
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Jobs\ResetDemoData;
 use App\Models\Courier;
 use App\Models\Order;
@@ -30,6 +31,8 @@ use Livewire\Attributes\Computed;
  */
 class QaOrderConsole extends Page
 {
+    use TranslatesPageLabels;
+
     /** Xodim to'g'ridan-to'g'ri o'tkaza oladigan holatlar (qolganlari kuryer/kassa tugmalari orqali). */
     private const STAFF_TARGETS = ['confirmed', 'preparing', 'ready', 'cancelled'];
 
@@ -232,7 +235,7 @@ class QaOrderConsole extends Page
     {
         $this->run(function (): void {
             $order = $this->currentOrder();
-            app(CourierOrderService::class)->fail($this->orderCourier($order), $order->id, $this->failReason, 'QA konsol');
+            app(CourierOrderService::class)->fail($this->orderCourier($order), $order->id, $this->failReason, __('QA konsol'));
         }, '"Yetkazilmadi" deb belgilandi');
     }
 
@@ -264,13 +267,13 @@ class QaOrderConsole extends Page
     {
         return [
             Action::make('resetDemo')
-                ->label('Demo qayta yaratish')
+                ->label(__('Demo qayta yaratish'))
                 ->icon('heroicon-o-arrow-path')
                 ->color('gray')
                 ->visible(fn (): bool => DemoGuard::isAllowed())
                 ->requiresConfirmation()
-                ->modalHeading("Demo ma'lumot noldan qayta yaratilsinmi?")
-                ->modalDescription("Barcha buyurtma, mahsulot, foydalanuvchi va yuklangan fayllar o'chib, demo to'plam qayta yaratiladi. Hisoblar: admin@demo.test (parol: password).")
+                ->modalHeading(__("Demo ma'lumot noldan qayta yaratilsinmi?"))
+                ->modalDescription(__("Barcha buyurtma, mahsulot, foydalanuvchi va yuklangan fayllar o'chib, demo to'plam qayta yaratiladi. Hisoblar: admin@demo.test (parol: password)."))
                 ->action(function (): void {
                     $this->guard();
                     DemoGuard::assertAllowed();
@@ -280,7 +283,7 @@ class QaOrderConsole extends Page
                     $this->orderId = null;
                     unset($this->orders, $this->order, $this->couriers, $this->staffTargets, $this->forceTargets);
 
-                    Notification::make()->success()->title("Demo qayta yaratildi (yoki navbatga qo'yildi)")->send();
+                    Notification::make()->success()->title(__("Demo qayta yaratildi (yoki navbatga qo'yildi)"))->send();
                 }),
         ];
     }
@@ -336,18 +339,18 @@ class QaOrderConsole extends Page
 
             return;
         } catch (ModelNotFoundException) {
-            $this->fail('Topilmadi yoki bu amal hozir mumkin emas.');
+            $this->fail(__('Topilmadi yoki bu amal hozir mumkin emas.'));
 
             return;
         }
 
         unset($this->orders, $this->order, $this->couriers, $this->staffTargets, $this->forceTargets);
 
-        Notification::make()->success()->title($success)->send();
+        Notification::make()->success()->title(__($success))->send();
     }
 
     private function fail(string $message): void
     {
-        Notification::make()->danger()->title($message !== '' ? $message : 'Xatolik')->send();
+        Notification::make()->danger()->title($message !== '' ? __($message) : __('Xatolik'))->send();
     }
 }

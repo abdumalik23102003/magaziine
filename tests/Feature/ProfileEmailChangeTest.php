@@ -157,10 +157,10 @@ class ProfileEmailChangeTest extends TestCase
     public function test_the_profile_page_offers_the_email_form(): void
     {
         $withEmail = User::factory()->create(['email' => 'has@example.test']);
-        $this->actingAs($withEmail)->get('/profile')->assertOk()->assertSee('Change email');
+        $this->actingAs($withEmail)->get('/profile')->assertOk()->assertSee(__('account.profile.change_email'));
 
         $without = User::factory()->create(['email' => null, 'email_verified_at' => null]);
-        $this->actingAs($without)->get('/profile')->assertOk()->assertSee('Add email');
+        $this->actingAs($without)->get('/profile')->assertOk()->assertSee(__('account.profile.add_email'));
     }
 
     public function test_the_verify_page_renders_with_a_pending_request(): void

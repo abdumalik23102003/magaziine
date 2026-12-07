@@ -74,8 +74,8 @@ class CheckoutMapTest extends TestCase
             ->assertSee('name="house_number"', false)
             ->assertSee('name="entrance"', false)
             ->assertSee('name="floor"', false)
-            ->assertSee('Recipient name')
-            ->assertSee('Delivery instructions');
+            ->assertSee(__('checkout.recipient_name'))
+            ->assertSee(__('checkout.note'));
     }
 
     public function test_order_keeps_coordinates_and_structured_address(): void
@@ -95,7 +95,7 @@ class CheckoutMapTest extends TestCase
         $this->assertTrue($order->hasLocation());
         $this->assertStringContainsString('yandex.uz/maps', $order->map_url);
 
-        $this->actingAs($user)->get(route('orders.show', $order))->assertOk()->assertSee('View on map');
+        $this->actingAs($user)->get(route('orders.show', $order))->assertOk()->assertSee(__('checkout.order.view_map'));
     }
 
     public function test_manual_address_without_a_pin_still_works(): void

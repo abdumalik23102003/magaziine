@@ -2,12 +2,12 @@
 
 namespace App\Services\Orders;
 
-use App\Services\Apartments\ApartmentResolution;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Models\Order;
 use App\Models\ProductVariant;
 use App\Models\User;
+use App\Services\Apartments\ApartmentResolution;
 use App\Support\Money;
 use App\Support\OrderTotals;
 use Illuminate\Support\Arr;
@@ -30,7 +30,7 @@ class OrderService
             $summary = $this->cart->summary();
 
             if ($summary['items'] === []) {
-                throw ValidationException::withMessages(['cart' => 'Your cart is empty.']);
+                throw ValidationException::withMessages(['cart' => __('Your cart is empty.')]);
             }
 
             $subtotal = $summary['subtotal_cents'];

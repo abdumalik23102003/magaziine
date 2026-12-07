@@ -15,10 +15,10 @@ enum CourierVehicle: string implements HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::None => "Yo'q (piyoda)",
-            self::Bike => 'Velosiped',
-            self::Moto => 'Moto',
-            self::Car => 'Mashina',
+            self::None => __("Yo'q (piyoda)"),
+            self::Bike => __('Velosiped'),
+            self::Moto => __('Moto'),
+            self::Car => __('Mashina'),
         };
     }
 }

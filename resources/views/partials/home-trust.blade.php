@@ -5,8 +5,8 @@
 <i class="bi bi-truck"></i>
 </div>
 <div>
-<h4 class="font-display font-bold text-sm text-text-crisp">Speedy Delivery</h4>
-<p class="text-xs text-text-muted mt-0.5">Complimentary &gt; $35</p>
+<h4 class="font-display font-bold text-sm text-text-crisp">{{ __('home.trust.delivery') }}</h4>
+<p class="text-xs text-text-muted mt-0.5">{{ __('home.trust.delivery_text', ['amount' => \App\Support\Money::display(config('shop.free_delivery_from'))]) }}</p>
 </div>
 </div>
 <div class="dark-glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
@@ -14,8 +14,8 @@
 <i class="bi bi-shield-check"></i>
 </div>
 <div>
-<h4 class="font-display font-bold text-sm text-text-crisp">100% Organic</h4>
-<p class="text-xs text-text-muted mt-0.5">Verified local origins</p>
+<h4 class="font-display font-bold text-sm text-text-crisp">{{ __('home.trust.organic') }}</h4>
+<p class="text-xs text-text-muted mt-0.5">{{ __('home.trust.organic_text') }}</p>
 </div>
 </div>
 <div class="dark-glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
@@ -23,8 +23,8 @@
 <i class="bi bi-arrow-repeat"></i>
 </div>
 <div>
-<h4 class="font-display font-bold text-sm text-text-crisp">Instant Refund</h4>
-<p class="text-xs text-text-muted mt-0.5">Zero friction guarantee</p>
+<h4 class="font-display font-bold text-sm text-text-crisp">{{ __('home.trust.refund') }}</h4>
+<p class="text-xs text-text-muted mt-0.5">{{ __('home.trust.refund_text') }}</p>
 </div>
 </div>
 <div class="dark-glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
@@ -32,8 +32,8 @@
 <i class="bi bi-headset"></i>
 </div>
 <div>
-<h4 class="font-display font-bold text-sm text-text-crisp">24/7 Expert Help</h4>
-<p class="text-xs text-text-muted mt-0.5">Direct line support</p>
+<h4 class="font-display font-bold text-sm text-text-crisp">{{ __('home.trust.help') }}</h4>
+<p class="text-xs text-text-muted mt-0.5">{{ __('home.trust.help_text') }}</p>
 </div>
 </div>
 </div>

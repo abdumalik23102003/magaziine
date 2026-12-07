@@ -13,6 +13,7 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
 use App\Support\Demo\DemoGuard;
+use App\Support\Demo\DemoImageFactory;
 use App\Support\Demo\DemoReset;
 use App\Support\Settings;
 use Database\Seeders\BaseSeeder;
@@ -83,6 +84,7 @@ class DemoSeederTest extends TestCase
 
         $referenced = collect(Product::query()->with('images')->get()->flatMap->images->pluck('path'));
         $this->assertTrue($referenced->every(fn (string $path): bool => $disk->exists($path)));
+        $this->assertTrue($referenced->every(fn (string $path): bool => $disk->get($path) === file_get_contents((string) DemoImageFactory::photoPath(substr($path, 0, -4)))), 'Har demo mahsulotda tayyor fotosurat bo\'lishi kerak.');
     }
 
     public function test_the_same_seed_gives_the_same_numbers(): void

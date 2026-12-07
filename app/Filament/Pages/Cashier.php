@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Filament\Pages\Concerns\BuildsCashierQueue;
 use App\Filament\Pages\Concerns\ConfirmsCashierPayment;
 use App\Filament\Pages\Concerns\FiltersCashierOrders;
@@ -29,6 +30,7 @@ class Cashier extends Page
     use FiltersCashierOrders;
     use HandlesCashierActions;
     use ManagesCourierMoney;
+    use TranslatesPageLabels;
 
     private const LIMIT = 60;
 

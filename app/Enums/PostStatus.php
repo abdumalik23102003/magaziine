@@ -16,10 +16,10 @@ enum PostStatus: string implements HasColor, HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::Draft => 'Draft',
-            self::Pending => 'Pending review',
-            self::Published => 'Published',
-            self::Rejected => 'Rejected',
+            self::Draft => __('Draft'),
+            self::Pending => __('Pending review'),
+            self::Published => __('Published'),
+            self::Rejected => __('Rejected'),
         };
     }
 

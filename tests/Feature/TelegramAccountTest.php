@@ -17,6 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
@@ -146,13 +147,13 @@ class TelegramAccountTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->actingAs($user)->get('/settings')->assertOk()->assertSee('Connect Telegram');
+        $this->actingAs($user)->get('/settings')->assertOk()->assertSee(__('account.telegram.connect'));
 
         $this->post('/settings/telegram')->assertRedirect(route('settings').'#telegram')
             ->assertSessionHas('telegram_link', fn (string $link) => str_starts_with($link, 'https://t.me/foodmart_test_bot?start=link_'));
 
         $this->assertSame(1, TelegramToken::query()->where('user_id', $user->id)->count());
-        $this->get('/settings')->assertSee('Open Telegram');
+        $this->get('/settings')->assertSee(__('account.telegram.open'));
     }
 
     public function test_connect_reports_a_missing_bot(): void
@@ -186,8 +187,8 @@ class TelegramAccountTest extends TestCase
         $user = $this->linked();
         $token = app(TelegramLinkService::class)->issue($user, TelegramLinkService::LOGIN);
 
-        $this->get("/telegram/login/{$token}")->assertOk()->assertSee('Continue as');
-        $this->get("/telegram/login/{$token}")->assertOk()->assertSee('Continue as');
+        $this->get("/telegram/login/{$token}")->assertOk()->assertSee(Str::before(__('account.telegram.continue_as'), ':name'));
+        $this->get("/telegram/login/{$token}")->assertOk()->assertSee(Str::before(__('account.telegram.continue_as'), ':name'));
         $this->assertGuest();
 
         $this->post("/telegram/login/{$token}")->assertRedirect(route('profile'));
@@ -196,7 +197,7 @@ class TelegramAccountTest extends TestCase
         $this->post('/logout');
         $this->post("/telegram/login/{$token}")->assertRedirect(route('telegram.login', $token));
         $this->assertGuest();
-        $this->get("/telegram/login/{$token}")->assertSee('This link has expired');
+        $this->get("/telegram/login/{$token}")->assertSee(__('account.telegram.expired'));
     }
 
     public function test_staff_accounts_never_use_telegram_sign_in(): void
@@ -268,7 +269,7 @@ class TelegramAccountTest extends TestCase
     {
         $user = $this->placeholder();
 
-        $this->actingAs($user)->get('/profile')->assertOk()->assertSee('Set a password')->assertSee('No email added');
+        $this->actingAs($user)->get('/profile')->assertOk()->assertSee(__('account.profile.set_password'))->assertSee(__('account.profile.no_email'));
         $this->put('/profile', ['name' => 'New', 'email' => 'typed@example.test'])->assertSessionHasNoErrors();
         $this->assertTrue($user->refresh()->isTelegramPlaceholder());
         $user->forceFill(['email' => 'real@example.test', 'email_verified_at' => now()])->save();

@@ -6,6 +6,7 @@ use App\Models\Brand;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class BlogExtrasTest extends TestCase
@@ -36,7 +37,7 @@ class BlogExtrasTest extends TestCase
     {
         Post::factory()->published()->create(['title' => 'Plain Title']);
 
-        $this->get('/blog?q=%25')->assertOk()->assertDontSee('Plain Title')->assertSee('No posts match your search');
+        $this->get('/blog?q=%25')->assertOk()->assertDontSee('Plain Title')->assertSee(__('blog.no_match'));
     }
 
     public function test_brand_filter_and_dropdown(): void
@@ -88,7 +89,7 @@ class BlogExtrasTest extends TestCase
         $this->actingAs($partner)->get('/blog/my-draft')
             ->assertOk()
             ->assertSee('My Draft')
-            ->assertSee('Preview');
+            ->assertSee(Str::before(__('blog.preview'), ':status'), false);
 
         $this->actingAs($partner)->get('/blog/their-draft')->assertNotFound();
     }
@@ -106,7 +107,7 @@ class BlogExtrasTest extends TestCase
         Post::factory()->pending()->create(['slug' => 'queued']);
         Post::factory()->create(['slug' => 'secret']);
 
-        $this->actingAs(User::factory()->admin()->create())->get('/blog/queued')->assertOk()->assertSee('Preview');
+        $this->actingAs(User::factory()->admin()->create())->get('/blog/queued')->assertOk()->assertSee(Str::before(__('blog.preview'), ':status'), false);
         $this->actingAs(User::factory()->admin()->create())->get('/blog/secret')->assertOk();
 
         $moderator = User::factory()->moderator()->create();
@@ -130,7 +131,7 @@ class BlogExtrasTest extends TestCase
         $post = Post::factory()->published()->create(['slug' => 'popular', 'updated_at' => now()->subDays(3)]);
         $before = $post->fresh()->updated_at->timestamp;
 
-        $this->get('/blog/popular')->assertOk()->assertSee('1 view');
+        $this->get('/blog/popular')->assertOk()->assertSee(trans_choice('blog.views', 1, ['count' => 1]));
 
         $this->assertSame(1, (int) $post->fresh()->views);
         $this->assertSame($before, $post->fresh()->updated_at->timestamp);

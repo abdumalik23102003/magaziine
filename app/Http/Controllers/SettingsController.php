@@ -25,13 +25,13 @@ class SettingsController extends Controller
 
         $avatars->store($request->user(), $request->file('avatar'));
 
-        return redirect()->route('settings')->with('status', 'Profile photo updated.');
+        return redirect()->route('settings')->with('status', __('flash.profile.photo_updated'));
     }
 
     public function destroyAvatar(Request $request, AvatarService $avatars): RedirectResponse
     {
         $avatars->remove($request->user());
 
-        return redirect()->route('settings')->with('status', 'Profile photo removed.');
+        return redirect()->route('settings')->with('status', __('flash.profile.photo_removed'));
     }
 }

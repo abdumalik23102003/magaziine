@@ -7,6 +7,7 @@ use App\Models\LoginCode;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use RuntimeException;
 use Tests\TestCase;
@@ -92,7 +93,7 @@ class RegisterEmailVerificationTest extends TestCase
     {
         $unverified = User::factory()->unverified()->create(['email' => 'u@example.test']);
 
-        $this->actingAs($unverified)->get('/')->assertOk()->assertSee('is not verified yet');
+        $this->actingAs($unverified)->get('/')->assertOk()->assertSee(Str::after(__('site.banner.email_unverified'), ':email'));
         $this->actingAs($unverified)->get('/profile')->assertOk()->assertDontSee('is not verified yet');
 
         $this->actingAs(User::factory()->create())->get('/')->assertOk()->assertDontSee('is not verified yet');

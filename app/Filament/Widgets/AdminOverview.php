@@ -24,12 +24,12 @@ class AdminOverview extends StatsOverviewWidget
         $s = app(DashboardStatsService::class)->admin();
 
         return [
-            Stat::make('Buyurtmalar', $s['orders'])->description('Kutilayotgan: '.($s['pending_orders'] ?? 0)),
-            Stat::make('Tushum', Money::display($s['sales']))->description('Bekor qilinganlarsiz'),
-            Stat::make('Tugagan variantlar', $s['out_of_stock'] ?? 0)->color(($s['out_of_stock'] ?? 0) > 0 ? 'danger' : 'gray'),
-            Stat::make('Foydalanuvchilar', $s['users']),
-            Stat::make('Moderatsiya navbati', $s['queue']),
-            Stat::make('Ochiq murojaatlar', $s['open_conversations']),
+            Stat::make(__('Buyurtmalar'), $s['orders'])->description(__('Kutilayotgan: :count', ['count' => $s['pending_orders'] ?? 0])),
+            Stat::make(__('Tushum'), Money::display($s['sales']))->description(__('Bekor qilinganlarsiz')),
+            Stat::make(__('Tugagan variantlar'), $s['out_of_stock'] ?? 0)->color(($s['out_of_stock'] ?? 0) > 0 ? 'danger' : 'gray'),
+            Stat::make(__('Foydalanuvchilar'), $s['users']),
+            Stat::make(__('Moderatsiya navbati'), $s['queue']),
+            Stat::make(__('Ochiq murojaatlar'), $s['open_conversations']),
         ];
     }
 }

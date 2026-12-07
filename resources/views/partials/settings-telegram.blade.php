@@ -8,25 +8,25 @@
 
     @if ($user->telegram_id)
         <p class="mt-2 text-sm text-text-muted">
-            Connected{{ $user->telegram_username ? ' as @'.$user->telegram_username : '' }}.
-            Your cart, favorites and orders are the same on the website, in the bot and in the Mini App.
+            {{ $user->telegram_username ? __('account.telegram.connected_as', ['username' => $user->telegram_username]) : __('account.telegram.connected') }}
+            {{ __('account.telegram.same_account') }}
         </p>
     @elseif (! $user->hasRole(\App\Enums\UserRole::Customer))
-        <p class="mt-2 text-sm text-text-muted">Staff and partner accounts sign in with email and password only. Use a customer account to connect Telegram.</p>
+        <p class="mt-2 text-sm text-text-muted">{{ __('account.telegram.staff') }}</p>
     @else
-        <p class="mt-2 text-sm text-text-muted">Connect your Telegram to use one account on the website, in the bot and in the Mini App, and to get order updates.</p>
+        <p class="mt-2 text-sm text-text-muted">{{ __('account.telegram.intro') }}</p>
 
         @if (session('telegram_link'))
             <div class="mt-4 rounded-2xl border border-primary/30 bg-primary/10 p-4">
-                <a href="{{ session('telegram_link') }}" target="_blank" rel="noopener" class="water-ripple-target inline-block rounded-full bg-primary px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-black">Open Telegram</a>
-                <p class="mt-3 text-xs text-text-muted">Then press <b>Start</b> and confirm. The link works once, for 10 minutes. If the button does nothing, send this to the bot:</p>
+                <a href="{{ session('telegram_link') }}" target="_blank" rel="noopener" class="water-ripple-target inline-block rounded-full bg-primary px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-black">{{ __('account.telegram.open') }}</a>
+                <p class="mt-3 text-xs text-text-muted">{!! __('account.telegram.link_hint', ['start' => '<b>Start</b>']) !!}</p>
                 <code class="mt-1 block break-all text-xs text-text-crisp">{{ session('telegram_command') }}</code>
             </div>
         @endif
 
         <form method="POST" action="{{ route('settings.telegram.connect') }}" class="mt-4">
             @csrf
-            <button type="submit" class="water-ripple-target rounded-full border border-primary/40 bg-primary/10 px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:bg-primary hover:text-black">{{ session('telegram_link') ? 'Get a new link' : 'Connect Telegram' }}</button>
+            <button type="submit" class="water-ripple-target rounded-full border border-primary/40 bg-primary/10 px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:bg-primary hover:text-black">{{ session('telegram_link') ? __('account.telegram.new_link') : __('account.telegram.connect') }}</button>
         </form>
     @endif
 
@@ -35,24 +35,24 @@
         @method('PUT')
         <label class="flex items-center gap-2 text-sm text-text-crisp">
             <input type="checkbox" name="telegram_notifications" value="1" @checked($user->telegram_notifications) class="h-4 w-4 rounded border-border-glass bg-surface-carbon text-primary">
-            Order updates in Telegram
+            {{ __('account.telegram.notifications') }}
         </label>
         <label class="flex items-center gap-2 text-sm text-text-crisp">
-            Bot language
+            {{ __('account.telegram.bot_language') }}
             <select name="locale" class="rounded-xl border border-border-glass bg-surface-carbon py-1.5 pl-3 pr-8 text-sm text-text-crisp">
                 @foreach (['uz' => "O'zbekcha", 'ru' => 'Русский', 'en' => 'English'] as $code => $name)
                     <option value="{{ $code }}" @selected(($user->locale ?? config('telegram.default_locale')) === $code)>{{ $name }}</option>
                 @endforeach
             </select>
         </label>
-        <button type="submit" class="rounded-full border border-border-glass px-4 py-1.5 text-xs font-bold text-text-muted transition-colors hover:border-primary/40 hover:text-primary">Save</button>
+        <button type="submit" class="rounded-full border border-border-glass px-4 py-1.5 text-xs font-bold text-text-muted transition-colors hover:border-primary/40 hover:text-primary">{{ __('account.telegram.save') }}</button>
     </form>
 
     @if ($user->telegram_id)
-        <form method="POST" action="{{ route('settings.telegram.disconnect') }}" class="mt-4" onsubmit="return confirm('Disconnect Telegram from this account?')">
+        <form method="POST" action="{{ route('settings.telegram.disconnect') }}" class="mt-4" onsubmit="return confirm(@js(__('account.telegram.disconnect_confirm')))">
             @csrf
             @method('DELETE')
-            <button type="submit" class="rounded-full border border-red-400/40 px-4 py-1.5 text-xs font-bold text-red-300 transition-colors hover:bg-red-500/10">Disconnect Telegram</button>
+            <button type="submit" class="rounded-full border border-red-400/40 px-4 py-1.5 text-xs font-bold text-red-300 transition-colors hover:bg-red-500/10">{{ __('account.telegram.disconnect') }}</button>
         </form>
     @endif
 </section>

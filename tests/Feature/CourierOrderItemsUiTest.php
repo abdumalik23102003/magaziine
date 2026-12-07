@@ -123,7 +123,7 @@ class CourierOrderItemsUiTest extends TestCase
     {
         $editable = $this->order(OrderStatus::Assigned);
 
-        $this->actingAs($this->user)->get(route('orders.show', $editable))->assertOk()->assertSee('Remove');
+        $this->actingAs($this->user)->get(route('orders.show', $editable))->assertOk()->assertSee(__('checkout.order.remove'));
     }
 
     public function test_quantity_is_validated(): void

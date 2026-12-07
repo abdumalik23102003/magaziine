@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Enums\OrderStatus;
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Filament\Resources\Orders\OrderResource;
 use App\Models\Courier;
 use App\Models\Order;
@@ -13,6 +14,8 @@ use Livewire\Attributes\Computed;
 /** Operatsiya taxtasi (kanban): faol buyurtmalar ustunlarda, kuryerlar ro'yxati smena, buyurtma va oxirgi joy bilan. */
 class OperationsBoard extends Page
 {
+    use TranslatesPageLabels;
+
     /** Taxta ustunlari, chapdan o'ngga. @var list<OrderStatus> */
     public const COLUMNS = [
         OrderStatus::Pending,

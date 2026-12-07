@@ -14,8 +14,8 @@ enum CourierStatus: string implements HasColor, HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::Active => 'Faol',
-            self::Blocked => 'Bloklangan',
+            self::Active => __('Faol'),
+            self::Blocked => __('Bloklangan'),
         };
     }
 

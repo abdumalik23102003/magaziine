@@ -45,7 +45,7 @@ class ProfileController extends Controller
 
         $user->fill($data)->save();
 
-        return back()->with('status', 'Profile updated.');
+        return back()->with('status', __('flash.profile.updated'));
     }
 
     public function password(Request $request): RedirectResponse
@@ -60,6 +60,6 @@ class ProfileController extends Controller
 
         $user->forceFill(['password' => $data['password'], 'has_password' => true])->save();
 
-        return back()->with('status', 'Password changed.');
+        return back()->with('status', __('flash.profile.password'));
     }
 }

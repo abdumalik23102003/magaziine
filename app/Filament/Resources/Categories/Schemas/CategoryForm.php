@@ -28,9 +28,9 @@ class CategoryForm
                 TextInput::make('icon')
                     ->maxLength(255)
                     ->placeholder('icon-bread-baguette.png')
-                    ->helperText('public/images/categories ichidagi fayl nomi (bo\'sh qoldirsa standart ikonka chiqadi).'),
+                    ->helperText(__('public/images/categories ichidagi fayl nomi (bo\'sh qoldirsa standart ikonka chiqadi).')),
                 Select::make('parent_id')
-                    ->label('Parent category')
+                    ->label(__('Parent category'))
                     ->relationship(
                         'parent',
                         'name',

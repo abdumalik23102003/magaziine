@@ -5,7 +5,7 @@
 
 @section('content')
 <div data-live-region="main" style="display:contents" data-live-channel="customer.{{ auth()->id() }}">
-<h1>My orders</h1>
+<h1>{{ __('My orders') }}</h1>
 
 @forelse ($orders as $order)
     <a href="{{ route('tma.orders.show', $order) }}" class="order">
@@ -21,20 +21,20 @@
 @empty
     <div class="center">
         <i class="bi bi-box-seam empty-icon" aria-hidden="true"></i>
-        <p>No orders yet.</p>
-        <a href="{{ route('tma.home') }}" class="btn">Start shopping</a>
+        <p>{{ __('No orders yet.') }}</p>
+        <a href="{{ route('tma.home') }}" class="btn">{{ __('Start shopping') }}</a>
     </div>
 @endforelse
 
 @if ($orders->hasPages())
     <div class="pager">
         @if ($orders->previousPageUrl())
-            <a href="{{ $orders->previousPageUrl() }}" class="btn btn-ghost">Newer</a>
+            <a href="{{ $orders->previousPageUrl() }}" class="btn btn-ghost">{{ __('Newer') }}</a>
         @else
             <span></span>
         @endif
         @if ($orders->nextPageUrl())
-            <a href="{{ $orders->nextPageUrl() }}" class="btn btn-ghost">Older</a>
+            <a href="{{ $orders->nextPageUrl() }}" class="btn btn-ghost">{{ __('Older') }}</a>
         @endif
     </div>
 @endif

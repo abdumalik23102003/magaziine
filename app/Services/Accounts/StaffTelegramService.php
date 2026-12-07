@@ -2,9 +2,9 @@
 
 namespace App\Services\Accounts;
 
-use App\Services\Reporting\AuditLogger;
 use App\Models\TelegramToken;
 use App\Models\User;
+use App\Services\Reporting\AuditLogger;
 use App\Services\Telegram\TelegramUrls;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
@@ -34,7 +34,7 @@ class StaffTelegramService
     public function issue(User $staff): array
     {
         if (! $staff->is_active || ! $staff->isStaff()) {
-            $this->fail('Only active staff can link Telegram.');
+            $this->fail(__('Only active staff can link Telegram.'));
         }
 
         $plain = $this->tokens->issue($staff, TelegramLinkService::STAFF);
@@ -47,25 +47,25 @@ class StaffTelegramService
     public function link(string $plain, int $telegramId, ?string $username = null): User
     {
         if ($telegramId <= 0) {
-            $this->fail('Telegram data could not be verified.');
+            $this->fail(__('Telegram data could not be verified.'));
         }
 
         return DB::transaction(function () use ($plain, $telegramId, $username): User {
             $staff = $this->tokens->peek($plain, TelegramLinkService::STAFF);
 
             if (! $staff || ! $staff->isStaff()) {
-                $this->fail('This code has expired. Create a new one in the admin panel.');
+                $this->fail(__('This code has expired. Create a new one in the admin panel.'));
             }
 
             $holder = User::query()->where('staff_telegram_id', $telegramId)->lockForUpdate()->first();
 
             if ($holder && ! $holder->is($staff)) {
-                $this->fail('This Telegram is already linked to another staff account.');
+                $this->fail(__('This Telegram is already linked to another staff account.'));
             }
 
             // Bir martalik: parallel ikki so'rovdan faqat bittasi o'tadi.
             if (! $this->tokens->consume($plain, TelegramLinkService::STAFF)) {
-                $this->fail('This code has expired. Create a new one in the admin panel.');
+                $this->fail(__('This code has expired. Create a new one in the admin panel.'));
             }
 
             try {
@@ -74,7 +74,7 @@ class StaffTelegramService
                     'staff_telegram_username' => $username === null ? null : Str::limit($username, 64, ''),
                 ])->save();
             } catch (UniqueConstraintViolationException) {
-                $this->fail('This Telegram is already linked to another staff account.');
+                $this->fail(__('This Telegram is already linked to another staff account.'));
             }
 
             $this->audit->record('staff.telegram_linked', $staff, null, ['linked' => true], $staff);

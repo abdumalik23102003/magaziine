@@ -29,7 +29,8 @@ class AdminPanelNavigationTest extends TestCase
             ->assertSee('Mijozlar bilan ishlash')
             ->assertSee('Kassa terminali')
             ->assertSee('Kuryer hisobi')
-            ->assertSee('Kirish boshqaruvi');
+            ->assertSee('Kirish boshqaruvi')
+            ->assertSee('Standart til');
     }
 
     public function test_the_menu_hides_what_a_role_cannot_open(): void
@@ -37,7 +38,8 @@ class AdminPanelNavigationTest extends TestCase
         $this->actingAs(User::factory()->operator()->create())->get('/admin')
             ->assertOk()
             ->assertDontSee('Kassa terminali')
-            ->assertDontSee('Kuryer hisobotlari');
+            ->assertDontSee('Kuryer hisobotlari')
+            ->assertDontSee('Standart til');
     }
 
     public function test_the_panel_theme_styles_are_injected(): void

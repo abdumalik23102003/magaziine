@@ -23,8 +23,8 @@ class BrandController extends Controller
         return view('pages.brands.index', [
             'brands' => $this->brands->listing(),
             'breadcrumbs' => [
-                ['label' => 'Home', 'url' => route('home')],
-                ['label' => 'Brands', 'url' => null],
+                ['label' => __('site.crumb.home'), 'url' => route('home')],
+                ['label' => __('site.crumb.brands'), 'url' => null],
             ],
         ]);
     }
@@ -41,12 +41,12 @@ class BrandController extends Controller
             'stats' => $this->brands->stats($brand),
             'products' => $this->brands->products($brand, $sort),
             'sort' => $sort,
-            'sorts' => ProductSorting::OPTIONS,
+            'sorts' => ProductSorting::labels(),
             'posts' => $this->posts->latestForBrand($brand),
             'schema' => $this->brands->schema($brand),
             'breadcrumbs' => [
-                ['label' => 'Home', 'url' => route('home')],
-                ['label' => 'Brands', 'url' => route('brands.index')],
+                ['label' => __('site.crumb.home'), 'url' => route('home')],
+                ['label' => __('site.crumb.brands'), 'url' => route('brands.index')],
                 ['label' => $brand->name, 'url' => null],
             ],
         ]);

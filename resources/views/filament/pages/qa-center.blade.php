@@ -5,14 +5,12 @@
         <section class="pos-panel">
             <div class="pos-panel-head">
                 <div>
-                    <h2 class="pos-h2">Kim sifatida kirish</h2>
+                    <h2 class="pos-h2">{{ __('Kim sifatida kirish') }}</h2>
                     <p class="pos-muted">
-                        "Shu brauzerda" tugmasi sizni mijoz/kuryer qiladi (qizil lentadagi "Chiqish" admin hisobingizni qaytaradi).
-                        Bir vaqtda bir necha oyna kerak bo'lsa, "Havola" ni inkognito oynada oching.
-                        Telegram xabarlari: {{ config('qa.fake_telegram') ? 'haqiqiy Telegramga ketmaydi (QA jurnali)' : 'HAQIQIY Telegramga ketadi!' }}
+                        {{ __('"Shu brauzerda" tugmasi sizni mijoz/kuryer qiladi (qizil lentadagi "Chiqish" admin hisobingizni qaytaradi). Bir vaqtda bir necha oyna kerak bo\'lsa, "Havola" ni inkognito oynada oching. Telegram xabarlari: :value', ['value' => config('qa.fake_telegram') ? 'haqiqiy Telegramga ketmaydi (QA jurnali)' : 'HAQIQIY Telegramga ketadi!']) }}
                     </p>
                 </div>
-                <input type="search" class="pos-search" placeholder="Ism, email yoki telefon" wire:model.live.debounce.400ms="search">
+                <input type="search" class="pos-search" placeholder="{{ __('Ism, email yoki telefon') }}" wire:model.live.debounce.400ms="search">
             </div>
 
             @forelse ($this->people as $person)
@@ -23,20 +21,20 @@
                         <b>{{ $person->name }}</b>
                         <span class="pos-muted">
                             {{ $person->email ?? $person->phone ?? '#'.$person->id }}
-                            @if ($isCourier) · <span class="pos-green">kuryer</span> @endif
-                            @if ($person->telegram_id) · Telegram ulangan @endif
+                            @if ($isCourier) · <span class="pos-green">{{ __('kuryer') }}</span> @endif
+                            @if ($person->telegram_id) {{ __('· Telegram ulangan') }} @endif
                         </span>
                     </div>
 
                     <div style="display:flex;flex-wrap:wrap;gap:.4rem">
-                        <button type="button" class="pos-btn pos-btn-blue" wire:click="openAs({{ $person->id }}, 'customer')">Mijoz sifatida</button>
-                        <button type="button" class="pos-btn pos-btn-ghost" wire:click="link({{ $person->id }}, 'customer')">Havola (mijoz)</button>
+                        <button type="button" class="pos-btn pos-btn-blue" wire:click="openAs({{ $person->id }}, 'customer')">{{ __('Mijoz sifatida') }}</button>
+                        <button type="button" class="pos-btn pos-btn-ghost" wire:click="link({{ $person->id }}, 'customer')">{{ __('Havola (mijoz)') }}</button>
 
                         @if ($isCourier)
-                            <button type="button" class="pos-btn pos-btn-green" wire:click="openAs({{ $person->id }}, 'courier')">Kuryer sifatida</button>
-                            <button type="button" class="pos-btn pos-btn-ghost" wire:click="link({{ $person->id }}, 'courier')">Havola (kuryer)</button>
+                            <button type="button" class="pos-btn pos-btn-green" wire:click="openAs({{ $person->id }}, 'courier')">{{ __('Kuryer sifatida') }}</button>
+                            <button type="button" class="pos-btn pos-btn-ghost" wire:click="link({{ $person->id }}, 'courier')">{{ __('Havola (kuryer)') }}</button>
                         @else
-                            <button type="button" class="pos-btn pos-btn-ghost" wire:click="makeCourier({{ $person->id }})" wire:confirm="Bu odamni kuryer qilamizmi?">Kuryer qilish</button>
+                            <button type="button" class="pos-btn pos-btn-ghost" wire:click="makeCourier({{ $person->id }})" wire:confirm="Bu odamni kuryer qilamizmi?">{{ __('Kuryer qilish') }}</button>
                         @endif
                     </div>
 
@@ -52,23 +50,23 @@
                     @endforeach
                 </div>
             @empty
-                <p class="pos-muted">Hech kim topilmadi.</p>
+                <p class="pos-muted">{{ __('Hech kim topilmadi.') }}</p>
             @endforelse
         </section>
 
         <section class="pos-panel" wire:poll.5s>
             <div class="pos-panel-head">
                 <div>
-                    <h2 class="pos-h2">Bot xabarlari jurnali</h2>
+                    <h2 class="pos-h2">{{ __('Bot xabarlari jurnali') }}</h2>
                     <p class="pos-muted">
                         @if (config('qa.fake_telegram'))
-                            Botdan chiqqan xabarlar haqiqiy Telegramga ketmaydi, shu yerda ko'rinadi (har 5 soniyada yangilanadi).
+                            {{ __('Botdan chiqqan xabarlar haqiqiy Telegramga ketmaydi, shu yerda ko\'rinadi (har 5 soniyada yangilanadi).') }}
                         @else
-                            QA_FAKE_TELEGRAM o'chiq: xabarlar haqiqiy Telegramga ketadi va bu yerda ko'rinmaydi.
+                            {{ __('QA_FAKE_TELEGRAM o\'chiq: xabarlar haqiqiy Telegramga ketadi va bu yerda ko\'rinmaydi.') }}
                         @endif
                     </p>
                 </div>
-                <button type="button" class="pos-btn pos-btn-ghost" wire:click="clearOutbox" wire:confirm="Jurnal tozalanadi. Davom etamizmi?">Tozalash</button>
+                <button type="button" class="pos-btn pos-btn-ghost" wire:click="clearOutbox" wire:confirm="Jurnal tozalanadi. Davom etamizmi?">{{ __('Tozalash') }}</button>
             </div>
 
             @forelse ($this->outbox as $message)
@@ -78,12 +76,12 @@
                         <span class="pos-muted">{{ $message['at'] }} · {{ $message['method'] }}</span>
                         <div style="white-space:pre-wrap">{{ $message['text'] }}</div>
                         @if ($message['buttons'] !== [])
-                            <span class="pos-muted">Tugmalar: {{ implode(' | ', $message['buttons']) }}</span>
+                            <span class="pos-muted">{{ __('Tugmalar: :value', ['value' => implode(' | ', $message['buttons'])]) }}</span>
                         @endif
                     </div>
                 </div>
             @empty
-                <p class="pos-muted">Hozircha xabar yo'q.</p>
+                <p class="pos-muted">{{ __('Hozircha xabar yo\'q.') }}</p>
             @endforelse
         </section>
     </div>

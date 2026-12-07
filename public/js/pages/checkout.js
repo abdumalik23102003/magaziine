@@ -19,7 +19,7 @@
 
   form.addEventListener('submit', () => {
     const btn = document.getElementById('place-order-btn');
-    if (btn) { btn.disabled = true; btn.classList.add('opacity-60'); btn.querySelector('span').textContent = 'Placing order...'; }
+    if (btn) { btn.disabled = true; btn.classList.add('opacity-60'); btn.querySelector('span').textContent = window.FM_t('placing_order'); }
   });
   render();
 })();

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Orders\Pages;
 
 use App\Enums\OrderStatus;
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Filament\Resources\Orders\Actions\CourierAssignActions;
 use App\Filament\Resources\Orders\Actions\EtaActions;
 use App\Filament\Resources\Orders\OrderResource;
@@ -15,6 +16,8 @@ use Illuminate\Validation\ValidationException;
 
 class EditOrder extends EditRecord
 {
+    use TranslatesPageLabels;
+
     protected static string $resource = OrderResource::class;
 
     protected function getHeaderActions(): array
@@ -26,7 +29,7 @@ class EditOrder extends EditRecord
             CourierAssignActions::unassign()->after($refresh),
             EtaActions::change(),
             Action::make('open360')
-                ->label('Order 360')
+                ->label(__('Order 360'))
                 ->icon('heroicon-o-eye')
                 ->color('gray')
                 ->url(fn (): string => OrderResource::getUrl('360', ['record' => $this->getRecord()])),
@@ -49,7 +52,7 @@ class EditOrder extends EditRecord
             try {
                 app(OrderStateMachine::class)->transition($record, $target, auth()->user(), 'staff', null, force: true);
             } catch (ValidationException $e) {
-                Notification::make()->danger()->title((string) collect($e->errors())->flatten()->first())->send();
+                Notification::make()->danger()->title(__((string) collect($e->errors())->flatten()->first()))->send();
                 $this->halt();
             }
         }

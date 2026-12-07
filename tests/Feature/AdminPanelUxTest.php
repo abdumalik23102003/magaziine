@@ -30,24 +30,26 @@ class AdminPanelUxTest extends TestCase
 
     public function test_admin_overview_merges_shop_stats(): void
     {
+        app()->setLocale('uz');
         $this->actingAs(User::factory()->admin()->create());
 
         Livewire::test(AdminOverview::class)
-            ->assertSee('Tugagan variantlar')
+            ->assertSee(__('Tugagan variantlar'))
             ->assertSee('Tushum')
             ->assertSee('Kutilayotgan');
     }
 
     public function test_operations_overview_counts_orders_waiting_for_a_courier_and_on_the_way(): void
     {
+        app()->setLocale('uz');
         $this->actingAs(User::factory()->admin()->create());
         foreach ([OrderStatus::Ready, OrderStatus::Ready, OrderStatus::OnTheWay, OrderStatus::Delivered] as $status) {
             Order::create(['user_id' => User::factory()->create()->id, 'customer_name' => 'Ali', 'status' => $status, 'total_price' => '10.00', 'cash_due' => '10.00']);
         }
 
         Livewire::test(OperationsOverview::class)
-            ->assertSee('Kuryer kutayotgan')
-            ->assertSeeInOrder(['Kuryer kutayotgan', '2', "Yo'lda", '1'])
+            ->assertSee(__('Kuryer kutayotgan'))
+            ->assertSeeInOrder([__('Kuryer kutayotgan'), '2', __("Yo'lda"), '1'])
             ->assertSee('Smenadagi kuryerlar');
     }
 

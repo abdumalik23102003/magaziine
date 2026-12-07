@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Models\CannedReply;
 use App\Models\SupportConversation;
 use App\Models\User;
@@ -16,6 +17,8 @@ use Livewire\Attributes\Url;
 
 class SupportInbox extends Page
 {
+    use TranslatesPageLabels;
+
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-chat-bubble-left-right';
 
     protected static ?string $navigationLabel = 'Murojaatlar';
@@ -155,9 +158,9 @@ class SupportInbox extends Page
         try {
             $callback();
         } catch (AuthorizationException $e) {
-            Notification::make()->danger()->title($e->getMessage() ?: 'Bu amalga ruxsat yo\'q yoki suhbat boshqa operatorga biriktirilgan.')->send();
+            Notification::make()->danger()->title(__($e->getMessage() ?: "Bu amalga ruxsat yo'q yoki suhbat boshqa operatorga biriktirilgan."))->send();
         } catch (ValidationException $e) {
-            Notification::make()->danger()->title(collect($e->errors())->flatten()->first())->send();
+            Notification::make()->danger()->title(__((string) collect($e->errors())->flatten()->first()))->send();
         }
     }
 }

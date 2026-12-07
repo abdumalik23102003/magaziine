@@ -37,7 +37,7 @@ class PartnerService
         }
 
         if (! $user->ownsBrand(is_numeric($brandId) ? (int) $brandId : null)) {
-            throw new AuthorizationException('You can only work with your own brands.');
+            throw new AuthorizationException(__('You can only work with your own brands.'));
         }
     }
 

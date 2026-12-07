@@ -101,7 +101,7 @@ class BrandTest extends TestCase
             ->assertOk()
             ->assertSee('"@type":"Organization"', false)
             ->assertSee('"@type":"BreadcrumbList"', false)
-            ->assertSee('Brands');
+            ->assertSee(__('site.crumb.brands'));
     }
 
     public function test_inactive_or_unknown_brand_is_404(): void
@@ -155,7 +155,7 @@ class BrandTest extends TestCase
             ->assertOk()
             ->assertViewHas('brandCarousel', fn ($carousel) => collect($carousel)->pluck('slug')->all() === ['first', 'second'])
             ->assertSee('data-brand-carousel', false)
-            ->assertSee('Featured Brands')
+            ->assertSee(__('shop.brands.carousel_title'))
             ->assertSee(route('brands.show', 'first'), false)
             ->assertDontSee(route('brands.show', 'plain'), false);
     }

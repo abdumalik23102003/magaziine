@@ -471,6 +471,6 @@ class PartnerPanelTest extends TestCase
 
         $this->actingAs($this->partner)->get('/partner')->assertOk();
 
-        Livewire::withoutLazyLoading()->test(PartnerStats::class)->assertSee('Sales, last 30 days');
+        Livewire::withoutLazyLoading()->test(PartnerStats::class)->assertSee(__('Sales, last 30 days'));
     }
 }

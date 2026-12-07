@@ -15,12 +15,12 @@ class EtaActions
     public static function change(): Action
     {
         return Action::make('changeEta')
-            ->label('Yetib borish vaqti')
+            ->label(__('Yetib borish vaqti'))
             ->icon('heroicon-o-clock')
             ->color('gray')
             ->schema([
-                TextInput::make('minutes')->label('Hozirdan necha daqiqada')->integer()->minValue(1)->maxValue(1440)->default(30)->required(),
-                TextInput::make('reason')->label('Sabab')->required()->maxLength(200),
+                TextInput::make('minutes')->label(__('Hozirdan necha daqiqada'))->integer()->minValue(1)->maxValue(1440)->default(30)->required(),
+                TextInput::make('reason')->label(__('Sabab'))->required()->maxLength(200),
             ])
             ->visible(fn (?Order $record): bool => $record !== null
                 && ! $record->status->isFinal()
@@ -32,12 +32,12 @@ class EtaActions
                 try {
                     app(EtaService::class)->set($record, (int) $data['minutes'], auth()->user(), $data['reason'] ?? null);
                 } catch (ValidationException $e) {
-                    Notification::make()->title((string) collect($e->errors())->flatten()->first())->danger()->send();
+                    Notification::make()->title(__((string) collect($e->errors())->flatten()->first()))->danger()->send();
 
                     return;
                 }
 
-                Notification::make()->title('Vaqt yangilandi')->success()->send();
+                Notification::make()->title(__('Vaqt yangilandi'))->success()->send();
             });
     }
 }

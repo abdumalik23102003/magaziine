@@ -17,6 +17,11 @@ class OperationsOverview extends StatsOverviewWidget
 
     protected ?string $heading = 'Hozir';
 
+    protected function getHeading(): ?string
+    {
+        return __('Hozir');
+    }
+
     protected ?string $pollingInterval = '30s';
 
     public static function canView(): bool
@@ -34,14 +39,14 @@ class OperationsOverview extends StatsOverviewWidget
         $cash = app(CourierBalances::class)->cashierStats();
 
         return [
-            Stat::make('Kuryer kutayotgan', (int) ($byStatus[OrderStatus::Ready->value] ?? 0))
-                ->description('Tayyor, kuryer olmagan')
+            Stat::make(__('Kuryer kutayotgan'), (int) ($byStatus[OrderStatus::Ready->value] ?? 0))
+                ->description(__('Tayyor, kuryer olmagan'))
                 ->color(($byStatus[OrderStatus::Ready->value] ?? 0) > 0 ? 'warning' : 'gray'),
-            Stat::make("Yo'lda", (int) ($byStatus[OrderStatus::Assigned->value] ?? 0) + (int) ($byStatus[OrderStatus::OnTheWay->value] ?? 0) + (int) ($byStatus[OrderStatus::Arrived->value] ?? 0))
-                ->description('Kuryer qo\'lidagi buyurtmalar'),
-            Stat::make('Smenadagi kuryerlar', $cash['on_shift'].' / '.$cash['couriers']),
-            Stat::make('Kuryerlarning kassaga qarzi', Money::display($cash['debt']))
-                ->description('Qabul qilinmagan smenalar: '.$cash['to_settle'])
+            Stat::make(__("Yo'lda"), (int) ($byStatus[OrderStatus::Assigned->value] ?? 0) + (int) ($byStatus[OrderStatus::OnTheWay->value] ?? 0) + (int) ($byStatus[OrderStatus::Arrived->value] ?? 0))
+                ->description(__('Kuryer qo\'lidagi buyurtmalar')),
+            Stat::make(__('Smenadagi kuryerlar'), $cash['on_shift'].' / '.$cash['couriers']),
+            Stat::make(__('Kuryerlarning kassaga qarzi'), Money::display($cash['debt']))
+                ->description(__('Qabul qilinmagan smenalar: :count', ['count' => $cash['to_settle']]))
                 ->color((float) $cash['debt'] > 0 ? 'danger' : 'gray'),
         ];
     }

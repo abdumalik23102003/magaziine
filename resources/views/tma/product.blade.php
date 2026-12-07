@@ -35,14 +35,14 @@
 
 <form method="POST" action="{{ route('cart.items.store') }}" data-ajax>
     @csrf
-    <h2>Choose a size</h2>
+    <h2>{{ __('Choose a size') }}</h2>
     @foreach ($variants as $variant)
         <label class="option">
             <input type="radio" name="variant_id" value="{{ $variant->id }}" required @checked($picked?->id === $variant->id) @disabled((float) $variant->stock < 1)>
             <span class="grow">
                 {{ $variant->name }}
                 @if ((float) $variant->stock < 1)
-                    <span class="muted small">(sold out)</span>
+                    <span class="muted small">{{ __('(sold out)') }}</span>
                 @endif
             </span>
             <span>
@@ -55,34 +55,34 @@
     @endforeach
 
     <label class="field">
-        <span>Quantity</span>
+        <span>{{ __('Quantity') }}</span>
         <input type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric">
     </label>
 
-    <button type="submit" class="btn btn-block" @disabled(! $picked)>{{ $picked ? 'Add to cart' : 'Sold out' }}</button>
+    <button type="submit" class="btn btn-block" @disabled(! $picked)>{{ $picked ? __('Add to cart') : __('Sold out') }}</button>
 </form>
 
-<h2>Reviews</h2>
+<h2>{{ __('Reviews') }}</h2>
 @unless ($rated)
     <form method="POST" action="{{ route('tma.reviews.store', $product->slug) }}" class="panel" data-once>
         @csrf
-        <div class="rate" role="radiogroup" aria-label="Your rating">
+        <div class="rate" role="radiogroup" aria-label="{{ __('Your rating') }}">
             @foreach ([5, 4, 3, 2, 1] as $star)
                 <input type="radio" name="rating" id="rate-{{ $star }}" value="{{ $star }}" @checked((int) old('rating') === $star) required>
-                <label for="rate-{{ $star }}" aria-label="{{ $star }} stars">★</label>
+                <label for="rate-{{ $star }}" aria-label="{{ __(':star stars', ['star' => $star]) }}">★</label>
             @endforeach
         </div>
-        <label class="field"><span>Your review (optional)</span>
+        <label class="field"><span>{{ __('Your review (optional)') }}</span>
             <textarea name="body" rows="2" maxlength="2000">{{ old('body') }}</textarea>
         </label>
-        <button type="submit" class="btn btn-soft btn-small">Send review</button>
+        <button type="submit" class="btn btn-soft btn-small">{{ __('Send review') }}</button>
     </form>
 @endunless
 
 @forelse ($reviews as $review)
     <div class="panel">
         <div class="row">
-            <b>{{ $review->user?->name ?? 'Customer' }}</b>
+            <b>{{ $review->user?->name ?? __('Customer') }}</b>
             @if ($review->rating)
                 <span class="stars">{{ str_repeat('★', $review->rating) }}</span>
             @endif
@@ -94,11 +94,11 @@
             <form method="POST" action="{{ route('tma.reviews.destroy', $review) }}" data-confirm="Delete your review?">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="btn btn-danger btn-small">Delete</button>
+                <button type="submit" class="btn btn-danger btn-small">{{ __('Delete') }}</button>
             </form>
         @endif
     </div>
 @empty
-    <p class="muted small">No reviews yet.</p>
+    <p class="muted small">{{ __('No reviews yet.') }}</p>
 @endforelse
 @endsection

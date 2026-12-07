@@ -44,7 +44,7 @@ class AuthController extends ApiController
         ]);
 
         if (! $codes->verify($data['email'], $data['code'])) {
-            throw ValidationException::withMessages(['code' => 'The code is wrong or has expired.']);
+            throw ValidationException::withMessages(['code' => __('The code is wrong or has expired.')]);
         }
 
         return $this->issued($emails->userFor($data['email']), $request);
@@ -63,7 +63,7 @@ class AuthController extends ApiController
         $valid = Hash::check($data['password'], $user?->password ?? Hash::make('x'));
 
         if ($user === null || ! $valid || ! $user->has_password || ! $user->is_active) {
-            throw ValidationException::withMessages(['email' => 'These credentials do not match our records.']);
+            throw ValidationException::withMessages(['email' => __('These credentials do not match our records.')]);
         }
 
         return $this->issued($user, $request);

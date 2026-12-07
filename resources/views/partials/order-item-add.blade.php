@@ -11,7 +11,7 @@
             @endforeach
         </select>
         <input type="number" name="quantity" value="1" min="1" max="{{ \App\Services\Orders\CartService::MAX_QTY }}"
-            class="w-20 rounded-lg border border-border-glass bg-transparent px-2 py-2 text-sm font-mono text-text-crisp" aria-label="Quantity">
-        <button type="submit" class="rounded-full bg-primary px-5 py-2 font-display text-xs font-bold uppercase tracking-wider text-black">Add item</button>
+            class="w-20 rounded-lg border border-border-glass bg-transparent px-2 py-2 text-sm font-mono text-text-crisp" aria-label="{{ __('checkout.order.quantity') }}">
+        <button type="submit" class="rounded-full bg-primary px-5 py-2 font-display text-xs font-bold uppercase tracking-wider text-black">{{ __('checkout.order.add_item') }}</button>
     </form>
 @endif

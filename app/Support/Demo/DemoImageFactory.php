@@ -5,14 +5,27 @@ namespace App\Support\Demo;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 
-/** GD bilan yengil JPEG "kartochka" yaratadi (rang nomdan olinadi, matn lotincha). Tarmoq va shrift fayli kerak emas. */
+/**
+ * Demo rasmlari. Avval `database/seeders/Demo/images` dagi tayyor fotosurat (CC0 / public domain, manbalar CREDITS.md da)
+ * olinadi; topilmasa GD bilan yengil JPEG "kartochka" chiziladi (rang nomdan olinadi, matn lotincha). Tarmoq kerak emas.
+ */
 final class DemoImageFactory
 {
+    public const PHOTOS_DIR = 'database/seeders/Demo/images';
+
     /** Katta rasm uchun kichik kanvasda chiziladi va kattalashtiriladi: fayl hajmi 15-25 KB atrofida bo'ladi. */
     private const SCALE = 4;
 
-    public static function store(string $path, string $label, int $width = 600, int $height = 600): string
+    public static function store(string $path, string $label, int $width = 600, int $height = 600, ?string $photo = null): string
     {
+        $photoPath = $photo !== null ? self::photoPath($photo) : null;
+
+        if ($photoPath !== null) {
+            Storage::disk('public')->put($path, (string) file_get_contents($photoPath));
+
+            return $path;
+        }
+
         if (! function_exists('imagecreatetruecolor')) {
             throw new RuntimeException('GD kengaytmasi kerak.');
         }
@@ -20,6 +33,14 @@ final class DemoImageFactory
         Storage::disk('public')->put($path, self::render($label, $width, $height));
 
         return $path;
+    }
+
+    /** `products/hass-avocados` kabi nom bo'yicha tayyor fotosurat yo'li (yo'q bo'lsa null). */
+    public static function photoPath(string $photo): ?string
+    {
+        $file = base_path(self::PHOTOS_DIR.'/'.$photo.'.jpg');
+
+        return is_file($file) ? $file : null;
     }
 
     public static function render(string $label, int $width = 600, int $height = 600): string

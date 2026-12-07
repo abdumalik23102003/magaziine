@@ -31,7 +31,7 @@ class UserForm
                     ->minLength(8)
                     ->required(fn (string $operation): bool => $operation === 'create')
                     ->dehydrated(fn (?string $state): bool => filled($state))
-                    ->helperText('Tahrirlashda bo\'sh qoldirilsa parol o\'zgarmaydi.'),
+                    ->helperText(__('Tahrirlashda bo\'sh qoldirilsa parol o\'zgarmaydi.')),
                 Select::make('role')
                     ->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('user.role'))
                     ->options(UserRole::class)
@@ -39,19 +39,19 @@ class UserForm
                     ->required()
                     ->live()
                     ->disabled($isSelf)
-                    ->helperText('O\'z rolingizni o\'zgartira olmaysiz.'),
+                    ->helperText(__('O\'z rolingizni o\'zgartira olmaysiz.')),
                 Select::make('brands')
                     ->relationship('brands', 'name')
                     ->multiple()
                     ->preload()
                     ->visible(fn (Get $get): bool => in_array($get('role'), [UserRole::Partner, UserRole::Partner->value], true))
-                    ->helperText('Hamkor faqat shu brendlarni boshqaradi.'),
+                    ->helperText(__('Hamkor faqat shu brendlarni boshqaradi.')),
                 Toggle::make('is_active')
                     ->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('user.active'))
-                    ->label('Active')
+                    ->label(__('Active'))
                     ->default(true)
                     ->disabled($isSelf)
-                    ->helperText('O\'chirilsa, foydalanuvchi tizimga kira olmaydi.'),
+                    ->helperText(__('O\'chirilsa, foydalanuvchi tizimga kira olmaydi.')),
             ]);
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Users\Pages;
 
 use App\Enums\UserRole;
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Filament\Resources\Users\UserResource;
 use App\Models\User;
 use Filament\Resources\Pages\CreateRecord;
@@ -11,6 +12,8 @@ use Illuminate\Support\Arr;
 
 class CreateUser extends CreateRecord
 {
+    use TranslatesPageLabels;
+
     protected static string $resource = UserResource::class;
 
     /** role va is_active mass-assign emas: aniq forceFill (faqat admin bu sahifaga kira oladi). */

@@ -51,7 +51,7 @@ class CheckoutTest extends TestCase
         $this->actingAs($user)->get('/checkout')
             ->assertOk()
             ->assertSee($variant->product->name)
-            ->assertSee('Place order');
+            ->assertSee(__('checkout.place_order'));
     }
 
     public function test_order_is_created_stock_reduced_and_cart_cleared(): void

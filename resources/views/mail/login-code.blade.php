@@ -1,14 +1,14 @@
 <x-mail::message>
-# Your sign-in code
+# {{ __('account.mail.code_title') }}
 
-Use this code to sign in to {{ config('app.name') }}:
+{{ __('account.mail.code_intro', ['app' => config('app.name')]) }}
 
 <x-mail::panel>
 {{ $code }}
 </x-mail::panel>
 
-The code works once and expires in {{ $minutes }} minutes. If you did not request it, you can safely ignore this email.
+{{ __('account.mail.code_outro', ['minutes' => $minutes]) }}
 
-Thanks,<br>
+{{ __('account.mail.thanks') }}<br>
 {{ config('app.name') }}
 </x-mail::message>

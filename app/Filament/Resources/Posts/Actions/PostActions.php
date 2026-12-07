@@ -16,7 +16,7 @@ class PostActions
     public static function submit(): Action
     {
         return Action::make('submit')
-            ->label('Submit for review')
+            ->label(__('Submit for review'))
             ->icon('heroicon-o-paper-airplane')
             ->color('info')
             ->requiresConfirmation()
@@ -27,7 +27,7 @@ class PostActions
     public static function approve(): Action
     {
         return Action::make('approve')
-            ->label('Approve')
+            ->label(__('Approve'))
             ->icon('heroicon-o-check-circle')
             ->color('success')
             ->requiresConfirmation()
@@ -38,12 +38,12 @@ class PostActions
     public static function reject(): Action
     {
         return Action::make('reject')
-            ->label('Reject')
+            ->label(__('Reject'))
             ->icon('heroicon-o-x-circle')
             ->color('danger')
             ->schema([
                 Textarea::make('reason')
-                    ->label('Reason (the author will see this)')
+                    ->label(__('Reason (the author will see this)'))
                     ->required()
                     ->maxLength(1000)
                     ->rows(4),
@@ -56,7 +56,7 @@ class PostActions
     public static function publish(): Action
     {
         return Action::make('publish')
-            ->label('Publish now')
+            ->label(__('Publish now'))
             ->icon('heroicon-o-rocket-launch')
             ->color('success')
             ->requiresConfirmation()
@@ -76,11 +76,11 @@ class PostActions
         try {
             $transition();
         } catch (DomainException $e) {
-            Notification::make()->title($e->getMessage())->danger()->send();
+            Notification::make()->title(__($e->getMessage()))->danger()->send();
 
             return;
         }
 
-        Notification::make()->title($success)->success()->send();
+        Notification::make()->title(__($success))->success()->send();
     }
 }

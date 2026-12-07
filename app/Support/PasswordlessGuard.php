@@ -15,11 +15,11 @@ final class PasswordlessGuard
     public static function ensureAllowed(User $user): void
     {
         if (! $user->is_active) {
-            throw ValidationException::withMessages(['auth' => 'This account is disabled.']);
+            throw ValidationException::withMessages(['auth' => __('This account is disabled.')]);
         }
 
         if (! $user->hasRole(UserRole::Customer)) {
-            throw ValidationException::withMessages(['auth' => 'Staff and partner accounts must sign in with email and password.']);
+            throw ValidationException::withMessages(['auth' => __('Staff and partner accounts must sign in with email and password.')]);
         }
     }
 }

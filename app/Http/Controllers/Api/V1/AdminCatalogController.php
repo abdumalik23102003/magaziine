@@ -55,7 +55,7 @@ class AdminCatalogController extends ApiController
         $found = Category::query()->findOrFail($category);
 
         if ($found->products()->exists() || $found->children()->exists()) {
-            throw ValidationException::withMessages(['category' => 'The category has products or sub-categories.']);
+            throw ValidationException::withMessages(['category' => __('The category has products or sub-categories.')]);
         }
 
         $found->delete();
@@ -106,7 +106,7 @@ class AdminCatalogController extends ApiController
         $found = Brand::query()->findOrFail($brand);
 
         if ($found->products()->exists()) {
-            throw ValidationException::withMessages(['brand' => 'The brand still has products.']);
+            throw ValidationException::withMessages(['brand' => __('The brand still has products.')]);
         }
 
         $found->delete();

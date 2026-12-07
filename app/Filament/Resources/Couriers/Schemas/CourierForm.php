@@ -15,22 +15,22 @@ class CourierForm
         return $schema->components([
             // Faqat ko'rsatish uchun: hisob o'zgarmaydi.
             TextInput::make('owner_name')
-                ->label('Hisob')
+                ->label(__('Hisob'))
                 ->disabled()
                 ->dehydrated(false)
                 ->formatStateUsing(fn (?Courier $record): string => (string) ($record?->user?->name ?? '')),
             TextInput::make('phone')
-                ->label('Telefon')
+                ->label(__('Telefon'))
                 ->required()
                 ->minLength(7)
                 ->maxLength(32)
                 ->regex('/^[0-9+()\-\s]+$/'),
             Select::make('vehicle')
-                ->label('Transport')
+                ->label(__('Transport'))
                 ->options(CourierVehicle::class)
                 ->required(),
             TextInput::make('delivery_rate')
-                ->label('Har yetkazish uchun haq (so\'m)')
+                ->label(__('Har yetkazish uchun haq (so\'m)'))
                 ->numeric()
                 ->minValue(0)
                 ->required(),

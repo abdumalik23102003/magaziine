@@ -26,7 +26,7 @@ class ApartmentProductImporter
             $price = $this->number($row['price'] ?? '', 'price', integer: false, error: $problem);
 
             if ($problem !== null || $productId === null) {
-                $result['errors'][] = "Qator {$line}: ".($problem ?? 'mahsulot aniqlanmadi');
+                $result['errors'][] = __('Qator :line', ['line' => $line]).': '.($problem ?? __('mahsulot aniqlanmadi'));
 
                 continue;
             }
@@ -66,7 +66,7 @@ class ApartmentProductImporter
         }
 
         if ($name === '') {
-            $problem = 'sku yoki name kerak';
+            $problem = __('sku yoki name kerak');
 
             return null;
         }

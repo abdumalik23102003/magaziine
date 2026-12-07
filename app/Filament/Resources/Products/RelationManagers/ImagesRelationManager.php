@@ -2,6 +2,9 @@
 
 namespace App\Filament\Resources\Products\RelationManagers;
 
+use App\Filament\Concerns\TranslatesRelationLabels;
+use App\Models\ProductImage;
+use App\Support\MediaPaths;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -17,6 +20,8 @@ use Filament\Tables\Table;
 
 class ImagesRelationManager extends RelationManager
 {
+    use TranslatesRelationLabels;
+
     protected static string $relationship = 'images';
 
     protected static ?string $recordTitleAttribute = 'path';
@@ -26,7 +31,7 @@ class ImagesRelationManager extends RelationManager
         return $schema
             ->components([
                 FileUpload::make('path')
-                    ->label('Image')
+                    ->label(__('Image'))
                     ->image()
                     ->disk('public')
                     ->directory('products')
@@ -39,7 +44,7 @@ class ImagesRelationManager extends RelationManager
                     ->minValue(0)
                     ->default(0),
                 Toggle::make('is_main')
-                    ->label('Main image'),
+                    ->label(__('Main image')),
             ]);
     }
 
@@ -49,12 +54,13 @@ class ImagesRelationManager extends RelationManager
             ->recordTitleAttribute('path')
             ->columns([
                 ImageColumn::make('url')
-                    ->label('Image')
+                    ->state(fn (ProductImage $record): ?string => MediaPaths::absoluteUrl($record->url))
+                    ->label(__('Image'))
                     ->square(),
                 TextColumn::make('sort_order')
                     ->sortable(),
                 IconColumn::make('is_main')
-                    ->label('Main')
+                    ->label(__('Main'))
                     ->boolean(),
             ])
             ->defaultSort('sort_order')

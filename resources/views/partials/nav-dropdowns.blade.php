@@ -9,7 +9,7 @@
 
         <details data-dropdown class="group md:relative">
             <summary class="{{ $trigger }}">
-                <i class="bi bi-compass text-primary"></i> Sahifalar
+                <i class="bi bi-compass text-primary"></i> {{ __('site.nav.pages') }}
                 <i class="bi bi-chevron-down hidden text-[10px] sm:inline transition-transform group-open:rotate-180"></i>
             </summary>
             <div data-dropdown-panel class="{{ $panel }} md:w-64">
@@ -29,13 +29,13 @@
 
         <details data-dropdown class="group">
             <summary class="{{ $trigger }}">
-                <i class="bi bi-grid-fill text-primary"></i> Katalog
+                <i class="bi bi-grid-fill text-primary"></i> {{ __('site.nav.catalog') }}
                 <i class="bi bi-chevron-down hidden text-[10px] sm:inline transition-transform group-open:rotate-180"></i>
             </summary>
             <div data-dropdown-panel class="{{ $panel }} md:w-[44rem] md:max-w-full">
                 <div class="grid gap-6 md:grid-cols-3">
                     <div>
-                        <p class="{{ $heading }}">Kategoriyalar</p>
+                        <p class="{{ $heading }}">{{ __('site.nav.categories') }}</p>
                         <ul class="space-y-0.5">
                             @forelse ($navCatalog['categories'] as $category)
                                 <li>
@@ -49,29 +49,29 @@
                                     @endif
                                 </li>
                             @empty
-                                <li class="px-3 text-xs text-text-muted">Hozircha kategoriya yo'q</li>
+                                <li class="px-3 text-xs text-text-muted">{{ __('site.nav.no_categories') }}</li>
                             @endforelse
                         </ul>
                     </div>
 
                     <div>
-                        <p class="{{ $heading }}">Tanlangan brendlar</p>
+                        <p class="{{ $heading }}">{{ __('site.nav.featured_brands') }}</p>
                         <ul class="space-y-0.5">
                             @foreach ($navCatalog['brands'] as $brand)
                                 <li><a href="{{ route('brands.show', $brand['slug']) }}" class="{{ $link }}">{{ $brand['name'] }}</a></li>
                             @endforeach
-                            <li><a href="{{ route('brands.index') }}" class="{{ $link }} font-bold text-primary">Barcha brendlar <i class="bi bi-arrow-right"></i></a></li>
+                            <li><a href="{{ route('brands.index') }}" class="{{ $link }} font-bold text-primary">{{ __('site.nav.all_brands') }} <i class="bi bi-arrow-right"></i></a></li>
                         </ul>
-                        <a href="{{ route('catalog.index', ['discounted' => 1]) }}" class="mt-3 inline-flex items-center gap-2 rounded-full border border-accent-lime/30 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent-lime transition-colors hover:bg-accent-lime hover:text-black"><i class="bi bi-stars"></i> Chegirmalar</a>
+                        <a href="{{ route('catalog.index', ['discounted' => 1]) }}" class="mt-3 inline-flex items-center gap-2 rounded-full border border-accent-lime/30 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent-lime transition-colors hover:bg-accent-lime hover:text-black"><i class="bi bi-stars"></i> {{ __('site.nav.discounts') }}</a>
                     </div>
 
                     <div>
-                        <p class="{{ $heading }}">Yangi postlar</p>
+                        <p class="{{ $heading }}">{{ __('site.nav.new_posts') }}</p>
                         <ul class="space-y-0.5">
                             @forelse ($navCatalog['posts'] as $post)
                                 <li><a href="{{ route('blog.show', $post['slug']) }}" class="{{ $link }}">{{ $post['title'] }}</a></li>
                             @empty
-                                <li class="px-3 text-xs text-text-muted">Postlar yo'q</li>
+                                <li class="px-3 text-xs text-text-muted">{{ __('site.nav.no_posts') }}</li>
                             @endforelse
                         </ul>
                     </div>

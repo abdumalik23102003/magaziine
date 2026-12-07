@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'FoodMart - '.$product->name)
+@section('title', __('site.title_suffix', ['page' => $product->name]))
 @section('main_class', 'w-full flex-1')
 
 @push('scripts')
@@ -16,9 +16,9 @@
     $images = $product->images->sortByDesc('is_main')->values()->map(fn ($img, $i) => [
         'src' => $img->url,
         'alt' => $product->name,
-        'label' => $i === 0 ? 'Main' : 'View '.($i + 1),
+        'label' => $i === 0 ? __('shop.product.image_main') : __('shop.product.image_view', ['number' => $i + 1]),
     ]);
-    $mainImage = $images->first() ?? ['src' => asset('images/site/product-placeholder.jpg'), 'alt' => $product->name, 'label' => 'Main'];
+    $mainImage = $images->first() ?? ['src' => asset('images/site/product-placeholder.jpg'), 'alt' => $product->name, 'label' => __('shop.product.image_main')];
     $gallery = $images->all();
 
     // Har bir faol variant = bitta "pack" tugmasi.
@@ -30,19 +30,19 @@
         'old' => $v->has_discount ? (float) $v->price : null,
         'badge' => $v->has_discount ? '-'.$v->discount_percentage.'%' : null,
         'per' => (float) $v->final_price,
-        'note' => $v->has_discount ? 'Save '.$v->discount_percentage.'%' : ((float) $v->stock > 0 ? 'In stock' : 'Sold out'),
+        'note' => $v->has_discount ? __('shop.product.save_percent', ['percent' => $v->discount_percentage]) : ((float) $v->stock > 0 ? __('shop.product.in_stock') : __('shop.product.sold_out')),
     ])->all();
 
     $info = [
         'name' => $product->name,
         'farm' => $product->brand->name,
-        'tagline' => $product->description ?: 'Fresh and carefully selected.',
+        'tagline' => $product->description ?: __('shop.product.tagline'),
         'was' => $packs[0]['old'],
     ];
 
 @endphp
 
-<div class="flex flex-col w-full text-on-surface">
+<div class="flex flex-col w-full text-on-surface overflow-x-clip">
 <div class="relative w-full max-w-[1600px] mx-auto px-margin-mobile md:px-margin">
     {{-- Ambient glows --}}
     <div class="absolute top-12 left-1/4 w-96 h-96 bg-accent-hyper-emerald/5 rounded-full blur-[140px] pointer-events-none -z-10"></div>

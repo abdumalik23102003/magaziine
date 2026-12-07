@@ -1,6 +1,6 @@
 @props(['story', 'name'])
 
-<section class="brand-story" data-brand-story aria-label="{{ $story['title'] ?? $name.' story' }}">
+<section class="brand-story" data-brand-story aria-label="{{ $story['title'] ?? __('shop.brands.story', ['name' => $name]) }}">
     <div class="brand-story__stage">
         <video class="brand-story__video" data-src="{{ $story['video_url'] }}" @if ($story['poster_url']) poster="{{ $story['poster_url'] }}" @endif muted playsinline preload="none" disablepictureinpicture></video>
         <canvas class="brand-story__video brand-story__canvas" data-story-canvas aria-hidden="true"></canvas>
@@ -17,8 +17,8 @@
             </div>
         @endif
 
-        <p class="brand-story__loading" data-story-loading>Loading story&hellip;</p>
-        <p class="brand-story__hint" data-story-hint>Scroll <i class="bi bi-arrow-down"></i></p>
+        <p class="brand-story__loading" data-story-loading>{{ __('shop.brands.story_loading') }}</p>
+        <p class="brand-story__hint" data-story-hint>{{ __('shop.brands.story_scroll') }} <i class="bi bi-arrow-down"></i></p>
         <div class="brand-story__bar"><span data-story-bar></span></div>
     </div>
 </section>

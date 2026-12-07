@@ -8,6 +8,7 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\User;
+use App\Support\Settings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -21,6 +22,8 @@ class TelegramShopTest extends TestCase
     {
         parent::setUp();
 
+        // Mini App matnlari inglizcha tekshiriladi: saytning standart tili shu testlarda en.
+        Settings::set(Settings::LOCALE, 'en');
         config(['geocoding.require_pin' => false]);
 
         $this->user = User::factory()->create(['name' => 'Telegram Buyer', 'locale' => 'en']);

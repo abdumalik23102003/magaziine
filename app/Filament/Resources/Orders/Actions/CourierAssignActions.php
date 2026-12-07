@@ -21,21 +21,21 @@ class CourierAssignActions
     {
         return Action::make('assignCourier')
             ->tooltip(Help::tip('order.assign'))
-            ->label(fn (?Order $record): string => $record?->courier_id ? 'Kuryerni almashtirish' : 'Kuryer biriktirish')
+            ->label(fn (?Order $record): string => $record?->courier_id ? __('Kuryerni almashtirish') : __('Kuryer biriktirish'))
             ->icon('heroicon-o-truck')
             ->color('primary')
-            ->modalHeading(fn (?Order $record): string => 'Kuryer: '.($record?->number ?? ''))
+            ->modalHeading(fn (?Order $record): string => __('Kuryer: :number', ['number' => $record?->number ?? '']))
             ->schema([
                 Select::make('courier_id')
-                    ->label('Smenadagi kuryer')
+                    ->label(__('Smenadagi kuryer'))
                     ->options(fn (?Order $record): array => self::courierOptions($record?->apartment_id))
-                    ->helperText("Faqat smenada va pauzada bo'lmagan faol kuryerlar. Qavsda qo'lidagi buyurtmalar soni.")
+                    ->helperText(__("Faqat smenada va pauzada bo'lmagan faol kuryerlar. Qavsda qo'lidagi buyurtmalar soni."))
                     ->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('order.assign'))
                     ->required(),
                 TextInput::make('reason')
-                    ->label('Sabab')
+                    ->label(__('Sabab'))
                     ->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('order.reassign_reason'))
-                    ->helperText('Almashtirishda majburiy.')
+                    ->helperText(__('Almashtirishda majburiy.'))
                     ->maxLength(200),
             ])
             ->visible(fn (?Order $record): bool => $record !== null && self::allowed() && app(OrderAssignmentService::class)->canAssign($record))
@@ -55,12 +55,12 @@ class CourierAssignActions
     {
         return Action::make('unassignCourier')
             ->tooltip(Help::tip('order.unassign'))
-            ->label('Kuryerni olib tashlash')
+            ->label(__('Kuryerni olib tashlash'))
             ->icon('heroicon-o-x-mark')
             ->color('gray')
-            ->modalDescription('Buyurtma «Ready» holatiga qaytadi va kuryerga xabar boradi.')
+            ->modalDescription(__('Buyurtma «Ready» holatiga qaytadi va kuryerga xabar boradi.'))
             ->schema([
-                TextInput::make('reason')->label('Sabab')->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('order.unassign_reason'))->required()->maxLength(200),
+                TextInput::make('reason')->label(__('Sabab'))->hintIcon(Heroicon::QuestionMarkCircle, tooltip: Help::tip('order.unassign_reason'))->required()->maxLength(200),
             ])
             ->visible(fn (?Order $record): bool => $record !== null && self::allowed() && app(OrderAssignmentService::class)->canUnassign($record))
             ->action(function (Order $record, array $data): void {
@@ -109,11 +109,11 @@ class CourierAssignActions
         try {
             $callback();
         } catch (ValidationException $e) {
-            Notification::make()->title((string) collect($e->errors())->flatten()->first())->danger()->send();
+            Notification::make()->title(__((string) collect($e->errors())->flatten()->first()))->danger()->send();
 
             return;
         }
 
-        Notification::make()->title($success)->success()->send();
+        Notification::make()->title(__($success))->success()->send();
     }
 }

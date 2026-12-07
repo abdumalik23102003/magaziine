@@ -171,7 +171,7 @@ class SocialAuthTest extends TestCase
 
         $this->get('/auth/github/callback')
             ->assertRedirect(route('login'))
-            ->assertSessionHasErrors(['auth' => 'Could not sign in with GitHub. Please try again.']);
+            ->assertSessionHasErrors(['auth' => __('flash.auth.social_failed', ['provider' => 'GitHub'])]);
 
         $this->assertGuest();
     }

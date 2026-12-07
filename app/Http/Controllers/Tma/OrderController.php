@@ -37,6 +37,6 @@ class OrderController extends Controller
 
         return redirect()->route('tma.cart')->with('status', $added > 0
             ? "{$added} item(s) added to your cart."
-            : 'None of these items are available right now.');
+            : __('None of these items are available right now.'));
     }
 }

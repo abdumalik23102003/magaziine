@@ -26,6 +26,6 @@ class FavoriteController extends Controller
     {
         $moved = $wishlist->moveAllToCart($cart);
 
-        return redirect()->route('tma.cart')->with('status', $moved === 1 ? '1 item moved to cart' : "{$moved} items moved to cart");
+        return redirect()->route('tma.cart')->with('status', $moved === 1 ? __('1 item moved to cart') : __(':count items moved to cart', ['count' => $moved]));
     }
 }

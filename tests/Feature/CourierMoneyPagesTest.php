@@ -68,6 +68,7 @@ class CourierMoneyPagesTest extends TestCase
         $courier = $this->courier();
         app(CourierLedger::class)->record($courier, Type::Collect, '75.00');
         $this->delivered($courier, '60.00');
+        app()->setLocale('uz');
 
         Livewire::actingAs(User::factory()->moderator()->create())->test(Cashier::class)
             ->set('section', 'money')

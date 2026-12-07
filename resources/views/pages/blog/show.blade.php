@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $post->title.' - Blog - FoodMart')
+@section('title', __('site.title_suffix', ['page' => $post->title.' - '.__('blog.title')]))
 
 @section('content')
 <x-breadcrumbs :items="$breadcrumbs" />
@@ -9,9 +9,9 @@
 
 @if ($preview)
     <div class="mx-auto mt-6 max-w-3xl rounded-2xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
-        Preview: this post is <strong>{{ $post->status->getLabel() }}</strong> and is not visible to the public.
+        {!! __('blog.preview', ['status' => '<strong>'.e($post->status->getLabel()).'</strong>']) !!}
         @if ($post->rejection_reason)
-            <span class="mt-1 block">Reason: {{ $post->rejection_reason }}</span>
+            <span class="mt-1 block">{{ __('blog.reason', ['reason' => $post->rejection_reason]) }}</span>
         @endif
     </div>
 @endif
@@ -23,12 +23,12 @@
                 <span class="text-primary">{{ $post->tag }}</span>
                 <span class="text-zinc-600">•</span>
             @endif
-            <time datetime="{{ ($post->published_at ?? $post->created_at)->toIso8601String() }}" class="text-zinc-400">{{ ($post->published_at ?? $post->created_at)->format('d M Y') }}</time>
+            <time datetime="{{ ($post->published_at ?? $post->created_at)->toIso8601String() }}" class="text-zinc-400">{{ ($post->published_at ?? $post->created_at)->translatedFormat('d M Y') }}</time>
             <span class="text-zinc-600">•</span>
-            <span class="text-zinc-400">{{ $post->reading_minutes }} min read</span>
+            <span class="text-zinc-400">{{ __('blog.reading', ['minutes' => $post->reading_minutes]) }}</span>
             @unless ($preview)
                 <span class="text-zinc-600">•</span>
-                <span class="text-zinc-400">{{ number_format((int) $post->views) }} {{ (int) $post->views === 1 ? 'view' : 'views' }}</span>
+                <span class="text-zinc-400">{{ trans_choice('blog.views', (int) $post->views, ['count' => number_format((int) $post->views)]) }}</span>
             @endunless
         </div>
 
@@ -40,7 +40,7 @@
 
         @if ($post->brand)
             <a href="{{ route('brands.show', $post->brand) }}" class="mt-4 inline-flex items-center gap-2 rounded-full border border-border-glass bg-surface-carbon px-4 py-1.5 text-xs font-display font-bold uppercase tracking-wider text-text-crisp transition-colors hover:border-primary/50 hover:text-primary">
-                By {{ $post->brand->name }} <i class="bi bi-arrow-right"></i>
+                {{ __('blog.by', ['brand' => $post->brand->name]) }} <i class="bi bi-arrow-right"></i>
             </a>
         @endif
     </header>
@@ -67,7 +67,7 @@
 @endunless
 @if (count($related) > 0)
     <section class="mt-16">
-        <x-section-heading eyebrow="Keep reading" title="More from the journal" :href="route('blog.index')" cta="All posts" />
+        <x-section-heading :eyebrow="__('blog.keep_reading')" :title="__('blog.more')" :href="route('blog.index')" :cta="__('blog.all_posts')" />
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             @foreach ($related as $item)
                 <x-blog-card :post="$item" />

@@ -16,12 +16,12 @@ class PartnerStats extends StatsOverviewWidget
         $threshold = (int) config('partner.low_stock_threshold');
 
         return [
-            Stat::make('Products', $partners->products($user)->count()),
-            Stat::make('Awaiting moderation', $partners->pendingCount($user)),
-            Stat::make('Sales, last 30 days', Money::display($partners->salesLast30Days($user)))
-                ->description('Without cancelled orders'),
-            Stat::make('Low stock variants', $partners->lowStock($user, $threshold)->count())
-                ->description("Below {$threshold} in stock"),
+            Stat::make(__('Products'), $partners->products($user)->count()),
+            Stat::make(__('Awaiting moderation'), $partners->pendingCount($user)),
+            Stat::make(__('Sales, last 30 days'), Money::display($partners->salesLast30Days($user)))
+                ->description(__('Without cancelled orders')),
+            Stat::make(__('Low stock variants'), $partners->lowStock($user, $threshold)->count())
+                ->description(__('Below :threshold in stock', ['threshold' => $threshold])),
         ];
     }
 }

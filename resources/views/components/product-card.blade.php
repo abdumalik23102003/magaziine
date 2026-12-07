@@ -12,7 +12,7 @@
             </span>
         @endif
         @if ($productId)
-            <button class="wishlist-toggle water-ripple-target absolute top-3 right-3 w-8 h-8 rounded-full bg-surface-carbon/80 border border-border-glass text-zinc-400 hover:text-red-400 hover:border-red-400/40 flex items-center justify-center transition-colors" type="button" data-wishlist-id="{{ $productId }}" aria-label="Save to favorites" aria-pressed="false">
+            <button class="wishlist-toggle water-ripple-target absolute top-3 right-3 w-8 h-8 rounded-full bg-surface-carbon/80 border border-border-glass text-zinc-400 hover:text-red-400 hover:border-red-400/40 flex items-center justify-center transition-colors" type="button" data-wishlist-id="{{ $productId }}" aria-label="{{ __('shop.card.save') }}" aria-pressed="false">
                 <i class="bi bi-heart text-xs"></i>
             </button>
         @endif
@@ -50,26 +50,27 @@
 
     @endif
 
-    <div class="mt-auto pt-4 border-t border-border-glass flex items-center justify-between gap-2">
-        <div class="flex items-baseline gap-1 font-display shrink-0">
-            <span class="text-xl font-black text-text-crisp">{{ \App\Support\Money::display($price) }}</span>
+    {{-- Narx alohida qatorda, miqdor va tugma pastda: tor kartada ham bir-birini to'smaydi va kartadan chiqmaydi. --}}
+    <div class="mt-auto pt-4 border-t border-border-glass flex flex-col gap-3">
+        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 font-display min-w-0">
+            <span class="text-xl font-black text-text-crisp whitespace-nowrap">{{ \App\Support\Money::display($price) }}</span>
             @if ($oldPrice)
-                <span class="text-xs text-zinc-500 line-through">{{ \App\Support\Money::display($oldPrice) }}</span>
+                <span class="text-xs text-zinc-500 line-through whitespace-nowrap">{{ \App\Support\Money::display($oldPrice) }}</span>
             @endif
         </div>
 
-        <div class="flex items-center gap-1.5">
-            <div class="product-qty-controller flex items-center bg-surface-carbon border border-primary/35 rounded-full p-0.5 shadow-[0_0_12px_rgba(0,245,155,0.12)]">
-                <button aria-label="Decrease quantity" class="qty-btn-minus water-ripple-target w-6 h-6 rounded-full bg-surface-elevated/90 hover:bg-primary/20 text-text-crisp hover:text-primary flex items-center justify-center text-xs font-bold transition-all border border-border-glass" type="button">
+        <div class="flex items-center gap-2 min-w-0">
+            <div class="product-qty-controller shrink-0 flex items-center bg-surface-carbon border border-primary/35 rounded-full p-0.5 shadow-[0_0_12px_rgba(0,245,155,0.12)]">
+                <button aria-label="{{ __('shop.card.decrease') }}" class="qty-btn-minus water-ripple-target w-7 h-7 rounded-full bg-surface-elevated/90 hover:bg-primary/20 text-text-crisp hover:text-primary flex items-center justify-center text-xs font-bold transition-all border border-border-glass" type="button">
                     <i class="bi bi-dash font-bold"></i>
                 </button>
                 <span class="qty-value font-mono font-bold text-xs text-primary min-w-[22px] text-center select-none">1</span>
-                <button aria-label="Increase quantity" class="qty-btn-plus water-ripple-target w-6 h-6 rounded-full bg-primary hover:bg-emerald-400 text-surface-obsidian flex items-center justify-center text-xs font-extrabold transition-all" type="button">
+                <button aria-label="{{ __('shop.card.increase') }}" class="qty-btn-plus water-ripple-target w-7 h-7 rounded-full bg-primary hover:bg-emerald-400 text-surface-obsidian flex items-center justify-center text-xs font-extrabold transition-all" type="button">
                     <i class="bi bi-plus-lg font-black"></i>
                 </button>
             </div>
-            <button class="add-to-cart-action water-ripple-target h-7 px-2.5 rounded-full bg-primary hover:bg-emerald-400 text-surface-obsidian font-display font-bold text-[11px] uppercase tracking-wider flex items-center gap-1 transition-all shadow-[0_0_10px_rgba(0,245,155,0.35)] shrink-0" type="button">
-                <i class="bi bi-bag-plus-fill text-xs"></i> <span>Add</span>
+            <button class="add-to-cart-action water-ripple-target flex-1 min-w-0 h-8 px-3 rounded-full bg-primary hover:bg-emerald-400 text-surface-obsidian font-display font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-[0_0_10px_rgba(0,245,155,0.35)]" type="button">
+                <i class="bi bi-bag-plus-fill text-xs"></i> <span class="truncate">{{ __('shop.add') }}</span>
             </button>
         </div>
     </div>

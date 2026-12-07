@@ -38,7 +38,7 @@ final class CheckoutRules
             'delivery_lng' => [$pinRule, 'numeric', 'between:-180,180', 'required_with:delivery_lat', function (string $attribute, mixed $value, Closure $fail) use ($request): void {
                 // (0, 0) odatda "joy tanlanmagan" belgisi, haqiqiy yetkazish manzili emas.
                 if ((float) $value === 0.0 && (float) $request->input('delivery_lat') === 0.0) {
-                    $fail('Please choose a real delivery location on the map.');
+                    $fail(__('Please choose a real delivery location on the map.'));
                 }
             }],
         ];
@@ -50,8 +50,8 @@ final class CheckoutRules
     public static function messages(): array
     {
         return [
-            'delivery_lat.required' => 'Please drop a pin on the map to show where we should deliver.',
-            'delivery_lng.required' => 'Please drop a pin on the map to show where we should deliver.',
+            'delivery_lat.required' => __('Please drop a pin on the map to show where we should deliver.'),
+            'delivery_lng.required' => __('Please drop a pin on the map to show where we should deliver.'),
         ];
     }
 }

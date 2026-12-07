@@ -57,14 +57,14 @@ trait EditsOrder360
     public function statusAction(): Action
     {
         return Action::make('status')
-            ->label("Holatni o'zgartirish")
+            ->label(__("Holatni o'zgartirish"))
             ->icon('heroicon-o-arrow-path')
             ->color('warning')
-            ->modalHeading(fn (): string => 'Holat: '.$this->getRecord()->number)
-            ->modalDescription("Bekor qilinsa mahsulotlar omborga qaytadi. «Topshirildi» va «Yakunlandi» kuryer va kassa orqali o'tadi.")
+            ->modalHeading(fn (): string => __('Holat: :number', ['number' => $this->getRecord()->number]))
+            ->modalDescription(__("Bekor qilinsa mahsulotlar omborga qaytadi. «Topshirildi» va «Yakunlandi» kuryer va kassa orqali o'tadi."))
             ->visible(fn (): bool => $this->canEditOrder())
             ->schema([
-                Select::make('status')->label('Yangi holat')->options(fn (): array => $this->statusChoices())->required(),
+                Select::make('status')->label(__('Yangi holat'))->options(fn (): array => $this->statusChoices())->required(),
                 $this->reasonField(),
             ])
             ->action(function (array $data): void {
@@ -83,10 +83,10 @@ trait EditsOrder360
     public function detailsAction(): Action
     {
         return Action::make('details')
-            ->label("Ma'lumotni tahrirlash")
+            ->label(__("Ma'lumotni tahrirlash"))
             ->icon('heroicon-o-pencil-square')
             ->color('gray')
-            ->modalHeading("Mijoz va to'lov ma'lumoti")
+            ->modalHeading(__("Mijoz va to'lov ma'lumoti"))
             ->visible(fn (): bool => $this->canEditOrder())
             ->fillForm(fn (): array => [
                 'name' => $this->getRecord()->customer_name,
@@ -96,12 +96,12 @@ trait EditsOrder360
                 'note' => $this->getRecord()->note,
             ])
             ->schema([
-                TextInput::make('name')->label('Qabul qiluvchi')->required()->maxLength(120),
-                TextInput::make('phone')->label('Telefon')->required()->maxLength(32),
-                Select::make('delivery_method')->label('Yetkazish usuli')->options(fn (): array => $this->methodOptions('shop.delivery_methods')),
-                Select::make('payment_method')->label("To'lov usuli")->options(fn (): array => $this->methodOptions('shop.payment_methods')),
-                TextInput::make('fee')->label("Yetkazish haqi (bo'sh qoldirsangiz qoida bo'yicha)")->numeric()->minValue(0)->maxValue(9999),
-                Textarea::make('note')->label('Izoh')->maxLength(1000),
+                TextInput::make('name')->label(__('Qabul qiluvchi'))->required()->maxLength(120),
+                TextInput::make('phone')->label(__('Telefon'))->required()->maxLength(32),
+                Select::make('delivery_method')->label(__('Yetkazish usuli'))->options(fn (): array => $this->methodOptions('shop.delivery_methods')),
+                Select::make('payment_method')->label(__("To'lov usuli"))->options(fn (): array => $this->methodOptions('shop.payment_methods')),
+                TextInput::make('fee')->label(__("Yetkazish haqi (bo'sh qoldirsangiz qoida bo'yicha)"))->numeric()->minValue(0)->maxValue(9999),
+                Textarea::make('note')->label(__('Izoh'))->maxLength(1000),
                 $this->reasonField(),
             ])
             ->action(function (array $data): void {
@@ -129,11 +129,11 @@ trait EditsOrder360
     public function addressAction(): Action
     {
         return Action::make('address')
-            ->label('Manzil va pin')
+            ->label(__('Manzil va pin'))
             ->icon('heroicon-o-map-pin')
             ->color('gray')
-            ->modalHeading('Manzil va xaritadagi pin')
-            ->modalDescription('Pin (kenglik va uzunlik) ikkalasi birga kiritiladi. Kuryer xaritasi shu nuqtaga olib boradi.')
+            ->modalHeading(__('Manzil va xaritadagi pin'))
+            ->modalDescription(__('Pin (kenglik va uzunlik) ikkalasi birga kiritiladi. Kuryer xaritasi shu nuqtaga olib boradi.'))
             ->visible(fn (): bool => $this->canEditOrder())
             ->fillForm(function (): array {
                 $order = $this->getRecord();
@@ -151,15 +151,15 @@ trait EditsOrder360
                 ];
             })
             ->schema([
-                TextInput::make('city')->label('Shahar')->maxLength(50),
-                TextInput::make('address')->label("Ko'cha")->maxLength(150),
-                TextInput::make('house_number')->label('Uy')->maxLength(20),
-                TextInput::make('apartment')->label('Kvartira')->maxLength(50),
-                TextInput::make('entrance')->label('Kirish')->maxLength(20),
-                TextInput::make('floor')->label('Qavat')->maxLength(10),
-                TextInput::make('district')->label('Tuman')->maxLength(80),
-                TextInput::make('delivery_lat')->label('Kenglik (lat)')->numeric(),
-                TextInput::make('delivery_lng')->label('Uzunlik (lng)')->numeric(),
+                TextInput::make('city')->label(__('Shahar'))->maxLength(50),
+                TextInput::make('address')->label(__("Ko'cha"))->maxLength(150),
+                TextInput::make('house_number')->label(__('Uy'))->maxLength(20),
+                TextInput::make('apartment')->label(__('Kvartira'))->maxLength(50),
+                TextInput::make('entrance')->label(__('Kirish'))->maxLength(20),
+                TextInput::make('floor')->label(__('Qavat'))->maxLength(10),
+                TextInput::make('district')->label(__('Tuman'))->maxLength(80),
+                TextInput::make('delivery_lat')->label(__('Kenglik (lat)'))->numeric(),
+                TextInput::make('delivery_lng')->label(__('Uzunlik (lng)'))->numeric(),
                 $this->reasonField(),
             ])
             ->action(function (array $data): void {
@@ -181,20 +181,20 @@ trait EditsOrder360
     public function addItemAction(): Action
     {
         return Action::make('addItem')
-            ->label("Mahsulot qo'shish")
+            ->label(__("Mahsulot qo'shish"))
             ->icon('heroicon-o-plus')
             ->color('primary')
-            ->modalHeading("Mahsulot qo'shish")
-            ->modalDescription("Omborda bor va sotuvdagi mahsulotlar. Shu mahsulot buyurtmada bo'lsa uning soni oshadi.")
+            ->modalHeading(__("Mahsulot qo'shish"))
+            ->modalDescription(__("Omborda bor va sotuvdagi mahsulotlar. Shu mahsulot buyurtmada bo'lsa uning soni oshadi."))
             ->visible(fn (): bool => $this->canEditOrder())
             ->schema([
                 Select::make('variant_id')
-                    ->label('Mahsulot (ID, nomi)')
+                    ->label(__('Mahsulot (ID, nomi)'))
                     ->searchable()
                     ->getSearchResultsUsing(fn (string $search): array => $this->variantOptions($search))
                     ->getOptionLabelUsing(fn ($value): ?string => $this->variantLabel((int) $value))
                     ->required(),
-                TextInput::make('quantity')->label('Soni')->numeric()->integer()->minValue(1)->default(1)->required(),
+                TextInput::make('quantity')->label(__('Soni'))->numeric()->integer()->minValue(1)->default(1)->required(),
                 $this->reasonField(),
             ])
             ->action(function (array $data): void {
@@ -210,16 +210,16 @@ trait EditsOrder360
     public function qtyAction(): Action
     {
         return Action::make('qty')
-            ->label("Sonini o'zgartirish")
+            ->label(__("Sonini o'zgartirish"))
             ->icon('heroicon-o-pencil')
-            ->modalHeading("Mahsulot sonini o'zgartirish")
-            ->modalDescription("O'chirish uchun alohida «O'chirish» tugmasidan foydalaning.")
+            ->modalHeading(__("Mahsulot sonini o'zgartirish"))
+            ->modalDescription(__("O'chirish uchun alohida «O'chirish» tugmasidan foydalaning."))
             ->visible(fn (): bool => $this->canEditOrder())
             ->fillForm(fn (array $arguments): array => [
                 'quantity' => (int) $this->getRecord()->items()->whereKey((int) ($arguments['item'] ?? 0))->value('quantity'),
             ])
             ->schema([
-                TextInput::make('quantity')->label('Yangi soni')->numeric()->integer()->minValue(1)->required(),
+                TextInput::make('quantity')->label(__('Yangi soni'))->numeric()->integer()->minValue(1)->required(),
                 $this->reasonField(),
             ])
             ->action(function (array $arguments, array $data): void {
@@ -235,12 +235,12 @@ trait EditsOrder360
     public function removeItemAction(): Action
     {
         return Action::make('removeItem')
-            ->label("O'chirish")
+            ->label(__("O'chirish"))
             ->icon('heroicon-o-trash')
             ->color('danger')
             ->requiresConfirmation()
-            ->modalHeading("Mahsulotni buyurtmadan o'chirasizmi?")
-            ->modalDescription("Mahsulot omborga qaytadi va jami summa qayta hisoblanadi. Oxirgi mahsulotni o'chirib bo'lmaydi: buyurtmani bekor qiling.")
+            ->modalHeading(__("Mahsulotni buyurtmadan o'chirasizmi?"))
+            ->modalDescription(__("Mahsulot omborga qaytadi va jami summa qayta hisoblanadi. Oxirgi mahsulotni o'chirib bo'lmaydi: buyurtmani bekor qiling."))
             ->visible(fn (): bool => $this->canEditOrder())
             ->schema([$this->reasonField()])
             ->action(function (array $arguments, array $data): void {
@@ -255,7 +255,7 @@ trait EditsOrder360
 
     protected function reasonField(): TextInput
     {
-        return TextInput::make('reason')->label('Sabab (majburiy)')->required()->maxLength(200);
+        return TextInput::make('reason')->label(__('Sabab (majburiy)'))->required()->maxLength(200);
     }
 
     protected function guardEdit(): void
@@ -316,17 +316,17 @@ trait EditsOrder360
         try {
             $callback();
         } catch (ValidationException $e) {
-            Notification::make()->title((string) collect($e->errors())->flatten()->first())->danger()->send();
+            Notification::make()->title(__((string) collect($e->errors())->flatten()->first()))->danger()->send();
 
             return;
         } catch (AuthorizationException $e) {
-            Notification::make()->title($e->getMessage())->danger()->send();
+            Notification::make()->title(__($e->getMessage()))->danger()->send();
 
             return;
         }
 
         $this->refreshRecord();
-        Notification::make()->title($success)->success()->send();
+        Notification::make()->title(__($success))->success()->send();
     }
 
     public function refreshRecord(): void

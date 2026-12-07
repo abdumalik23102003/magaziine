@@ -14,12 +14,12 @@ trait ConfirmsCashierPayment
     {
         return Action::make('confirm')
             ->tooltip(Help::tip('cashier.confirm'))
-            ->label('Tasdiqlash')
+            ->label(__('Tasdiqlash'))
             ->icon('heroicon-o-check-circle')
             ->color('success')
             ->requiresConfirmation()
-            ->modalHeading('Pul olinganini tasdiqlaysizmi?')
-            ->modalDescription('Buyurtma yakunlanadi, summa kuryer qarziga, yetkazish haqi kuryer hisobiga yoziladi.')
+            ->modalHeading(__('Pul olinganini tasdiqlaysizmi?'))
+            ->modalDescription(__('Buyurtma yakunlanadi, summa kuryer qarziga, yetkazish haqi kuryer hisobiga yoziladi.'))
             ->action(function (array $arguments): void {
                 abort_unless($this->canHandle(), 403);
 

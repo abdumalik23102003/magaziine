@@ -45,7 +45,7 @@ class CartService
             ->first();
 
         if (! $variant) {
-            throw ValidationException::withMessages(['variant_id' => 'This product is no longer available.']);
+            throw ValidationException::withMessages(['variant_id' => __('This product is no longer available.')]);
         }
 
         return $variant;
@@ -80,7 +80,7 @@ class CartService
         $max = $this->maxFor($variant);
 
         if ($max < 1) {
-            throw ValidationException::withMessages(['quantity' => 'Sorry, this item is out of stock.']);
+            throw ValidationException::withMessages(['quantity' => __('Sorry, this item is out of stock.')]);
         }
 
         DB::transaction(function () use ($variant, $qty, $max, $increment): void {

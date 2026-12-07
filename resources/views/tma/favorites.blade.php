@@ -4,13 +4,13 @@
 @section('back', route('tma.home'))
 
 @section('content')
-<h1>Favorites</h1>
+<h1>{{ __('Favorites') }}</h1>
 
 @if ($items === [])
     <div class="center">
         <i class="bi bi-heart empty-icon" aria-hidden="true"></i>
-        <p>No favorites yet.</p>
-        <a href="{{ route('tma.home') }}" class="btn">Browse products</a>
+        <p>{{ __('No favorites yet.') }}</p>
+        <a href="{{ route('tma.home') }}" class="btn">{{ __('Browse products') }}</a>
     </div>
 @else
     @foreach ($items as $item)
@@ -31,15 +31,15 @@
                             @csrf
                             <input type="hidden" name="variant_id" value="{{ $item['variant_id'] }}">
                             <input type="hidden" name="quantity" value="1">
-                            <button type="submit" class="btn btn-small">Add to cart</button>
+                            <button type="submit" class="btn btn-small">{{ __('Add to cart') }}</button>
                         </form>
                     @else
-                        <span class="muted small">Sold out</span>
+                        <span class="muted small">{{ __('Sold out') }}</span>
                     @endif
                     <form method="POST" action="{{ route('wishlist.destroy', $item['id']) }}" data-once>
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn btn-danger btn-small">Remove</button>
+                        <button type="submit" class="btn btn-danger btn-small">{{ __('Remove') }}</button>
                     </form>
                 </div>
             </div>
@@ -48,7 +48,7 @@
 
     <form method="POST" action="{{ route('tma.favorites.move') }}" data-once>
         @csrf
-        <button type="submit" class="btn btn-block">Move all to cart</button>
+        <button type="submit" class="btn btn-block">{{ __('Move all to cart') }}</button>
     </form>
 @endif
 @endsection

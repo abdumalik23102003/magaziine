@@ -29,14 +29,14 @@ class ProfileController extends Controller
 
         $avatars->store($request->user(), $request->file('avatar'));
 
-        return redirect()->route('tma.profile')->with('status', 'Profile photo updated.');
+        return redirect()->route('tma.profile')->with('status', __('Profile photo updated.'));
     }
 
     public function destroyAvatar(Request $request, AvatarService $avatars): RedirectResponse
     {
         $avatars->remove($request->user());
 
-        return redirect()->route('tma.profile')->with('status', 'Profile photo removed.');
+        return redirect()->route('tma.profile')->with('status', __('Profile photo removed.'));
     }
 
     public function updateTelegram(Request $request): RedirectResponse
@@ -51,7 +51,7 @@ class ProfileController extends Controller
             'locale' => $data['locale'],
         ])->save();
 
-        return redirect()->route('tma.profile')->with('status', 'Telegram settings saved.');
+        return redirect()->route('tma.profile')->with('status', __('Telegram settings saved.'));
     }
 
     /** Telegramda ochilgan vaqtinchalik hisobni mavjud sayt hisobiga qo'shadi (email va parol bilan). */
@@ -71,7 +71,7 @@ class ProfileController extends Controller
         if (! $guard->validate($credentials)) {
             return redirect()->route('tma.profile')
                 ->withInput($request->only('email'))
-                ->withErrors(['link' => 'These details do not match an account.']);
+                ->withErrors(['link' => __('These details do not match an account.')]);
         }
 
         $account = $guard->getLastAttempted();
@@ -79,13 +79,13 @@ class ProfileController extends Controller
         // Boshqa Telegramga ulangan hisob jimgina o'tkazib yuborilmaydi.
         if ($account->telegram_id !== null) {
             return redirect()->route('tma.profile')
-                ->withErrors(['link' => 'This account is connected to another Telegram. Disconnect it there first.']);
+                ->withErrors(['link' => __('This account is connected to another Telegram. Disconnect it there first.')]);
         }
 
         $account = $links->link($account, (int) $current->telegram_id, $current->telegram_username);
         $telegram->login($request, $account);
 
-        return redirect()->route('tma.profile')->with('status', 'Accounts connected. Your cart, favorites and orders are now together.');
+        return redirect()->route('tma.profile')->with('status', __('Accounts connected. Your cart, favorites and orders are now together.'));
     }
 
     public function disconnect(Request $request, TelegramLinkService $links): RedirectResponse

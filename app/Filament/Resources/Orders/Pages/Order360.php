@@ -34,7 +34,7 @@ class Order360 extends ViewRecord
 
     public function getTitle(): string|Htmlable
     {
-        return 'Order 360 · '.$this->getRecord()->number;
+        return __('Order 360').' · '.$this->getRecord()->number;
     }
 
     protected function getHeaderActions(): array

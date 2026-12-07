@@ -67,22 +67,22 @@
 
                         <div class="pos-filters">
                             <select class="pos-search" wire:model.live="statusFilter">
-                                <option value="">Barcha holatlar</option>
+                                <option value="">{{ __('Barcha holatlar') }}</option>
                                 @foreach ($this->statusOptions() as $value => $label)
                                     <option value="{{ $value }}">{{ $label }}</option>
                                 @endforeach
                             </select>
                             <select class="pos-search" wire:model.live="courierFilter">
-                                <option value="">Barcha kuryerlar</option>
-                                <option value="none">Kuryer yo'q</option>
+                                <option value="">{{ __('Barcha kuryerlar') }}</option>
+                                <option value="none">{{ __('Kuryer yo\'q') }}</option>
                                 @foreach ($this->filterCouriers() as $id => $name)
                                     <option value="{{ $id }}">{{ $name }}</option>
                                 @endforeach
                             </select>
-                            <input type="date" class="pos-search" wire:model.live="dateFrom" title="Sanadan">
-                            <input type="date" class="pos-search" wire:model.live="dateTo" title="Sanagacha">
+                            <input type="date" class="pos-search" wire:model.live="dateFrom" title="{{ __('Sanadan') }}">
+                            <input type="date" class="pos-search" wire:model.live="dateTo" title="{{ __('Sanagacha') }}">
                             @if ($this->hasFilters())
-                                <button type="button" class="pos-btn pos-btn-ghost" wire:click="clearFilters">Tozalash</button>
+                                <button type="button" class="pos-btn pos-btn-ghost" wire:click="clearFilters">{{ __('Tozalash') }}</button>
                             @endif
                         </div>
 
@@ -98,8 +98,8 @@
 
                 <aside class="pos-panel pos-feed">
                     <div class="pos-panel-head">
-                        <h2 class="pos-h2">Buyurtmalar lentasi <span class="pos-live"></span></h2>
-                        <span class="pos-muted">Oxirgi: {{ $this->recent->count() }}</span>
+                        <h2 class="pos-h2">{{ __('Buyurtmalar lentasi') }} <span class="pos-live"></span></h2>
+                        <span class="pos-muted">{{ __('Oxirgi: :value', ['value' => $this->recent->count()]) }}</span>
                     </div>
                     @forelse ($this->recent as $order)
                         <a href="{{ $this->orderUrl($order) }}" class="pos-feed-row" wire:key="recent-{{ $order->id }}">
@@ -110,7 +110,7 @@
                             <span>{{ $money($order->total_price) }}</span>
                         </a>
                     @empty
-                        <div class="pos-empty">Bugun buyurtma hali yo'q</div>
+                        <div class="pos-empty">{{ __('Bugun buyurtma hali yo\'q') }}</div>
                     @endforelse
                 </aside>
             </div>
@@ -118,29 +118,29 @@
             <div class="pos-stats">
                 <div class="pos-stat" style="--tone: #34d399">
                     <span class="ico"><x-filament::icon icon="heroicon-o-banknotes" class="h-6 w-6" /></span>
-                    <div><small>Kassadagi naqd (bugun)</small><b>{{ $money($stats['cash_today']) }}</b></div>
+                    <div><small>{{ __('Kassadagi naqd (bugun)') }}</small><b>{{ $money($stats['cash_today']) }}</b></div>
                 </div>
                 <div class="pos-stat" style="--tone: #6366f1">
                     <span class="ico"><x-filament::icon icon="heroicon-o-check-badge" class="h-6 w-6" /></span>
-                    <div><small>Tasdiq kutmoqda ({{ $stats['awaiting_count'] }})</small><b>{{ $money($stats['awaiting_sum']) }}</b></div>
+                    <div><small>{{ __('Tasdiq kutmoqda (:value)', ['value' => $stats['awaiting_count']]) }}</small><b>{{ $money($stats['awaiting_sum']) }}</b></div>
                 </div>
                 <div class="pos-stat" style="--tone: #2dd4bf">
                     <span class="ico"><x-filament::icon icon="heroicon-o-truck" class="h-6 w-6" /></span>
-                    <div><small>Kuryer haqi (bugun)</small><b>{{ $money($stats['earned_today']) }}</b></div>
+                    <div><small>{{ __('Kuryer haqi (bugun)') }}</small><b>{{ $money($stats['earned_today']) }}</b></div>
                 </div>
                 <div class="pos-stat" style="--tone: #fb7185">
                     <span class="ico"><x-filament::icon icon="heroicon-o-clock" class="h-6 w-6" /></span>
-                    <div><small style="color: #fb7185">Kuryerlar qarzi</small><b style="color: #fb7185">{{ $money($stats['debt']) }}</b></div>
+                    <div><small style="color: #fb7185">{{ __('Kuryerlar qarzi') }}</small><b style="color: #fb7185">{{ $money($stats['debt']) }}</b></div>
                 </div>
                 <div class="pos-stat pos-stat-status">
                     <div class="pos-status-row">
-                        <span class="pos-muted">Smenadagi kuryerlar</span>
+                        <span class="pos-muted">{{ __('Smenadagi kuryerlar') }}</span>
                         <span class="pos-chip {{ $stats['on_shift'] > 0 ? 'pos-chip-green' : 'pos-chip-amber' }}">
                             {{ $stats['on_shift'] }} / {{ $stats['couriers'] }}
                         </span>
                     </div>
                     <button type="button" class="pos-btn pos-btn-green pos-btn-wide" wire:click="setStand('settle')">
-                        Smena qabuli{{ $stats['to_settle'] > 0 ? ' ('.$stats['to_settle'].')' : '' }}
+                        {{ __('Smena qabuli:value', ['value' => $stats['to_settle'] > 0 ? ' ('.$stats['to_settle'].')' : '']) }}
                     </button>
                 </div>
             </div>
@@ -155,13 +155,13 @@
 
                 <div class="pos-tabs">
                     <button type="button" wire:click="setStand('shift')" class="pos-tab {{ $stand === 'shift' ? 'on' : '' }}">
-                        <i></i> Smenada <em>{{ $stats['on_shift'] }}</em>
+                        <i></i> {{ __('Smenada') }} <em>{{ $stats['on_shift'] }}</em>
                     </button>
                     <button type="button" wire:click="setStand('debt')" class="pos-tab {{ $stand === 'debt' ? 'on' : '' }}">
-                        <i></i> Qarzdorlar
+                        <i></i> {{ __('Qarzdorlar') }}
                     </button>
                     <button type="button" wire:click="setStand('settle')" class="pos-tab {{ $stand === 'settle' ? 'on' : '' }}">
-                        <i></i> Smena qabuli <em>{{ $stats['to_settle'] }}</em>
+                        <i></i> {{ __('Smena qabuli') }} <em>{{ $stats['to_settle'] }}</em>
                     </button>
                 </div>
 
@@ -173,26 +173,26 @@
                             <b>{{ $courier->user?->name ?? '#'.$courier->id }}</b>
                             <span class="pos-muted">
                                 @if ($courier->phone)<a href="{{ \App\Support\MapLink::tel($courier->phone) }}" class="pos-muted">{{ $courier->phone }}</a>@endif
-                                @if ($row['shift']) · yig'ilgan {{ $money($row['shift']->cash_collected) }} @endif
+                                @if ($row['shift']) {{ __('· yig\'ilgan :cash_collected', ['cash_collected' => $money($row['shift']->cash_collected)]) }} @endif
                             </span>
                         </div>
                         <div class="pos-courier-debt {{ (float) $row['debt'] > 0 ? 'pos-red' : 'pos-muted' }}">
-                            <small>Qarz</small>
+                            <small>{{ __('Qarz') }}</small>
                             <b>{{ $money($row['debt']) }}</b>
                         </div>
                         <div class="pos-courier-actions">
                             @if ($row['shift'])
-                                <button type="button" class="pos-btn pos-btn-green" wire:click="mountAction('settle', { shift: {{ $row['shift']->id }}, courier: {{ $courier->id }} })">✓ Qabul qilish</button>
+                                <button type="button" class="pos-btn pos-btn-green" wire:click="mountAction('settle', { shift: {{ $row['shift']->id }}, courier: {{ $courier->id }} })">{{ __('✓ Qabul qilish') }}</button>
                             @else
-                                <button type="button" class="pos-btn pos-btn-green" wire:click="mountAction('handover', { courier: {{ $courier->id }} })">+ Kassaga</button>
+                                <button type="button" class="pos-btn pos-btn-green" wire:click="mountAction('handover', { courier: {{ $courier->id }} })">{{ __('+ Kassaga') }}</button>
                             @endif
                         </div>
                     </div>
                 @empty
                     <div class="pos-empty">
-                        @if ($stand === 'debt') Qarzdor kuryer yo'q.
-                        @elseif ($stand === 'settle') Qabul kutayotgan smena yo'q.
-                        @else Hozir smenada kuryer yo'q.
+                        @if ($stand === 'debt') {{ __('Qarzdor kuryer yo\'q.') }}
+                        @elseif ($stand === 'settle') {{ __('Qabul kutayotgan smena yo\'q.') }}
+                        @else {{ __('Hozir smenada kuryer yo\'q.') }}
                         @endif
                     </div>
                 @endforelse

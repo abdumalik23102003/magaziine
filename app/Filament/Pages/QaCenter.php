@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Enums\CourierVehicle;
 use App\Enums\UserRole;
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Models\QaMessage;
 use App\Models\User;
 use App\Services\Accounts\QaImpersonation;
@@ -19,6 +20,8 @@ use Livewire\Attributes\Computed;
 /** QA markazi: admin istalgan mijoz/kuryer nomidan kiradi (faqat QA yoqilganda). */
 class QaCenter extends Page
 {
+    use TranslatesPageLabels;
+
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-beaker';
 
     protected static ?string $navigationLabel = 'QA markazi';
@@ -88,7 +91,7 @@ class QaCenter extends Page
         QaMessage::query()->delete();
         unset($this->outbox);
 
-        Notification::make()->success()->title('Xabarlar jurnali tozalandi')->send();
+        Notification::make()->success()->title(__('Xabarlar jurnali tozalandi'))->send();
     }
 
     /** Shu brauzerda ochadi: admin "Chiqish" bosganda parolsiz qaytadi. */
@@ -99,7 +102,7 @@ class QaCenter extends Page
         try {
             $url = app(QaImpersonation::class)->start(auth()->user(), User::query()->findOrFail($id), $role);
         } catch (\DomainException $e) {
-            Notification::make()->danger()->title($e->getMessage())->send();
+            Notification::make()->danger()->title(__($e->getMessage()))->send();
 
             return;
         }
@@ -115,7 +118,7 @@ class QaCenter extends Page
         try {
             $this->links[$id.':'.$role] = app(QaImpersonation::class)->issueLink(auth()->user(), User::query()->findOrFail($id), $role);
         } catch (\DomainException $e) {
-            Notification::make()->danger()->title($e->getMessage())->send();
+            Notification::make()->danger()->title(__($e->getMessage()))->send();
         }
     }
 
@@ -130,12 +133,12 @@ class QaCenter extends Page
         try {
             app(CourierService::class)->add($user, $phone, auth()->user(), CourierVehicle::None, 20000);
         } catch (ValidationException $e) {
-            Notification::make()->danger()->title((string) collect($e->errors())->flatten()->first())->send();
+            Notification::make()->danger()->title(__((string) collect($e->errors())->flatten()->first()))->send();
 
             return;
         }
 
         unset($this->people);
-        Notification::make()->success()->title($user->name.' kuryer qilindi')->send();
+        Notification::make()->success()->title(__(':name kuryer qilindi', ['name' => $user->name]))->send();
     }
 }

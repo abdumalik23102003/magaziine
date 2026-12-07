@@ -81,7 +81,7 @@ class ApiCustomerFlowTest extends ApiTestCase
         $customer = User::factory()->create();
         $headers = $this->as($customer);
 
-        $this->postJson('/api/v1/checkout', $this->checkoutPayload(), $headers)->assertStatus(422)->assertJsonPath('error.fields.cart.0', 'Your cart is empty.');
+        $this->postJson('/api/v1/checkout', $this->checkoutPayload(), $headers)->assertStatus(422)->assertJsonPath('error.fields.cart.0', "Savatingiz bo'sh.");
 
         $this->postJson('/api/v1/cart/items', ['variant_id' => $variant->id, 'quantity' => 2], $headers)->assertCreated();
         $this->getJson('/api/v1/checkout/options', $headers)->assertOk()->assertJsonStructure(['data' => ['delivery_methods' => [['key', 'fee']], 'payment_methods']]);

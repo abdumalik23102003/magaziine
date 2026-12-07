@@ -10,6 +10,7 @@ use App\Filament\Pages\ModerationQueue;
 use App\Filament\Pages\OperationsBoard;
 use App\Filament\Pages\QaCenter;
 use App\Filament\Pages\QaOrderConsole;
+use App\Filament\Pages\SiteSettings;
 use App\Filament\Pages\StaffTelegram;
 use App\Filament\Pages\SupportInbox;
 use App\Filament\Resources\Activities\ActivityResource;
@@ -66,6 +67,7 @@ final class AdminNavigation
                 PostResource::class,
             ]],
             'Sozlamalar' => [true, [
+                SiteSettings::class,
                 ApartmentResource::class,
                 StaffTelegram::class,
             ]],
@@ -109,7 +111,7 @@ final class AdminNavigation
             }
 
             if ($items !== []) {
-                $groups[] = NavigationGroup::make($label)->items($items)->collapsible()->collapsed($collapsed);
+                $groups[] = NavigationGroup::make(__($label))->items($items)->collapsible()->collapsed($collapsed);
             }
         }
 

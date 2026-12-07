@@ -27,7 +27,7 @@ class EmailSignInService
         // kimdir boshqaning emailini oldindan band qilib qo'ygan bo'lishi mumkin.
         if ($user->email_verified_at === null) {
             throw ValidationException::withMessages([
-                'auth' => 'This email is registered with a password and has not been verified yet. Please sign in with your password.',
+                'auth' => __('This email is registered with a password and has not been verified yet. Please sign in with your password.'),
             ]);
         }
 

@@ -35,7 +35,7 @@ class PageController extends Controller
             'others' => $others,
             'updatedAt' => config('pages.updated_at'),
             'breadcrumbs' => [
-                ['label' => 'Home', 'url' => route('home')],
+                ['label' => __('site.crumb.home'), 'url' => route('home')],
                 ['label' => $data['title'], 'url' => null],
             ],
         ]);

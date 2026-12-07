@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Posts;
 
 use App\Enums\PostStatus;
 use App\Enums\UserRole;
+use App\Filament\Concerns\TranslatesResourceLabels;
 use App\Filament\Resources\Posts\Pages\CreatePost;
 use App\Filament\Resources\Posts\Pages\EditPost;
 use App\Filament\Resources\Posts\Pages\ListPosts;
@@ -19,6 +20,8 @@ use Illuminate\Database\Eloquent\Builder;
 
 class PostResource extends Resource
 {
+    use TranslatesResourceLabels;
+
     protected static ?string $model = Post::class;
 
     protected static ?string $navigationLabel = 'Postlar';

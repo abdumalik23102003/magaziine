@@ -1,10 +1,10 @@
 <x-mail::message>
-# Your email was changed
+# {{ __('account.mail.changed_title') }}
 
-The email address of your {{ config('app.name') }} account was changed to **{{ $newEmail }}**.
+{{ __('account.mail.changed_intro', ['app' => config('app.name'), 'email' => $newEmail]) }}
 
-If this was you, no action is needed. If it was not you, sign in and secure your account right away, or contact support.
+{{ __('account.mail.changed_outro') }}
 
-Thanks,<br>
+{{ __('account.mail.thanks') }}<br>
 {{ config('app.name') }}
 </x-mail::message>

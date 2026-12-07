@@ -3,6 +3,7 @@
 namespace App\Filament\Partner\Resources\Orders;
 
 use App\Enums\UserRole;
+use App\Filament\Concerns\TranslatesResourceLabels;
 use App\Filament\Partner\Resources\Orders\Pages\ListOrderItems;
 use App\Models\OrderItem;
 use App\Services\Catalog\PartnerService;
@@ -18,6 +19,8 @@ use Illuminate\Support\Str;
 /** Faqat o'qish: hamkorning o'z mahsulotlari kirgan buyurtma qatorlari. */
 class OrderItemResource extends Resource
 {
+    use TranslatesResourceLabels;
+
     protected static ?string $model = OrderItem::class;
 
     protected static ?string $slug = 'orders';
@@ -52,31 +55,31 @@ class OrderItemResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('order.id')
-                    ->label('Order')
+                    ->label(__('Order'))
                     ->formatStateUsing(fn ($state): string => 'FM-'.str_pad((string) $state, 5, '0', STR_PAD_LEFT)),
                 TextColumn::make('order.customer_name')
-                    ->label('Customer'),
+                    ->label(__('Customer')),
                 TextColumn::make('order.address')
-                    ->label('City')
+                    ->label(__('City'))
                     ->formatStateUsing(fn ($state): string => Str::afterLast((string) $state, ', ')),
                 TextColumn::make('order.status')
-                    ->label('Status')
+                    ->label(__('Status'))
                     ->badge(),
                 TextColumn::make('product_name')
-                    ->label('Product')
+                    ->label(__('Product'))
                     ->searchable(),
                 TextColumn::make('variant_name')
-                    ->label('Variant'),
+                    ->label(__('Variant')),
                 TextColumn::make('quantity')
                     ->numeric(),
                 TextColumn::make('price')
                     ->formatStateUsing(fn ($state): string => Money::display($state)),
                 TextColumn::make('line_total')
-                    ->label('Total')
+                    ->label(__('Total'))
                     ->state(fn (OrderItem $record): float => (float) $record->price * (float) $record->quantity)
                     ->formatStateUsing(fn ($state): string => Money::display($state)),
                 TextColumn::make('order.created_at')
-                    ->label('Date')
+                    ->label(__('Date'))
                     ->dateTime(),
             ])
             ->defaultSort('id', 'desc');

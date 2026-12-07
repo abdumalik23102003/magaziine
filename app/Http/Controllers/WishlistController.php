@@ -29,7 +29,7 @@ class WishlistController extends Controller
         abort_unless($product->isVisible(), 404);
 
         $added = $this->wishlist->toggle($product);
-        $message = $added ? 'Saved to favorites' : 'Removed from favorites';
+        $message = $added ? __('flash.wishlist.added') : __('flash.wishlist.removed');
 
         if ($request->expectsJson()) {
             return response()->json(['message' => $message, 'added' => $added, 'wishlist' => $this->wishlist->summary()]);
@@ -42,20 +42,20 @@ class WishlistController extends Controller
     {
         $this->wishlist->remove($productId);
 
-        return $this->respond($request, 'Removed from favorites');
+        return $this->respond($request, __('flash.wishlist.removed'));
     }
 
     public function clear(Request $request): JsonResponse|RedirectResponse
     {
         $this->wishlist->clear();
 
-        return $this->respond($request, 'Favorites cleared');
+        return $this->respond($request, __('flash.wishlist.cleared'));
     }
 
     public function moveToCart(Request $request, CartService $cart): JsonResponse|RedirectResponse
     {
         $moved = $this->wishlist->moveAllToCart($cart);
-        $message = $moved === 1 ? '1 item moved to cart' : "{$moved} items moved to cart";
+        $message = trans_choice('flash.wishlist.moved', $moved);
 
         if ($request->expectsJson()) {
             return response()->json([

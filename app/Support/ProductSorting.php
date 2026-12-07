@@ -12,15 +12,26 @@ final class ProductSorting
 
     public const PER_PAGE = 12;
 
+    /** Saralash kaliti => lang kaliti (lang/{uz,ru,en}/shop.php). */
     public const OPTIONS = [
-        'latest' => 'Newest',
-        'price_asc' => 'Price: low to high',
-        'price_desc' => 'Price: high to low',
-        'name' => 'Name: A-Z',
+        'latest' => 'shop.sort.latest',
+        'price_asc' => 'shop.sort.price_asc',
+        'price_desc' => 'shop.sort.price_desc',
+        'name' => 'shop.sort.name',
     ];
 
     /** Chegirmadan keyingi narx (SQL). Narx bo'yicha saralash shu bilan ishlaydi. */
     private const FINAL_PRICE_SQL = 'product_variants.price * (100 - COALESCE(product_variants.discount_percentage, 0)) / 100';
+
+    /**
+     * Joriy tildagi saralash nomlari.
+     *
+     * @return array<string, string>
+     */
+    public static function labels(): array
+    {
+        return array_map(fn (string $key): string => __($key), self::OPTIONS);
+    }
 
     /** Query-string dan kelgan istalgan qiymatni xavfsiz saralash kalitiga aylantiradi. */
     public static function resolve(mixed $raw): string

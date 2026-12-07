@@ -16,7 +16,7 @@
     ];
 @endphp
 
-<nav aria-label="Breadcrumb" {{ $attributes->merge(['class' => 'text-[11px] font-mono uppercase tracking-wider']) }}>
+<nav aria-label="{{ __('site.crumb.aria') }}" {{ $attributes->merge(['class' => 'text-[11px] font-mono uppercase tracking-wider']) }}>
     <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-text-muted">
         @foreach ($items as $i => $item)
             <li class="flex items-center gap-2 min-w-0">

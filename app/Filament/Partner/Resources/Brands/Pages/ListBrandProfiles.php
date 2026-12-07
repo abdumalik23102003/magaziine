@@ -2,6 +2,7 @@
 
 namespace App\Filament\Partner\Resources\Brands\Pages;
 
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Filament\Partner\Resources\Brands\BrandProfileResource;
 use App\Models\Brand;
 use App\Services\Catalog\PartnerService;
@@ -9,6 +10,8 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListBrandProfiles extends ListRecords
 {
+    use TranslatesPageLabels;
+
     protected static string $resource = BrandProfileResource::class;
 
     /** Bitta brendi bor hamkor ro'yxatni ko'rmay, to'g'ridan-to'g'ri tahrirlashga o'tadi. */

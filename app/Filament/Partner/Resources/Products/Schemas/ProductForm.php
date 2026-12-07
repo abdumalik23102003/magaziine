@@ -32,14 +32,14 @@ class ProductForm
                     ->maxLength(255)
                     ->unique(ignoreRecord: true),
                 Select::make('category_id')
-                    ->label('Category')
+                    ->label(__('Category'))
                     ->relationship('category', 'name')
                     ->searchable()
                     ->preload()
                     ->required(),
                 // Faqat o'z brendlari. Server tomonda yana tekshiriladi (CreateProduct/EditProduct).
                 Select::make('brand_id')
-                    ->label('Brand')
+                    ->label(__('Brand'))
                     ->relationship(
                         'brand',
                         'name',
@@ -58,12 +58,12 @@ class ProductForm
                     ->preload()
                     ->required(),
                 Select::make('unit_id')
-                    ->label('Unit')
+                    ->label(__('Unit'))
                     ->relationship('unit', 'name')
                     ->preload()
                     ->required(),
                 Toggle::make('is_active')
-                    ->label('Active')
+                    ->label(__('Active'))
                     ->default(true)
                     ->inline(false),
                 Textarea::make('description')
@@ -71,7 +71,7 @@ class ProductForm
                     ->maxLength(5000)
                     ->columnSpanFull(),
                 Textarea::make('rejection_reason')
-                    ->label('Moderator feedback')
+                    ->label(__('Moderator feedback'))
                     ->rows(3)
                     ->disabled()
                     ->dehydrated(false)

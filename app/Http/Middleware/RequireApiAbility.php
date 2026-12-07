@@ -13,7 +13,7 @@ class RequireApiAbility
     {
         $token = $request->attributes->get('api_token');
 
-        abort_unless($token !== null && collect($abilities)->contains(fn (string $ability): bool => $token->can($ability)), 403, 'This token cannot perform this action.');
+        abort_unless($token !== null && collect($abilities)->contains(fn (string $ability): bool => $token->can($ability)), 403, __('This token cannot perform this action.'));
 
         return $next($request);
     }

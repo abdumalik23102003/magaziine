@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Filament\Pages\Concerns\ManagesCourierMoney;
 use App\Models\Courier;
 use App\Services\Couriers\CourierBalances;
@@ -15,6 +16,7 @@ use Livewire\Attributes\Computed;
 class CourierAccounts extends Page
 {
     use ManagesCourierMoney;
+    use TranslatesPageLabels;
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-wallet';
 

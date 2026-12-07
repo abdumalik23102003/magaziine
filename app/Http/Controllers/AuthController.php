@@ -34,7 +34,7 @@ class AuthController extends Controller
         $token = Visitor::peek();
 
         if (! Auth::attempt([...$credentials, 'is_active' => true], $request->boolean('remember'))) {
-            throw ValidationException::withMessages(['email' => 'These credentials do not match our records.']);
+            throw ValidationException::withMessages(['email' => __('flash.auth.failed')]);
         }
 
         $request->session()->regenerate();
@@ -71,13 +71,13 @@ class AuthController extends Controller
         } catch (ValidationException) {
             // Hisob yaratilgan, kod esa yuborilmadi (pochta xatosi yoki limit): keyin profildan tasdiqlanadi.
             return redirect()->intended(route('home'))
-                ->with('status', 'Welcome to FoodMart! Verify your email from your profile to finish setting up your account.');
+                ->with('status', __('flash.auth.welcome'));
         }
 
         ProfileEmailController::rememberPending($request, $user, $data['email']);
 
         return redirect()->route('profile.email.verify')
-            ->with('status', "Welcome to FoodMart! We sent a 6-digit code to {$data['email']}.");
+            ->with('status', __('flash.auth.welcome_code', ['email' => $data['email']]));
     }
 
     public function logout(Request $request): RedirectResponse

@@ -26,10 +26,10 @@ class DashboardKpis extends StatsOverviewWidget
         $k = $this->analytics()->kpis($this->apartmentFilter());
 
         return [
-            $this->stat('Bugungi sotuv', Money::display($k['sales']), $k['sales'], $k['previous_sales']),
-            $this->stat('Bugungi buyurtmalar', (string) $k['orders'], $k['orders'], $k['previous_orders']),
-            $this->stat("O'rtacha chek", Money::display($k['average_check']), $k['average_check'], $k['previous_average_check']),
-            Stat::make('Faol kuryerlar', $k['couriers_on_shift'].' / '.$k['couriers_total'])->description('Smenada / jami'),
+            $this->stat(__('Bugungi sotuv'), Money::display($k['sales']), $k['sales'], $k['previous_sales']),
+            $this->stat(__('Bugungi buyurtmalar'), (string) $k['orders'], $k['orders'], $k['previous_orders']),
+            $this->stat(__("O'rtacha chek"), Money::display($k['average_check']), $k['average_check'], $k['previous_average_check']),
+            Stat::make(__('Faol kuryerlar'), $k['couriers_on_shift'].' / '.$k['couriers_total'])->description(__('Smenada / jami')),
         ];
     }
 
@@ -38,13 +38,13 @@ class DashboardKpis extends StatsOverviewWidget
         $stat = Stat::make($label, $value);
 
         if ($before === 0) {
-            return $stat->description('Kecha: 0');
+            return $stat->description(__('Kecha: 0'));
         }
 
         $change = (int) round(($now - $before) / $before * 100);
 
         return $stat
-            ->description(($change >= 0 ? '+' : '').$change.'% kechaga nisbatan')
+            ->description(__(':change% kechaga nisbatan', ['change' => ($change >= 0 ? '+' : '').$change]))
             ->descriptionIcon($change >= 0 ? 'heroicon-m-arrow-trending-up' : 'heroicon-m-arrow-trending-down')
             ->color($change >= 0 ? 'success' : 'danger');
     }

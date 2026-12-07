@@ -31,7 +31,7 @@ class EmailCodeController extends Controller
 
         $request->session()->put(self::SESSION_KEY, $email);
 
-        return redirect()->route('login.code.verify')->with('status', "We sent a 6-digit code to {$email}.");
+        return redirect()->route('login.code.verify')->with('status', __('flash.auth.code_sent', ['email' => $email]));
     }
 
     public function verifyForm(Request $request): View|RedirectResponse
@@ -56,11 +56,11 @@ class EmailCodeController extends Controller
         $digits = preg_replace('/\D+/', '', (string) $request->input('code')) ?? '';
 
         if (strlen($digits) !== OneTimeCode::LENGTH) {
-            throw ValidationException::withMessages(['code' => 'Enter the 6-digit code from the email.']);
+            throw ValidationException::withMessages(['code' => __('flash.auth.code_required')]);
         }
 
         if (! $codes->verify($email, $digits)) {
-            throw ValidationException::withMessages(['code' => 'That code is invalid or has expired. You can request a new one.']);
+            throw ValidationException::withMessages(['code' => __('flash.auth.code_invalid')]);
         }
 
         $user = $accounts->userFor($email);

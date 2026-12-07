@@ -29,7 +29,7 @@ class OrderController extends Controller
 
         $orders->updateDelivery($order, $request->only(['phone', 'city', 'address', 'note']));
 
-        return back()->with('status', "Order {$order->number} updated.");
+        return back()->with('status', __('flash.order.updated', ['number' => $order->number]));
     }
 
     public function cancel(Request $request, Order $order): RedirectResponse
@@ -37,12 +37,12 @@ class OrderController extends Controller
         $this->authorizeOwner($request, $order);
 
         if (! $order->isCancellableByCustomer()) {
-            return back()->with('status', 'This order can no longer be cancelled.');
+            return back()->with('status', __('flash.order.not_cancellable'));
         }
 
         $order->cancel();
 
-        return back()->with('status', "Order {$order->number} cancelled.");
+        return back()->with('status', __('flash.order.cancelled', ['number' => $order->number]));
     }
 
     public function reorder(Request $request, Order $order, OrderService $orders): RedirectResponse
@@ -51,7 +51,7 @@ class OrderController extends Controller
 
         $added = $orders->reorder($order);
 
-        $message = $added > 0 ? "{$added} item(s) added to your cart." : 'None of these items are available right now.';
+        $message = $added > 0 ? trans_choice('flash.order.reordered', $added) : __('flash.order.reorder_none');
 
         return redirect()->route('cart.show')->with('status', $message);
     }
@@ -67,7 +67,7 @@ class OrderController extends Controller
 
         $changes->add($order, (int) $data['variant_id'], (int) $data['quantity'], $request->user());
 
-        return back()->with('status', "Order {$order->number} updated.");
+        return back()->with('status', __('flash.order.updated', ['number' => $order->number]));
     }
 
     public function updateItem(Request $request, Order $order, OrderItem $item, OrderItemChanges $changes): RedirectResponse
@@ -78,7 +78,7 @@ class OrderController extends Controller
 
         $changes->setQuantity($order, $item, (int) $data['quantity'], $request->user());
 
-        return back()->with('status', "Order {$order->number} updated.");
+        return back()->with('status', __('flash.order.updated', ['number' => $order->number]));
     }
 
     public function removeItem(Request $request, Order $order, OrderItem $item, OrderItemChanges $changes): RedirectResponse
@@ -87,7 +87,7 @@ class OrderController extends Controller
 
         $changes->remove($order, $item, $request->user());
 
-        return back()->with('status', "Order {$order->number} updated.");
+        return back()->with('status', __('flash.order.updated', ['number' => $order->number]));
     }
 
     private function authorizeOwner(Request $request, Order $order): void

@@ -22,8 +22,8 @@ class BlogController extends Controller
             'brands' => $this->posts->brandFilters(),
             'filters' => ['q' => $search, 'brand' => $brand],
             'breadcrumbs' => [
-                ['label' => 'Home', 'url' => route('home')],
-                ['label' => 'Blog', 'url' => null],
+                ['label' => __('site.crumb.home'), 'url' => route('home')],
+                ['label' => __('site.crumb.blog'), 'url' => null],
             ],
         ]);
     }
@@ -41,8 +41,8 @@ class BlogController extends Controller
         }
 
         $crumbs = [
-            ['label' => 'Home', 'url' => route('home')],
-            ['label' => 'Blog', 'url' => route('blog.index')],
+            ['label' => __('site.crumb.home'), 'url' => route('home')],
+            ['label' => __('site.crumb.blog'), 'url' => route('blog.index')],
             ['label' => $post->title, 'url' => null],
         ];
 

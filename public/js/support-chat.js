@@ -122,7 +122,7 @@
       if (!data.conversation && state.hasConversation) {
         resetThread();
         track(null);
-        setNote('Suhbat yopildi.');
+        setNote(window.FM_t('chat_closed'));
         setUnread(0);
         nameWrap.classList.toggle('hidden', !cfg.guest);
         return;
@@ -130,7 +130,7 @@
       if (data.conversation) setNote('');
       applyData(data, false);
     } catch (e) {
-      if (state.open && e.status !== 429) setNote('Aloqa uzildi, qayta urinilmoqda...');
+      if (state.open && e.status !== 429) setNote(window.FM_t('chat_reconnecting'));
     }
   }
 
@@ -153,7 +153,7 @@
     if (next) {
       setUnread(0);
       load(true).then(function () { scrollDown(); input.focus(); }).catch(function () {
-        setNote('Chatni yuklab bo‘lmadi.');
+        setNote(window.FM_t('chat_load_failed'));
       });
     }
     schedule();
@@ -190,8 +190,8 @@
       st.classList.remove('hidden');
       var retry = st.querySelector('[data-retry]');
       retry.onclick = function () { send(text, el); };
-      if (e.status === 429) setNote('Juda tez yozyapsiz, biroz kuting.');
-      else if (e.status === 422) setNote('Xabar noto‘g‘ri yoki juda uzun.');
+      if (e.status === 429) setNote(window.FM_t('chat_too_fast'));
+      else if (e.status === 422) setNote(window.FM_t('chat_invalid'));
     } finally {
       state.sending = false;
     }
@@ -202,7 +202,7 @@
     var text = input.value.trim();
     if (!text) return;
     if (text.length > cfg.maxLength) {
-      setNote('Xabar ' + cfg.maxLength + ' belgidan oshmasin.');
+      setNote(window.FM_t('chat_max_length', { max: cfg.maxLength }));
       return;
     }
     input.value = '';
@@ -214,16 +214,16 @@
 
   q('[data-end]').addEventListener('click', async function () {
     if (!state.hasConversation) return;
-    if (!window.confirm('Suhbatni yopmoqchimisiz?')) return;
+    if (!window.confirm(window.FM_t('chat_close_confirm'))) return;
     try {
       await api('POST', cfg.urls.close, {});
       resetThread();
       setUnread(0);
       nameWrap.classList.toggle('hidden', !cfg.guest);
       track(null);
-        setNote('Suhbat yopildi.');
+        setNote(window.FM_t('chat_closed'));
     } catch (e) {
-      setNote('Suhbatni yopib bo‘lmadi.');
+      setNote(window.FM_t('chat_close_failed'));
     }
   });
 

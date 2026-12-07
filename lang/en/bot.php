@@ -26,6 +26,9 @@ return [
         'website' => 'Sign in to the website',
         'help' => 'Help',
         'cancel' => 'Cancel',
+        'courier' => 'Courier mode',
+        'customer' => 'Customer mode',
+        'mode' => 'Current mode',
     ],
     'menu' => [
         'courier_shift' => '🚚 My shift',
@@ -56,6 +59,7 @@ return [
     'you_are_welcome' => 'You are welcome! 😊',
     'link_hint' => '🔗 Have a website account? Sign in on the website → Settings → Telegram → Connect. Then the website, bot and Mini App become one account.',
     'help' => "Pick a section from the menu or type a product name.\n\n/catalog — catalog\n/cart — cart\n/orders — orders\n/favorites — favorites\n/profile — profile\n/settings — settings\n/support — support\n/punkt — choose a point\n/website — sign in to the website\n/cancel — cancel",
+    'help_courier' => "Courier mode. Open the app with the menu button.\n\n/courier — courier mode\n/customer — customer mode\n/mode — current mode\n/support — operator\n/cancel — cancel",
     'open_app' => '🛍 Open the shop',
     'website' => '🌐 Open the website',
     'deals' => '🔥 Deals',
@@ -231,6 +235,9 @@ return [
         'blocked' => '⛔ Your courier profile is blocked. Contact the administrator.',
         'invite_expired' => 'This invite has expired or was already used. Ask the administrator for a new one.',
         'refused' => 'Could not add you as a courier. Contact the administrator.',
+        'mode_courier' => 'You switched to courier mode.',
+        'mode_customer' => 'You switched to customer mode.',
+        'not_courier' => 'You are not a courier.',
     ],
     'staff_link' => [
         'linked' => '✅ Linked, <b>:name</b>! This Telegram is now your staff Telegram. Staff menu: /staff',

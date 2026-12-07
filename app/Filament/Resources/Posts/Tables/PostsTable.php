@@ -4,6 +4,8 @@ namespace App\Filament\Resources\Posts\Tables;
 
 use App\Enums\PostStatus;
 use App\Filament\Resources\Posts\Actions\PostActions;
+use App\Models\Post;
+use App\Support\MediaPaths;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
@@ -18,24 +20,25 @@ class PostsTable
         return $table
             ->columns([
                 ImageColumn::make('cover_url')
-                    ->label('Cover')
+                    ->state(fn (Post $record): ?string => MediaPaths::absoluteUrl($record->cover_url))
+                    ->label(__('Cover'))
                     ->square(),
                 TextColumn::make('title')
                     ->searchable()
                     ->sortable()
                     ->limit(60),
                 TextColumn::make('brand.name')
-                    ->label('Brand')
-                    ->placeholder('FoodMart')
+                    ->label(__('Brand'))
+                    ->placeholder(__('FoodMart'))
                     ->sortable(),
                 TextColumn::make('author.name')
-                    ->label('Author')
+                    ->label(__('Author'))
                     ->placeholder('-'),
                 TextColumn::make('status')
                     ->badge()
                     ->sortable(),
                 TextColumn::make('published_at')
-                    ->label('Published')
+                    ->label(__('Published'))
                     ->dateTime()
                     ->placeholder('-')
                     ->sortable(),

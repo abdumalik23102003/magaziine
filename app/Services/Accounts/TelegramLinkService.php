@@ -72,12 +72,12 @@ class TelegramLinkService
     public function link(User $account, int $telegramId, ?string $username = null, bool $mergeReal = false): User
     {
         if (! $account->is_active) {
-            $this->fail('This account is disabled.');
+            $this->fail(__('This account is disabled.'));
         }
 
         // Parolsiz kirish faqat mijozlarga (PasswordlessGuard bilan bir xil qoida).
         if (! $account->hasRole(UserRole::Customer)) {
-            $this->fail('Staff and partner accounts cannot be connected to Telegram.');
+            $this->fail(__('Staff and partner accounts cannot be connected to Telegram.'));
         }
 
         return DB::transaction(function () use ($account, $telegramId, $username, $mergeReal): User {
@@ -88,10 +88,10 @@ class TelegramLinkService
 
                 // Haqiqiy hisob faqat aniq tasdiqdan keyin ($mergeReal) birlashtiriladi, aks holda rad etiladi.
                 if ($real && ! $mergeReal) {
-                    $this->fail('This Telegram is already connected to another account. Disconnect it there first.');
+                    $this->fail(__('This Telegram is already connected to another account. Disconnect it there first.'));
                 }
                 if (! $holder->is_active) {
-                    $this->fail('This account is disabled.');
+                    $this->fail(__('This account is disabled.'));
                 }
                 if ($real && ($reason = $this->merger->refusal($holder, $account)) !== null) {
                     $this->fail($reason);
@@ -113,7 +113,7 @@ class TelegramLinkService
     public function disconnect(User $user): void
     {
         if ($user->email === null && ! $user->socialAccounts()->exists()) {
-            $this->fail('Add your email first, otherwise you could not sign in again.');
+            $this->fail(__('Add your email first, otherwise you could not sign in again.'));
         }
 
         TelegramToken::query()->where('user_id', $user->id)->delete();

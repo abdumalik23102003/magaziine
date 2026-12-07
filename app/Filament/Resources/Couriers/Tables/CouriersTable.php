@@ -20,20 +20,20 @@ class CouriersTable
     {
         return $table
             ->columns([
-                TextColumn::make('user.name')->label('Kuryer')->searchable()->sortable(),
-                TextColumn::make('phone')->label('Telefon')->searchable()->url(fn (?string $state): ?string => MapLink::tel($state)),
-                TextColumn::make('vehicle')->label('Transport')->badge(),
-                TextColumn::make('status')->label('Holat')->badge()->sortable(),
-                IconColumn::make('on_shift')->label('Smenada')->boolean(),
-                TextColumn::make('delivery_rate')->label('Yetkazish haqi')->formatStateUsing(fn ($state): string => Money::display($state))->sortable(),
-                TextColumn::make('orders_count')->counts('orders')->label('Buyurtmalar')->sortable(),
-                TextColumn::make('created_at')->label("Qo'shilgan")->dateTime()->sortable(),
+                TextColumn::make('user.name')->label(__('Kuryer'))->searchable()->sortable(),
+                TextColumn::make('phone')->label(__('Telefon'))->searchable()->url(fn (?string $state): ?string => MapLink::tel($state)),
+                TextColumn::make('vehicle')->label(__('Transport'))->badge(),
+                TextColumn::make('status')->label(__('Holat'))->badge()->sortable(),
+                IconColumn::make('on_shift')->label(__('Smenada'))->boolean(),
+                TextColumn::make('delivery_rate')->label(__('Yetkazish haqi'))->formatStateUsing(fn ($state): string => Money::display($state))->sortable(),
+                TextColumn::make('orders_count')->counts('orders')->label(__('Buyurtmalar'))->sortable(),
+                TextColumn::make('created_at')->label(__("Qo'shilgan"))->dateTime()->sortable(),
             ])
             ->modifyQueryUsing(fn ($query) => $query->with('user'))
             ->defaultSort('id', 'desc')
             ->filters([
-                SelectFilter::make('status')->label('Holat')->options(CourierStatus::class),
-                TernaryFilter::make('on_shift')->label('Smenada'),
+                SelectFilter::make('status')->label(__('Holat'))->options(CourierStatus::class),
+                TernaryFilter::make('on_shift')->label(__('Smenada')),
             ])
             ->recordActions([
                 EditAction::make(),

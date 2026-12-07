@@ -61,7 +61,7 @@ class ModerationQueueService
         Validator::make(['reason' => $reason], [
             'reason' => ['required', 'string', 'max:500'],
         ], [
-            'reason.required' => 'Rad etish sababi majburiy.',
+            'reason.required' => __('Rad etish sababi majburiy.'),
         ])->validate();
 
         $model = $this->resolve($type, $id);
@@ -73,7 +73,7 @@ class ModerationQueueService
     private function authorize(User $actor): void
     {
         if (! Staff::isModerator($actor)) {
-            throw new AuthorizationException('Moderatsiya navbatiga ruxsat yo\'q.');
+            throw new AuthorizationException(__('Moderatsiya navbatiga ruxsat yo\'q.'));
         }
     }
 
@@ -82,7 +82,7 @@ class ModerationQueueService
         return match ($type) {
             'product' => $this->pendingProducts()->findOrFail($id),
             'post' => $this->pendingPosts()->findOrFail($id),
-            default => throw new \InvalidArgumentException('Noma\'lum tur.'),
+            default => throw new \InvalidArgumentException(__('Noma\'lum tur.')),
         };
     }
 

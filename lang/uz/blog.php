@@ -1,0 +1,53 @@
+<?php
+
+/* Blog, baholar va izohlar hamda statik siyosat sahifalari. */
+return [
+    'title' => 'Blog',
+    'eyebrow' => 'Jurnaldan',
+    'heading' => 'Yangi maqolalar',
+    'count' => ':count ta maqola',
+    'search_placeholder' => 'Maqolalarni qidirish...',
+    'filter_brand' => 'Brend bo\'yicha saralash',
+    'all_brands' => 'Barcha brendlar',
+    'search' => 'Qidirish',
+    'clear' => 'Tozalash',
+    'no_match' => 'Qidiruvingizga mos maqola yo\'q',
+    'empty' => 'Hozircha maqola yo\'q',
+    'browse_catalog' => 'Katalogni ko\'rish',
+    'preview' => 'Oldindan ko\'rish: bu maqola holati :status, u hammaga ko\'rinmaydi.',
+    'reason' => 'Sabab: :reason',
+    'reading' => ':minutes daqiqada o\'qiladi',
+    'views' => ':count marta ko\'rilgan',
+    'by' => 'Muallif: :brand',
+    'keep_reading' => 'O\'qishda davom eting',
+    'more' => 'Jurnaldan yana',
+    'all_posts' => 'Barcha maqolalar',
+
+    'discussion' => [
+        'eyebrow' => 'Hamjamiyat',
+        'title' => 'Baholar va muhokama',
+        'comments' => ':count ta izoh',
+        'ratings' => ':count ta baho',
+        'your_rating' => 'Bahoingiz (ixtiyoriy)',
+        'stars' => ':count yulduz',
+        'your_comment' => 'Izohingiz',
+        'placeholder' => 'Tajribangiz bilan bo\'lishing yoki savol bering...',
+        'signed_in_as' => ':name sifatida kirgansiz',
+        'post' => 'Joylash',
+        'sign_in_hint' => 'Baho berish, izoh yozish va javob berish uchun kiring.',
+        'sign_in' => 'Kirish',
+        'empty' => 'Hozircha izoh yo\'q. Suhbatni birinchi bo\'lib boshlang.',
+        'deleted_user' => 'O\'chirilgan foydalanuvchi',
+        'reply' => 'Javob berish',
+        'your_reply' => 'Javobingiz',
+        'reply_placeholder' => 'Javob yozing...',
+        'send_reply' => 'Javobni yuborish',
+        'delete_confirm' => 'Bu izoh va unga berilgan barcha javoblar o\'chirilsinmi?',
+        'delete' => 'O\'chirish',
+    ],
+
+    'page' => [
+        'updated' => 'Oxirgi yangilanish: :date',
+        'others' => 'Boshqa siyosatlar',
+    ],
+];

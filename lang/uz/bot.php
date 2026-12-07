@@ -26,6 +26,9 @@ return [
         'website' => 'Saytga kirish',
         'help' => 'Yordam',
         'cancel' => 'Bekor qilish',
+        'courier' => 'Kuryer rejimi',
+        'customer' => 'Mijoz rejimi',
+        'mode' => 'Joriy rejim',
     ],
     'menu' => [
         'courier_shift' => '🚚 Mening smenam',
@@ -56,6 +59,7 @@ return [
     'you_are_welcome' => 'Arzimaydi! 😊',
     'link_hint' => "🔗 Saytda hisobingiz bormi? Saytga kiring → Settings → Telegram → Connect. Shunda sayt, bot va Mini App bitta hisob bo'ladi.",
     'help' => "Menyudan bo'lim tanlang yoki mahsulot nomini yozing.\n\n/catalog — katalog\n/cart — savat\n/orders — buyurtmalar\n/favorites — sevimlilar\n/profile — profil\n/settings — sozlamalar\n/support — operator\n/punkt — punktni tanlash\n/website — saytga kirish\n/cancel — bekor qilish",
+    'help_courier' => "Kuryer rejimi. Ilovani menyu tugmasidan oching.\n\n/courier — kuryer rejimi\n/customer — mijoz rejimi\n/mode — joriy rejim\n/support — operator\n/cancel — bekor qilish",
     'open_app' => "🛍 Do'konni ochish",
     'website' => '🌐 Saytga kirish',
     'deals' => '🔥 Chegirmalar',
@@ -231,6 +235,9 @@ return [
         'blocked' => "⛔ Kuryerlik profilingiz bloklangan. Administrator bilan bog'laning.",
         'invite_expired' => "Taklif muddati tugagan yoki allaqachon ishlatilgan. Administratordan yangisini so'rang.",
         'refused' => "Sizni kuryer qilib bo'lmadi. Administrator bilan bog'laning.",
+        'mode_courier' => 'Kuryer rejimiga o\'tdingiz.',
+        'mode_customer' => 'Mijoz rejimiga o\'tdingiz.',
+        'not_courier' => 'Siz kuryer emassiz.',
     ],
     'staff_link' => [
         'linked' => '✅ Ulandi, <b>:name</b>! Bu Telegram endi xodim Telegramingiz. Xodim menyusi: /staff',

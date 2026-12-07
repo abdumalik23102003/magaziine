@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Services\Couriers\CourierReport;
 use App\Support\LocalDay;
 use App\Support\SimpleXlsx;
@@ -15,6 +16,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 /** Kuryer hisobotlari: kunlik, haftalik yoki oraliq; Excel (.xlsx) yuklab olish. Admin va moderator ko'radi. */
 class CourierReports extends Page
 {
+    use TranslatesPageLabels;
+
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-chart-bar';
 
     protected static ?string $navigationLabel = 'Kuryer hisobotlari';
@@ -102,7 +105,7 @@ class CourierReports extends Page
 
         $service = app(CourierReport::class);
         [$from, $to, $label] = $this->bounds();
-        $bytes = SimpleXlsx::make('Kuryerlar', CourierReport::COLUMNS, $service->sheetRows($service->build($from, $to)));
+        $bytes = SimpleXlsx::make(__('Kuryerlar'), array_map(fn (string $column): string => __($column), CourierReport::COLUMNS), $service->sheetRows($service->build($from, $to)));
         $name = 'kuryer-hisobot-'.$from->copy()->timezone(LocalDay::timezone())->format('Ymd').'-'.$to->copy()->timezone(LocalDay::timezone())->format('Ymd').'.xlsx';
 
         return response()->streamDownload(function () use ($bytes): void {
@@ -114,7 +117,7 @@ class CourierReports extends Page
     {
         return [
             Action::make('export')
-                ->label('Excel (.xlsx) yuklab olish')
+                ->label(__('Excel (.xlsx) yuklab olish'))
                 ->icon('heroicon-o-arrow-down-tray')
                 ->action(fn () => $this->download()),
         ];

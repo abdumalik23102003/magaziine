@@ -7,7 +7,7 @@
     <div>
         <h3 class="font-display font-bold text-sm text-text-crisp group-hover:text-primary transition-colors">{{ $name }}</h3>
         @if ($count !== null)
-            <p class="text-[11px] font-mono text-text-muted mt-0.5">{{ $count }} {{ $count === 1 ? 'item' : 'items' }}</p>
+            <p class="text-[11px] font-mono text-text-muted mt-0.5">{{ trans_choice('shop.products', $count) }}</p>
         @endif
     </div>
 </a>

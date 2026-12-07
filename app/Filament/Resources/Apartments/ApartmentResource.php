@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Apartments;
 
+use App\Filament\Concerns\TranslatesResourceLabels;
 use App\Filament\Resources\Apartments\Pages\CreateApartment;
 use App\Filament\Resources\Apartments\Pages\EditApartment;
 use App\Filament\Resources\Apartments\Pages\ListApartments;
@@ -29,6 +30,8 @@ use Illuminate\Support\Str;
 /** Apartmentlar (nuqta/filial): faqat admin (ApartmentPolicy). */
 class ApartmentResource extends Resource
 {
+    use TranslatesResourceLabels;
+
     protected static ?string $model = Apartment::class;
 
     protected static ?string $recordTitleAttribute = 'name';
@@ -46,18 +49,18 @@ class ApartmentResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Help::field(TextInput::make('name')->label('Nomi')->required()->maxLength(255)
+            Help::field(TextInput::make('name')->label(__('Nomi'))->required()->maxLength(255)
                 ->live(onBlur: true)
                 ->afterStateUpdated(fn ($state, callable $set, ?Apartment $record) => $record ? null : $set('slug', Str::slug((string) $state))), 'apartment.name'),
-            Help::field(TextInput::make('slug')->label('ID (slug)')->required()->maxLength(255)->alphaDash()->unique(ignoreRecord: true), 'apartment.slug'),
-            Help::field(TextInput::make('address')->label('Manzil')->maxLength(255), 'apartment.address'),
-            Help::field(TextInput::make('phone')->label('Telefon')->tel()->maxLength(32), 'apartment.phone'),
+            Help::field(TextInput::make('slug')->label(__('ID (slug)'))->required()->maxLength(255)->alphaDash()->unique(ignoreRecord: true), 'apartment.slug'),
+            Help::field(TextInput::make('address')->label(__('Manzil'))->maxLength(255), 'apartment.address'),
+            Help::field(TextInput::make('phone')->label(__('Telefon'))->tel()->maxLength(32), 'apartment.phone'),
             View::make('filament.forms.apartment-map')->columnSpanFull(),
-            Help::field(TextInput::make('lat')->label('Kenglik (lat)')->numeric()->minValue(-90)->maxValue(90)->live(onBlur: true)
-                ->requiredWith('lng')->validationMessages(['required_with' => 'Joylashuv uchun kenglik va uzunlik birga kerak.'])
-                ->helperText('Ixtiyoriy: xaritadan belgilang yoki koordinatani yozing. Bo\'sh qoldirsa ham bo\'ladi.'), 'apartment.lat'),
-            Help::field(TextInput::make('lng')->label('Uzunlik (lng)')->numeric()->minValue(-180)->maxValue(180)->live(onBlur: true)
-                ->requiredWith('lat')->validationMessages(['required_with' => 'Joylashuv uchun kenglik va uzunlik birga kerak.'])
+            Help::field(TextInput::make('lat')->label(__('Kenglik (lat)'))->numeric()->minValue(-90)->maxValue(90)->live(onBlur: true)
+                ->requiredWith('lng')->validationMessages(['required_with' => __('Joylashuv uchun kenglik va uzunlik birga kerak.')])
+                ->helperText(__('Ixtiyoriy: xaritadan belgilang yoki koordinatani yozing. Bo\'sh qoldirsa ham bo\'ladi.')), 'apartment.lat'),
+            Help::field(TextInput::make('lng')->label(__('Uzunlik (lng)'))->numeric()->minValue(-180)->maxValue(180)->live(onBlur: true)
+                ->requiredWith('lat')->validationMessages(['required_with' => __('Joylashuv uchun kenglik va uzunlik birga kerak.')])
                 ->rules([fn (Get $get, ?Apartment $record) => function (string $attribute, $value, \Closure $fail) use ($get, $record) { /* apartment_location: bir joyda ikki punkt bo'lmaydi */
                     if ($value === null || $value === '' || $get('lat') === null || $get('lat') === '') {
                         return;
@@ -65,12 +68,12 @@ class ApartmentResource extends Resource
 
                     $exists = Apartment::query()->where('lat', $get('lat'))->where('lng', $value)->when($record, fn ($q) => $q->whereKeyNot($record->id))->exists();
                     if ($exists) {
-                        $fail('Bu lokatsiyada boshqa punkt bor.');
+                        $fail(__('Bu lokatsiyada boshqa punkt bor.'));
                     }
                 }]), 'apartment.lng'),
-            Help::field(TextInput::make('radius_km')->label('Radius (km)')->numeric()->minValue(0.1)->maxValue(500)->default(10)->required(), 'apartment.radius'),
-            Help::field(TextInput::make('timezone')->label('Vaqt zonasi')->default('Asia/Tashkent')->required()->maxLength(64), 'apartment.timezone'),
-            Help::field(Toggle::make('is_active')->label('Faol')->default(true), 'apartment.active'),
+            Help::field(TextInput::make('radius_km')->label(__('Radius (km)'))->numeric()->minValue(0.1)->maxValue(500)->default(10)->required(), 'apartment.radius'),
+            Help::field(TextInput::make('timezone')->label(__('Vaqt zonasi'))->default('Asia/Tashkent')->required()->maxLength(64), 'apartment.timezone'),
+            Help::field(Toggle::make('is_active')->label(__('Faol'))->default(true), 'apartment.active'),
         ])->columns(2);
     }
 
@@ -78,15 +81,15 @@ class ApartmentResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('name')->label('Nomi')->searchable()->sortable(),
-                TextColumn::make('slug')->label('ID')->searchable(),
-                TextColumn::make('address')->label('Manzil')->limit(40)->placeholder('-')
+                TextColumn::make('name')->label(__('Nomi'))->searchable()->sortable(),
+                TextColumn::make('slug')->label(__('ID'))->searchable(),
+                TextColumn::make('address')->label(__('Manzil'))->limit(40)->placeholder('-')
                     ->url(fn (Apartment $record): ?string => MapLink::point($record->lat, $record->lng) ?? MapLink::search($record->address), shouldOpenInNewTab: true),
-                TextColumn::make('radius_km')->label('Radius')->suffix(' km'),
-                TextColumn::make('staff_count')->counts('staff')->label('Xodim'),
-                TextColumn::make('couriers_count')->counts('couriers')->label('Kuryer'),
-                TextColumn::make('products_count')->counts('products')->label('Mahsulot'),
-                IconColumn::make('is_active')->label('Faol')->boolean(),
+                TextColumn::make('radius_km')->label(__('Radius'))->suffix(__(' km')),
+                TextColumn::make('staff_count')->counts('staff')->label(__('Xodim')),
+                TextColumn::make('couriers_count')->counts('couriers')->label(__('Kuryer')),
+                TextColumn::make('products_count')->counts('products')->label(__('Mahsulot')),
+                IconColumn::make('is_active')->label(__('Faol'))->boolean(),
             ])
             ->recordActions([
                 EditAction::make(),

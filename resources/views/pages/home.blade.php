@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'FoodMart - High Performance Organic Market')
+@section('title', __('site.title'))
 
 {{-- Styles & script that ONLY the home page needs (hero physics sphere) --}}
 @push('styles')
@@ -20,9 +20,9 @@
 
     @if ($featured->isNotEmpty())
         @include('partials.home-products', [
-            'eyebrow' => 'Direct from Farm', 'title' => 'Weekly Featured Harvest',
-            'sub' => 'Hand-picked seasonal fruits and vegetables selected for peak vitamin density',
-            'cta' => 'View all', 'href' => route('catalog.index'),
+            'eyebrow' => __('home.featured.eyebrow'), 'title' => __('home.featured.title'),
+            'sub' => __('home.featured.sub'),
+            'cta' => __('home.featured.cta'), 'href' => route('catalog.index'),
             'items' => $featured,
         ])
     @endif
@@ -31,9 +31,9 @@
 
     @if ($discounted->isNotEmpty())
         @include('partials.home-products', [
-            'eyebrow' => 'On sale', 'title' => 'Discounted Picks',
-            'sub' => 'Great prices on customer favourites',
-            'cta' => 'Shop deals', 'href' => route('catalog.index', ['discounted' => 1]),
+            'eyebrow' => __('home.discounted.eyebrow'), 'title' => __('home.discounted.title'),
+            'sub' => __('home.discounted.sub'),
+            'cta' => __('home.discounted.cta'), 'href' => route('catalog.index', ['discounted' => 1]),
             'items' => $discounted,
         ])
     @endif

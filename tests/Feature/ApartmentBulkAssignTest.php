@@ -85,7 +85,7 @@ class ApartmentBulkAssignTest extends TestCase
 
         $this->assertSame(2, $result['added']);
         $this->assertCount(2, $result['errors']);
-        $this->assertStringContainsString('Qator 4', $result['errors'][0]);
+        $this->assertStringContainsString(__('Qator :line', ['line' => 4]), $result['errors'][0]);
         $pivot = $apartment->products()->whereKey($known->product_id)->first()->pivot;
         $this->assertSame(7, (int) $pivot->stock);
         $this->assertSame(12000, (int) $pivot->price);

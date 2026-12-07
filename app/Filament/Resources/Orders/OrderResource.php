@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Orders;
 
+use App\Filament\Concerns\TranslatesResourceLabels;
 use App\Filament\Resources\Orders\Pages\EditOrder;
 use App\Filament\Resources\Orders\Pages\ListOrders;
 use App\Filament\Resources\Orders\Pages\Order360;
@@ -17,6 +18,8 @@ use Filament\Tables\Table;
 
 class OrderResource extends Resource
 {
+    use TranslatesResourceLabels;
+
     protected static ?string $model = Order::class;
 
     protected static ?string $navigationLabel = 'Buyurtmalar';

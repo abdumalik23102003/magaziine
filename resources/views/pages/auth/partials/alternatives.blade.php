@@ -8,12 +8,12 @@
 
 <div class="mt-8 flex items-center gap-3 text-[10px] font-mono font-bold uppercase tracking-widest text-text-muted">
     <span class="h-px flex-1 bg-border-glass"></span>
-    <span>or continue with</span>
+    <span>{{ __('account.alternatives.or') }}</span>
     <span class="h-px flex-1 bg-border-glass"></span>
 </div>
 
 <div class="mt-5 space-y-3">
-    <a href="{{ route('login.code') }}" class="{{ $altButton }}">Email code</a>
+    <a href="{{ route('login.code') }}" class="{{ $altButton }}">{{ __('account.alternatives.email_code') }}</a>
 
     @foreach ($socialProviders as $provider => $label)
         <a href="{{ route('auth.social.redirect', $provider) }}" class="{{ $altButton }}">{{ $label }}</a>

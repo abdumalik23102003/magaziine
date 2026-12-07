@@ -20,6 +20,7 @@ class NavigationService
         return collect(config('navigation.pages', []))
             ->filter(fn (array $item): bool => ! array_key_exists('auth', $item) || $item['auth'] === $authenticated)
             ->map(function (array $item): array {
+                $item['label'] = __($item['label']);
                 $item['url'] = isset($item['route']) && Route::has($item['route'])
                     ? route($item['route']).(isset($item['fragment']) ? '#'.$item['fragment'] : '')
                     : null;

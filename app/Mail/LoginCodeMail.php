@@ -13,7 +13,7 @@ class LoginCodeMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Your '.config('app.name').' sign-in code');
+        return new Envelope(subject: __('account.mail.code_subject', ['app' => config('app.name')]));
     }
 
     public function content(): Content

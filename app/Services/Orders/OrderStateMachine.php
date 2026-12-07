@@ -70,7 +70,7 @@ class OrderStateMachine
 
             if (! $this->can($from, $to, $force)) {
                 throw ValidationException::withMessages([
-                    'status' => "Order {$locked->number} cannot change from \"{$from->label()}\" to \"{$to->label()}\".",
+                    'status' => __('Order :number cannot change from ":from" to ":to".', ['number' => $locked->number, 'from' => $from->label(), 'to' => $to->label()]),
                 ]);
             }
 

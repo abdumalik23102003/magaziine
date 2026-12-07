@@ -34,7 +34,7 @@ class BrandStoryService
         }
 
         if (! is_string($path) || ! $this->owns($brand, $path)) {
-            throw new AuthorizationException('This video does not belong to your brand.');
+            throw new AuthorizationException(__('This video does not belong to your brand.'));
         }
     }
 

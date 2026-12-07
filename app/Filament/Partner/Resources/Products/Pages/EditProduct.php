@@ -2,6 +2,7 @@
 
 namespace App\Filament\Partner\Resources\Products\Pages;
 
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Filament\Partner\Resources\Products\ProductResource;
 use App\Filament\Resources\Products\Actions\ProductActions;
 use App\Services\Catalog\PartnerService;
@@ -10,6 +11,8 @@ use Filament\Resources\Pages\EditRecord;
 
 class EditProduct extends EditRecord
 {
+    use TranslatesPageLabels;
+
     protected static string $resource = ProductResource::class;
 
     /** brand_id ni boshqa brendga almashtirib bo'lmaydi. */

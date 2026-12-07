@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users\Pages;
 
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Filament\Resources\Users\UserResource;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
@@ -9,6 +10,8 @@ use Illuminate\Support\Arr;
 
 class EditUser extends EditRecord
 {
+    use TranslatesPageLabels;
+
     protected static string $resource = UserResource::class;
 
     protected function handleRecordUpdate(Model $record, array $data): Model

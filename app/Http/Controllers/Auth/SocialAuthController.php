@@ -30,7 +30,7 @@ class SocialAuthController extends Controller
 
         // Foydalanuvchi provayder sahifasida "Cancel" bosgan bo'lsa.
         if ($request->has('error')) {
-            return $this->failed("Sign in with {$label} was cancelled.");
+            return $this->failed(__('flash.auth.social_cancelled', ['provider' => $label]));
         }
 
         try {
@@ -41,7 +41,7 @@ class SocialAuthController extends Controller
             // Yaroqsiz state, muddati o'tgan kod, provayder xatosi: tafsilot logga, foydalanuvchiga umumiy xabar.
             report($e);
 
-            return $this->failed("Could not sign in with {$label}. Please try again.");
+            return $this->failed(__('flash.auth.social_failed', ['provider' => $label]));
         }
 
         $signIn->login($request, $user);

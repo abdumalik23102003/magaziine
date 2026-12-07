@@ -16,6 +16,11 @@ class OrderStatusChart extends ChartWidget
 
     protected ?string $heading = 'Buyurtmalar holati';
 
+    public function getHeading(): ?string
+    {
+        return __('Buyurtmalar holati');
+    }
+
     protected ?string $maxHeight = '260px';
 
     public static function canView(): bool
@@ -36,7 +41,7 @@ class OrderStatusChart extends ChartWidget
 
         return [
             'labels' => array_map(fn (string $value): string => OrderStatus::from($value)->label(), array_keys($counts)),
-            'datasets' => [['label' => 'Buyurtmalar', 'data' => array_values($counts), 'backgroundColor' => '#f59e0b']],
+            'datasets' => [['label' => __('Buyurtmalar'), 'data' => array_values($counts), 'backgroundColor' => '#f59e0b']],
         ];
     }
 

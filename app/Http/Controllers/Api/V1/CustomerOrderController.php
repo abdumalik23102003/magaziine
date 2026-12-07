@@ -34,7 +34,7 @@ class CustomerOrderController extends ApiController
         $found = $this->own($request, $order);
 
         if (! $found->isCancellableByCustomer()) {
-            throw new HttpException(409, 'This order can no longer be cancelled.');
+            throw new HttpException(409, __('This order can no longer be cancelled.'));
         }
 
         $found->cancel();

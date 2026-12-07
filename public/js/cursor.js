@@ -239,7 +239,7 @@
     const on = running;
 
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (label) label.textContent = on ? 'ION CURSOR ENGINE ONLINE' : 'ION CURSOR ENGINE OFFLINE';
+    if (label) label.textContent = window.FM_t(on ? 'cursor_on' : 'cursor_off');
     if (dot) {
       dot.classList.toggle('bg-primary', on);
       dot.classList.toggle('animate-ping', on);

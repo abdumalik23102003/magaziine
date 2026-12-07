@@ -7,6 +7,7 @@ use App\Services\Orders\CheckoutPlacement;
 use App\Services\Orders\OrderService;
 use App\Support\CheckoutRules;
 use App\Support\Money;
+use App\Support\ShopMethods;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -21,13 +22,13 @@ class CheckoutController extends Controller
         $cart = $this->cart->summary();
 
         if ($cart['items'] === []) {
-            return redirect()->route('catalog.index')->with('status', 'Your cart is empty. Add something first.');
+            return redirect()->route('catalog.index')->with('status', __('flash.cart.empty'));
         }
 
         $freeFrom = Money::cents(config('shop.free_delivery_from'));
         $methods = [];
 
-        foreach (config('shop.delivery_methods') as $key => $method) {
+        foreach (ShopMethods::delivery() as $key => $method) {
             $fee = $cart['subtotal_cents'] >= $freeFrom ? 0 : Money::cents($method['fee']);
             $methods[$key] = $method + ['fee_value' => Money::format($fee)];
         }
@@ -37,7 +38,7 @@ class CheckoutController extends Controller
             'pin' => $this->pin($request),
             'cart' => $cart,
             'methods' => $methods,
-            'payments' => config('shop.payment_methods'),
+            'payments' => ShopMethods::payment(),
             'user' => $request->user(),
         ]);
     }
@@ -58,7 +59,7 @@ class CheckoutController extends Controller
 
         return redirect()
             ->route('orders.show', $order)
-            ->with('status', "Order {$order->number} placed. Thank you!");
+            ->with('status', __('flash.order.placed', ['number' => $order->number]));
     }
 
     /**

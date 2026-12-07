@@ -14,7 +14,7 @@ class LocationController extends Controller
         $name = $locations->shortName((float) $request->validated('lat'), (float) $request->validated('lng'));
 
         if ($name === null) {
-            return response()->json(['message' => 'Could not detect your city. Please try again.'], 422);
+            return response()->json(['message' => __('flash.location.failed')], 422);
         }
 
         $request->session()->put('location', $name);
@@ -28,7 +28,7 @@ class LocationController extends Controller
         $name = $locations->fromIp($request->ip());
 
         if ($name === null) {
-            return response()->json(['message' => 'Could not detect your city. Please try again.'], 422);
+            return response()->json(['message' => __('flash.location.failed')], 422);
         }
 
         $request->session()->put('location', $name);

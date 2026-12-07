@@ -84,13 +84,13 @@ class OrderItemChanges
     {
         if (! $order->isCancellableByCustomer()) {
             throw ValidationException::withMessages([
-                'order' => 'This order can no longer be changed.',
+                'order' => __('This order can no longer be changed.'),
             ]);
         }
 
         if ($item !== null && $item->order_id !== $order->id) {
             throw ValidationException::withMessages([
-                'item' => 'This item is not in the order.',
+                'item' => __('This item is not in the order.'),
             ]);
         }
     }

@@ -22,7 +22,7 @@ class WishlistController extends ApiController
         $product = Product::query()->find($productId);
 
         if ($product === null || ! $product->isVisible()) {
-            throw new NotFoundHttpException('Product not found.');
+            throw new NotFoundHttpException(__('Product not found.'));
         }
 
         return $this->respond(['added' => $this->wishlist->toggle($product)]);

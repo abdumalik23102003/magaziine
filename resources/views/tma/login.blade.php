@@ -6,9 +6,9 @@
 <div id="tma-login" class="center" data-url="{{ route('tma.auth') }}">
     <i class="bi bi-basket2-fill empty-icon" aria-hidden="true"></i>
     <h1>FoodMart</h1>
-    <p id="tma-status" class="muted" role="status">Signing you in...</p>
-    <button type="button" id="tma-retry" class="btn" hidden>Try again</button>
-    <noscript><p>JavaScript is required.</p></noscript>
+    <p id="tma-status" class="muted" role="status">{{ __('Signing you in...') }}</p>
+    <button type="button" id="tma-retry" class="btn" hidden>{{ __('Try again') }}</button>
+    <noscript><p>{{ __('JavaScript is required.') }}</p></noscript>
 </div>
 @endsection
 

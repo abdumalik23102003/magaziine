@@ -15,6 +15,11 @@ class HourlyLoadChart extends ChartWidget
 
     protected ?string $heading = 'Soatlar bo\'yicha yuklama';
 
+    public function getHeading(): ?string
+    {
+        return __('Soatlar bo\'yicha yuklama');
+    }
+
     protected ?string $maxHeight = '260px';
 
     public static function canView(): bool
@@ -33,7 +38,7 @@ class HourlyLoadChart extends ChartWidget
     {
         return [
             'labels' => array_map(fn (int $h): string => sprintf('%02d', $h), range(0, 23)),
-            'datasets' => [['label' => 'Buyurtmalar', 'data' => $this->analytics()->hourlyLoad($this->periodDays(), $this->apartmentFilter()), 'backgroundColor' => '#38bdf8']],
+            'datasets' => [['label' => __('Buyurtmalar'), 'data' => $this->analytics()->hourlyLoad($this->periodDays(), $this->apartmentFilter()), 'backgroundColor' => '#38bdf8']],
         ];
     }
 

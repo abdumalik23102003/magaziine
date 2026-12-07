@@ -26,18 +26,18 @@
         <div class="relative z-10 max-w-xl">
 
             <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-primary">
-                Foodmart App
+                {{ __('home.app.eyebrow') }}
             </p>
 
             <h2 class="mt-3 font-display text-2xl font-extrabold leading-tight text-text-crisp sm:text-3xl lg:text-4xl">
-                Harvest in your pocket,
+                {{ __('home.app.title') }}
                 <span class="bg-gradient-to-r from-emerald-400 via-green-400 to-lime-400 bg-clip-text text-transparent">
-                    delivered in minutes.
+                    {{ __('home.app.title_accent') }}
                 </span>
             </h2>
 
             <p class="mt-3 max-w-lg text-sm leading-relaxed text-text-muted sm:text-base">
-                Track every dispatch live, reorder your weekly basket in one tap and unlock app-only deals.
+                {{ __('home.app.text') }}
             </p>
 
             {{-- Store badges --}}
@@ -49,7 +49,7 @@
                             href="{{ $store['url'] }}"
                             aria-label="{{ $store['name'] }}"
                         @else
-                            title="Coming soon"
+                            title="{{ __('home.app.coming_soon') }}"
                         @endif
                         class="{{ $store['url'] ? '' : 'cursor-default opacity-60' }} group relative inline-flex rounded-xl border border-emerald-400/40 bg-emerald-400/5 p-1
                    shadow-[0_0_12px_rgba(16,185,129,0.15)]
@@ -74,7 +74,7 @@
 
             <img
                 src="{{ asset('images/site/phone.png') }}"
-                alt="Foodmart mobile app"
+                alt="{{ __('home.app.phone_alt') }}"
                 class="relative z-10 w-full max-w-[200px] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.35)] transition-transform duration-500 hover:-translate-y-2 sm:max-w-[240px] lg:max-w-[270px]"
                 loading="lazy"
             >

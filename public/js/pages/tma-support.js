@@ -35,10 +35,10 @@
     }));
     if (res.status === 419) {
       window.location.reload();
-      throw new Error('Reloading...');
+      throw new Error(window.FM_t('tma_reloading'));
     }
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.message || 'Something went wrong.');
+    if (!res.ok) throw new Error(data.message || window.FM_t('error_generic'));
     return data;
   }
 
@@ -125,7 +125,7 @@
   }
 
   closeButton.addEventListener('click', () => {
-    const question = 'Close this chat?';
+    const question = window.FM_t('chat_close_confirm');
     if (tg && tg.initData && tg.showConfirm && tg.isVersionAtLeast('6.2')) {
       tg.showConfirm(question, (yes) => { if (yes) closeChat(); });
     } else if (window.confirm(question)) {

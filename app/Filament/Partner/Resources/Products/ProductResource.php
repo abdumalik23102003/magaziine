@@ -2,6 +2,7 @@
 
 namespace App\Filament\Partner\Resources\Products;
 
+use App\Filament\Concerns\TranslatesResourceLabels;
 use App\Filament\Partner\Resources\Products\Pages\CreateProduct;
 use App\Filament\Partner\Resources\Products\Pages\EditProduct;
 use App\Filament\Partner\Resources\Products\Pages\ListProducts;
@@ -20,6 +21,8 @@ use Illuminate\Database\Eloquent\Builder;
 
 class ProductResource extends Resource
 {
+    use TranslatesResourceLabels;
+
     protected static ?string $model = Product::class;
 
     protected static ?string $recordTitleAttribute = 'name';

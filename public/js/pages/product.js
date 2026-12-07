@@ -13,7 +13,7 @@
   function renderPrice() {
     const total = money(state.price * state.qty);
     $('#display-price').textContent = total;
-    $('#cta-text').textContent = '+ Add to Cart • ' + total;
+    $('#cta-text').textContent = window.FM_t('add_to_cart_price', { price: total });
   }
 
   const SEL = ['active', 'bg-surface-elevated', 'ring-1', 'ring-accent-hyper-emerald', 'shadow-sm'];
@@ -98,7 +98,7 @@
     const ok = await window.FoodMartCart.add(state.variantId, state.qty);
     if (ok) {
       const label = $('#size-label') ? $('#size-label').textContent : '';
-      showToast('Added to cart', root.dataset.name + ' (' + label + ') x' + state.qty, money(state.price * state.qty));
+      showToast(window.FM_t('added_to_cart'), root.dataset.name + ' (' + label + ') x' + state.qty, money(state.price * state.qty));
     }
   });
 
@@ -106,7 +106,7 @@
   $$('.quick-add').forEach((btn) => btn.addEventListener('click', async () => {
     if (!window.FoodMartCart || !btn.dataset.variantId) return;
     const ok = await window.FoodMartCart.add(btn.dataset.variantId, 1);
-    if (ok) showToast('Added to cart', btn.dataset.name, money(btn.dataset.price));
+    if (ok) showToast(window.FM_t('added_to_cart'), btn.dataset.name, money(btn.dataset.price));
   }));
 
   // ---- wishlist ----
@@ -117,7 +117,7 @@
     icon.textContent = liked ? 'favorite' : 'favorite_border';
     icon.classList.toggle('text-accent-hyper-emerald', liked);
     icon.style.fontVariationSettings = liked ? "'FILL' 1" : "'FILL' 0";
-    $('#fav-text').textContent = liked ? 'Saved to favorites' : 'Save to Liked';
+    $('#fav-text').textContent = window.FM_t(liked ? 'saved' : 'save');
   }
   wishBtn.addEventListener('click', () => { if (window.FoodMartWishlist) window.FoodMartWishlist.toggle(root.dataset.productId); });
   document.addEventListener('fm:wishlist', (e) => paintWish(e.detail.ids));

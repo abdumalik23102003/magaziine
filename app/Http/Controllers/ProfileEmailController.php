@@ -74,7 +74,7 @@ class ProfileEmailController extends Controller
         $email = LoginCodeService::normalize($data['email']);
 
         if ($user->email !== null && $user->email_verified_at !== null && LoginCodeService::normalize($user->email) === $email) {
-            throw ValidationException::withMessages(['email' => 'This is already your verified email.']);
+            throw ValidationException::withMessages(['email' => __('flash.email.already_verified')]);
         }
 
         // Email boshqa hisobda band bo'lsa ham kod yuboriladi: hisob bor-yo'qligi kod isbotlanmaguncha oshkor bo'lmaydi.
@@ -82,7 +82,7 @@ class ProfileEmailController extends Controller
 
         self::rememberPending($request, $user, $email);
 
-        return redirect()->route($this->verifyRoute())->with('status', "We sent a 6-digit code to {$email}.");
+        return redirect()->route($this->verifyRoute())->with('status', __('flash.auth.code_sent', ['email' => $email]));
     }
 
     public function verifyForm(Request $request): View|RedirectResponse
@@ -108,11 +108,11 @@ class ProfileEmailController extends Controller
         $digits = preg_replace('/\D+/', '', (string) $request->input('code')) ?? '';
 
         if (strlen($digits) !== OneTimeCode::LENGTH) {
-            throw ValidationException::withMessages(['code' => 'Enter the 6-digit code from the email.']);
+            throw ValidationException::withMessages(['code' => __('flash.auth.code_required')]);
         }
 
         if (! $codes->verify($email, $digits)) {
-            throw ValidationException::withMessages(['code' => 'That code is invalid or has expired. You can request a new one.']);
+            throw ValidationException::withMessages(['code' => __('flash.auth.code_invalid')]);
         }
 
         $request->session()->forget(self::SESSION_KEY);
@@ -136,7 +136,7 @@ class ProfileEmailController extends Controller
 
         $this->notifyOldAddress($old, $email);
 
-        return redirect()->route($this->profileRoute())->with('status', 'Your email is verified.');
+        return redirect()->route($this->profileRoute())->with('status', __('flash.email.verified'));
     }
 
     /** Tasdiqlash sahifasi: nimalar birlashishi va qaysi hisob qolishi ko'rsatiladi. */
@@ -206,7 +206,7 @@ class ProfileEmailController extends Controller
         }
 
         return redirect()->route($this->profileRoute())
-            ->with('status', 'Accounts merged. Your orders, cart and favorites are now in one account.');
+            ->with('status', __('flash.email.merged'));
     }
 
     private function offerMerge(Request $request, User $user, User $owner, string $email): RedirectResponse
@@ -217,7 +217,7 @@ class ProfileEmailController extends Controller
         if ($reason === null && $owner->telegram_id !== null && $user->telegram_id !== null
             && (int) $owner->telegram_id !== (int) $user->telegram_id) {
             return redirect()->route($this->profileRoute())->withErrors([
-                'email' => 'Both accounts are connected to different Telegram accounts. Disconnect Telegram on one of them first.',
+                'email' => __('flash.email.telegram_conflict'),
             ]);
         }
 
@@ -283,7 +283,7 @@ class ProfileEmailController extends Controller
     private function taken(): RedirectResponse
     {
         return redirect()->route($this->profileRoute())->withErrors([
-            'email' => 'This email already belongs to another account, so it cannot be added here.',
+            'email' => __('flash.email.taken'),
         ]);
     }
 

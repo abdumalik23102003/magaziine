@@ -42,7 +42,7 @@ class AdminUserController extends ApiController
         ]);
 
         if ($found->is($request->user()) && ((isset($data['role']) && $data['role'] !== UserRole::Admin->value) || (isset($data['is_active']) && ! $data['is_active']))) {
-            throw ValidationException::withMessages(['user' => 'You cannot demote or deactivate your own account.']);
+            throw ValidationException::withMessages(['user' => __('You cannot demote or deactivate your own account.')]);
         }
 
         $found->forceFill($data)->save();
