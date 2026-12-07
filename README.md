@@ -42,6 +42,9 @@ Uzbek, Russian and English, and every user picks their own language.
 | --- | --- |
 | ![Operations board](docs/screenshots/admin-operations.jpg) | ![Partner products](docs/screenshots/partner-products.jpg) |
 
+<p align="center"><img src="docs/screenshots/admin-courier-accounts.jpg" alt="Courier accounts" width="720"></p>
+<p align="center"><em>Courier accounts: cash to hand over, cash in hand, closed earnings, pending and today, with one-click hand-over, bonus, penalty and payout</em></p>
+
 <p align="center"><img src="docs/screenshots/courier-app.jpg" alt="Courier app" width="300"></p>
 <p align="center"><em>Courier app (mobile web, opened from the Telegram bot)</em></p>
 
