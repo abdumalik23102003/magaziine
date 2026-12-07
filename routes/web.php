@@ -14,6 +14,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\StaffApartmentController;
 use App\Http\Controllers\TrackOrderController;
 use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
@@ -69,6 +70,7 @@ Route::middleware('guest')->group(function () {
 
 // Faqat tizimga kirganlar
 Route::middleware('auth')->group(function () {
+    Route::post('/staff/apartment', StaffApartmentController::class)->name('staff.apartment.select');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout');

@@ -25,7 +25,7 @@ class CourierAssignActions
             ->schema([
                 Select::make('courier_id')
                     ->label('Smenadagi kuryer')
-                    ->options(fn (): array => self::courierOptions())
+                    ->options(fn (?Order $record): array => self::courierOptions($record?->apartment_id))
                     ->helperText("Faqat smenada va pauzada bo'lmagan faol kuryerlar. Qavsda qo'lidagi buyurtmalar soni.")
                     ->required(),
                 TextInput::make('reason')
@@ -52,7 +52,7 @@ class CourierAssignActions
             ->label('Kuryerni olib tashlash')
             ->icon('heroicon-o-x-mark')
             ->color('gray')
-            ->modalDescription("Buyurtma «Ready» holatiga qaytadi va kuryerga xabar boradi.")
+            ->modalDescription('Buyurtma «Ready» holatiga qaytadi va kuryerga xabar boradi.')
             ->schema([
                 TextInput::make('reason')->label('Sabab')->required()->maxLength(200),
             ])
@@ -67,8 +67,12 @@ class CourierAssignActions
             });
     }
 
-    /** @return array<int, string> */
-    public static function courierOptions(): array
+    /**
+     * Berilgan punktga xizmat qila oladigan, smenadagi kuryerlar (punkt berilmasa hammasi).
+     *
+     * @return array<int, string>
+     */
+    public static function courierOptions(?int $apartmentId = null): array
     {
         $max = max(1, (int) config('courier.max_active_orders', 3));
 
@@ -76,6 +80,9 @@ class CourierAssignActions
             ->active()
             ->where('on_shift', true)
             ->where('on_pause', false)
+            ->when($apartmentId !== null, fn ($query) => $query->where(
+                fn ($q) => $q->where('apartment_id', $apartmentId)->orWhereNull('apartment_id'),
+            ))
             ->with('user:id,name')
             ->withCount(['orders as active_count' => fn ($query) => $query->whereIn('status', CourierState::activeOrderValues())])
             ->orderBy('active_count')

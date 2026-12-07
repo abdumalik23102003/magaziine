@@ -23,7 +23,9 @@ trait HandlesCashierActions
             ->schema([
                 Select::make('courier_id')
                     ->label('Smenadagi kuryer')
-                    ->options(fn (): array => CourierAssignActions::courierOptions())
+                    ->options(fn (array $arguments): array => CourierAssignActions::courierOptions(
+                        Order::query()->whereKey((int) ($arguments['order'] ?? 0))->value('apartment_id'),
+                    ))
                     ->required(),
                 TextInput::make('reason')->label('Sabab (almashtirishda majburiy)')->maxLength(200),
             ])

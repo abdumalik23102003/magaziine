@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\CourierStatus;
 use App\Enums\CourierVehicle;
+use App\Models\Concerns\BelongsToApartment;
 use Database\Factories\CourierFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /** Kuryer profili. Hisob (users) mijoz bo'lib qoladi, shuning uchun kuryer ham buyurtma bera oladi. */
 class Courier extends Model
 {
-    use \App\Models\Concerns\BelongsToApartment;
+    use BelongsToApartment;
 
     /** @use HasFactory<CourierFactory> */
     use HasFactory, SoftDeletes;
@@ -53,6 +54,12 @@ class Courier extends Model
             'last_lng' => 'decimal:7',
             'location_at' => 'datetime',
         ];
+    }
+
+    /** Kuryer shu punktdagi buyurtmaga xizmat qila oladimi (punkti yo'q kuryer yoki buyurtma hamma joyga mos). */
+    public function servesApartment(?int $apartmentId): bool
+    {
+        return $this->apartment_id === null || $apartmentId === null || (int) $this->apartment_id === (int) $apartmentId;
     }
 
     public function user(): BelongsTo

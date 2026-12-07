@@ -26,6 +26,9 @@ class CourierOrderService
             ->with(['items'])
             ->where('status', OrderStatus::Ready->value)
             ->whereNull('courier_id')
+            ->when($courier->apartment_id !== null, fn ($query) => $query->where(
+                fn ($q) => $q->where('apartment_id', $courier->apartment_id)->orWhereNull('apartment_id'),
+            ))
             ->orderBy('created_at')
             ->limit((int) config('courier.open_orders_limit', 30))
             ->get();
@@ -105,6 +108,9 @@ class CourierOrderService
                 $this->throwError('already_taken');
             }
             if ($order->status !== OrderStatus::Ready) {
+                $this->throwError('not_available');
+            }
+            if (! $locked->servesApartment($order->apartment_id)) {
                 $this->throwError('not_available');
             }
             if ((int) $order->user_id === (int) $locked->user_id && ! Qa::allowsOwnOrders()) {

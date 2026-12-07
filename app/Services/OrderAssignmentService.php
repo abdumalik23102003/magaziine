@@ -191,6 +191,10 @@ class OrderAssignmentService
             $this->fail('courier', 'Kuryer pauzada.');
         }
 
+        if (! $courier->servesApartment($order->apartment_id)) {
+            $this->fail('courier', 'Kuryer boshqa punktga biriktirilgan.');
+        }
+
         if ((int) $courier->user_id === (int) $order->user_id && ! Qa::allowsOwnOrders()) {
             $this->fail('courier', "Kuryer o'z buyurtmasini yetkaza olmaydi.");
         }

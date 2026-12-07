@@ -40,6 +40,7 @@ class AdminPanelProvider extends PanelProvider
             ->maxContentWidth('full')
             ->navigation(fn (NavigationBuilder $builder): NavigationBuilder => AdminNavigation::build($builder))
             ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.partials.panel-theme'))
+            ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn () => view('filament.partials.apartment-switcher'))
             ->renderHook(PanelsRenderHook::BODY_END, fn () => view('partials.live'))
             ->userMenuItems([
                 Action::make('site-settings')
