@@ -22,6 +22,7 @@
 @php($tracking = $trackingCourier !== null && \App\Models\Order::query()->where('courier_id', $trackingCourier->id)->whereIn('status', [\App\Enums\OrderStatus::OnTheWay->value, \App\Enums\OrderStatus::Arrived->value])->exists())
 <body data-login="{{ route('tma.login') }}" data-back="@yield('back')" @hasSection('bare') data-bare @endif
       @if ($tracking) data-track-url="{{ route('courier.location') }}" @endif>
+    @include('partials.demo.banner')
     <div class="kinetic-ambient-1" aria-hidden="true"></div>
     <div class="kinetic-ambient-2" aria-hidden="true"></div>
 

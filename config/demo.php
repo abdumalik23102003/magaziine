@@ -14,6 +14,12 @@ return [
     /* Har kuni 04:00 da demo ma'lumotni qayta yaratish (faqat staging/local). */
     'reset_daily' => (bool) env('DEMO_RESET_DAILY', false),
 
+    /* Internetga ochiq demo: banner, login sahifasida demo hisoblar, demo hisoblarning kirish ma'lumotlari qulflanadi. Productionda ishlamaydi. */
+    'public' => (bool) env('DEMO_PUBLIC', false),
+
+    /* Demo hisoblar domeni (database/seeders/Demo/data/people.php bilan bir xil). */
+    'account_domain' => 'demo.test',
+
     /* Tarixiy buyurtmalar kunlari. */
     'history_days' => (int) env('DEMO_HISTORY_DAYS', 60),
 

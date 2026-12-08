@@ -34,6 +34,7 @@
     <canvas id="water-cursor-canvas"></canvas>
 
     <div class="relative z-10 flex flex-col min-h-screen">
+        @include('partials.demo.banner')
         @include('partials.announcement-bar')
         @include('partials.header')
 

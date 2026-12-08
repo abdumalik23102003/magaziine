@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\UserRole;
+use App\Support\Demo\PublicDemo;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasAvatar;
@@ -35,6 +36,12 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
 
     /** @var array<int, int>|null */
     protected ?array $brandIdsCache = null;
+
+    protected static function booted(): void
+    {
+        static::updating(fn (User $user) => PublicDemo::guardUpdate($user));
+        static::deleting(fn (User $user) => PublicDemo::guardDelete($user));
+    }
 
     protected function casts(): array
     {

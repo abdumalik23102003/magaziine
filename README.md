@@ -25,7 +25,7 @@ Uzbek, Russian and English, and every user picks their own language.
 - **Real-time.** The cashier queue, operations board and courier app update live over Laravel Reverb.
 - **Three languages everywhere.** Site, panels, Mini App, courier app, bot, emails and validation
   messages switch with the user's language. A test fails if any text in the code lacks a translation.
-- **Tested.** 924 feature and unit tests, an architecture test that guards module boundaries, and CI
+- **Tested.** 931 feature and unit tests, an architecture test that guards module boundaries, and CI
   running tests and Pint on every push.
 
 ## Screenshots
@@ -123,7 +123,7 @@ More detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/FEATURES.md](
 | Frontend | Blade, Tailwind CSS 4, Vite, vanilla JS |
 | Data | MySQL 8, queues and cache on the database driver |
 | Integrations | Telegram Bot API and Mini Apps, OSRM, Nominatim, Leaflet maps |
-| Quality | PHPUnit (924 tests), Laravel Pint, GitHub Actions |
+| Quality | PHPUnit (931 tests), Laravel Pint, GitHub Actions |
 | Local environment | Docker via Laravel Sail, Mailpit |
 
 ## Getting started
@@ -164,6 +164,27 @@ Every demo account uses the password `password`.
 A 12-minute guided demo (customer order to cash closed) is in [docs/DEMO.md](docs/DEMO.md).
 With `QA_MODE=true`, the admin QA Center hands out one-time links that open the Mini App and courier
 app in a normal browser, without Telegram.
+
+### Public demo server
+
+To put the demo on the internet, deploy as usual (see Production notes) with these `.env` values:
+
+```
+APP_ENV=staging          # never "production": demo data and public demo mode refuse to run there
+APP_DEBUG=false
+QA_MODE=true             # lets demo:fresh run outside local
+QA_FAKE_TELEGRAM=true    # bot messages go to the QA log, not to real people
+MAIL_MAILER=log
+DEMO_PUBLIC=true
+DEMO_RESET_DAILY=true    # demo:fresh runs every day at 04:00 (needs the scheduler cron)
+```
+
+Then run `php artisan demo:fresh --force` once. With `DEMO_PUBLIC=true`:
+
+- every page and panel shows a "this is a demo" banner;
+- the login pages list the demo accounts, and on the site login one click fills in the email and password;
+- demo accounts (`@demo.test`) cannot have their email, password, role or active status changed, and cannot be
+  deleted, so one visitor cannot lock the next one out. Everything else can be changed and is reset overnight.
 
 ### Telegram (optional)
 

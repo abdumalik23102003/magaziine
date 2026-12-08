@@ -40,6 +40,8 @@ class AdminPanelProvider extends PanelProvider
             ->maxContentWidth('full')
             ->navigation(fn (NavigationBuilder $builder): NavigationBuilder => AdminNavigation::build($builder))
             ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.partials.panel-theme'))
+            ->renderHook(PanelsRenderHook::BODY_START, fn () => view('partials.demo.banner'))
+            ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_AFTER, fn () => view('partials.demo.login-accounts'))
             ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn () => view('filament.partials.locale-switcher'))
             ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn () => view('filament.partials.apartment-switcher'))
             ->renderHook(PanelsRenderHook::BODY_END, fn () => view('partials.live'))
